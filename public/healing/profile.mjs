@@ -29,6 +29,7 @@ export const talents = [
   ['totemic', 'Totemic Focus', 5, '−5% mana cost per rank for totems'],
   ['crit', 'Tidal Mastery', 5, '+1 percentage point of healing crit per rank'],
   ['stream', 'Restorative Totems', 5, '+10% Healing Stream healing per rank'],
+  ['ancestralHealing', 'Ancestral Healing', 3, '+8% / 17% / 25% target armor for 15 sec after a direct healing crit'],
   ['way', 'Healing Way', 3, '+8% / 17% / 25% Healing Wave healing'],
   ['purification', 'Purification', 5, '+2% healing per rank for direct heals and Riptide']
 ];
@@ -55,7 +56,7 @@ export function buildProfile(loadout, enabled, bonusHealing, points = {}) {
   const intellect = stat('intellect', enabled.has('intellect') ? 31 : 0, 1 + .02 * (points.ancestral ?? 0));
   const spirit = stat('spirit', enabled.has('spirit') ? 40 : 0);
   const stamina = stat('stamina',enabled.has('fortitude')?70:0);
-  return {className:'shaman', enchantEffects:equippedEnchantEffects(typeof loadout === 'object' ? loadout : equipmentSets[loadout]), ...enchantPassiveModifiers(typeof loadout === 'object' ? loadout : equipmentSets[loadout]), ...manaSourceProfile(naked.spirit, gear, enabled, spirit), strength: stat('strength'), agility: stat('agility'), stamina, intellect, spirit,
+  return {ancestralHealing:[0,.08,.17,.25][points.ancestralHealing??0],armor:(gear.armor??0)+2*stat('agility'),className:'shaman', enchantEffects:equippedEnchantEffects(typeof loadout === 'object' ? loadout : equipmentSets[loadout]), ...enchantPassiveModifiers(typeof loadout === 'object' ? loadout : equipmentSets[loadout]), ...manaSourceProfile(naked.spirit, gear, enabled, spirit), strength: stat('strength'), agility: stat('agility'), stamina, intellect, spirit,
     spiritPerRawPoint: enabled.has('kings') ? 1.1 : 1,
     baseMana: naked.baseMana, health: (gear.health ?? 0) + 1280 + 10 * stamina,
     mana: (gear.mana ?? 0) + naked.baseMana + 15 * intellect - 280 + (enabled.has('flask') ? 2000 : 0),

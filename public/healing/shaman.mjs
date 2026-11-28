@@ -3,6 +3,8 @@ import {catalog, ranks} from './shaman-data.mjs';
 import {loadouts, buffs, talents, applyTalents, buildProfile} from './profile.mjs';
 import {trees} from './talent-data.mjs';
 
+catalog['Ancestral Healing']={icon:'spell_nature_undyingstrength.jpg',ranks:[]};
+
 catalog['Water Shield'] = {icon:'ability_shaman_watershield.jpg', ranks:[{rank:'', level:20, details:'Instant',
   description:'Three charges. A hit or critical heal restores 2% maximum mana, at most once every 3.5 seconds.'}]};
 spellGroups['Water Shield'] = ['restoration'];
@@ -30,7 +32,7 @@ const utility = {
 };
 
 const defaultTalents = {
-  'Thundering Strikes': 5, 'Ancestral Knowledge': 5,
+  'Ancestral Healing': 3, 'Thundering Strikes': 5, 'Ancestral Knowledge': 5,
   'Improved Healing Wave': 5, 'Tidal Focus': 5, Mindfulness: 3, 'Natural Grace': 3,
   'Healing Focus': 3, 'Water Shield': 1, 'Tidal Mastery': 5, 'Restorative Totems': 5,
   'Mana Tide Totem': 1, 'Healing Way': 3, "Nature's Swiftness": 1, Purification: 5, Riptide: 1
@@ -43,6 +45,6 @@ export default {
   schoolIcons: ['Lightning Shield', 'Healing Wave', 'Lightning Bolt'],
   unlocks: ['riptide', 'swiftness', 'tide', 'waterShield'],
   configureSpell: spell => ['riptide', 'stream'].includes(spell.key) ? {...spell, periodicCrit: true} : spell,
-  auras: [['riptide', 'Riptide'], ['stream', 'Healing Stream Totem'], ['tide', 'Mana Tide Totem'], ['spring', 'Mana Spring Totem']],
+  auras: [['ancestralHealing','Ancestral Healing'], ['riptide', 'Riptide'], ['stream', 'Healing Stream Totem'], ['tide', 'Mana Tide Totem'], ['spring', 'Mana Spring Totem']],
   healingKeys: ['wave', 'lesser', 'chain', 'riptide', 'stream']
 };

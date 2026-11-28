@@ -1,10 +1,11 @@
+import {renderArmorReport} from './armor-report.mjs';
 import {mountFrameNameFades} from './frame-name-fades.mjs';
 import {combatantVitals} from './raid-vitals.mjs';
 import {combatNumbers,classShades,specIcon} from './combat-appearance.mjs';
 import {raidDpsIcons} from './raid-dps-icons.mjs';
 import {mountCombatHealingMeter} from './combat-healing-meter.mjs';
 import {classColors} from './class-colors.mjs';
-import {raidRoster,createRaidPull,averageItemLevel,raidMemberMax} from './raid.mjs';
+import {raidRoster,createRaidPull,averageItemLevel,raidMemberMax,raidMemberArmor} from './raid.mjs';
 import {mountRaidSetup,mountRaidHud} from './raid-ui.mjs';
 import {createHealingSoundscape} from './healing-soundscape.mjs';
 import {createSpellAudio} from './spell-audio.mjs';
@@ -410,7 +411,8 @@ export function mountHealing({className, healer, healerColor, catalog, ranks, sp
     const id = encounterSelect.value;
     const boss = encounters[id];
     const party = encounter.party.map((unit, index) => ({
-      ...unit,
+      ...unit,...(!raid?combatantVitals(unit.name):{}),
+      armor:raidMemberArmor({...unit,...(!raid?combatantVitals(unit.name):{})},enabled),
       max: Math.round(index === encounter.party.length - 1 ? profile.health : raidMemberMax({...unit,...(!raid?combatantVitals(unit.name):{})},enabled))
     }));
     currentEncounter = {...encounterTuning(boss,level,raid?.size??5),id,party,hazard,mitigation:true,windfuryTotem:enabled.has('windfury'),startWaterShield:enabled.has('waterShield')};
@@ -575,7 +577,7 @@ export function mountHealing({className, healer, healerColor, catalog, ranks, sp
         badge.hidden = !unit.hp || expires <= s.time;
         if (!badge.hidden) {
           if (aura.expires !== expires) aura.order = frame.nextAuraOrder();
-          const duration = {poison:10, weakened:15, aegis:12, inspiration:15, mending:30,
+          const duration = {poison:10, weakened:15, aegis:12, inspiration:15, ancestralHealing:15, mending:30,
             innervate:currentSpells.innervate?.duration, powerInfusion:currentSpells.pi?.duration}[key] ??
             s[key]?.spell?.duration ?? currentSpells[key]?.duration ?? (key === 'abolish' ? currentSpells.poison?.duration : 0);
           sweep(badge, Number.isFinite(expires) && duration > 0 ? 1 - (expires - s.time) / duration : 0);
@@ -638,6 +640,7 @@ export function mountHealing({className, healer, healerColor, catalog, ranks, sp
     talentTree.setLocked(active);
     renderMeters(s);
     renderManaMeters(s);
+    renderArmorReport(root,s);
     const result = find('[data-result]');
     if (ended && result.hidden) {
       const reportGroup = (title, metrics) => {

@@ -1,0 +1,3333 @@
+{
+  "runs": 90,
+  "description": "Legendary; seeds17,91,503; default Tier2 nearest75, full buffs; current automated policy. Tank-only report excerpt; numbers are local model outputs.",
+  "results": [
+    {
+      "size": 5,
+      "spec": "druid",
+      "boss": "rend",
+      "seed": 17,
+      "result": "won",
+      "seconds": 78.2,
+      "survivors": 5,
+      "effects": []
+    },
+    {
+      "size": 5,
+      "spec": "druid",
+      "boss": "rend",
+      "seed": 91,
+      "result": "won",
+      "seconds": 83.1,
+      "survivors": 5,
+      "effects": []
+    },
+    {
+      "size": 5,
+      "spec": "druid",
+      "boss": "rend",
+      "seed": 503,
+      "result": "won",
+      "seconds": 79.2,
+      "survivors": 5,
+      "effects": []
+    },
+    {
+      "size": 5,
+      "spec": "druid",
+      "boss": "patchwerk",
+      "seed": 17,
+      "result": "lost",
+      "seconds": 66,
+      "survivors": 0,
+      "effects": []
+    },
+    {
+      "size": 5,
+      "spec": "druid",
+      "boss": "patchwerk",
+      "seed": 91,
+      "result": "lost",
+      "seconds": 42,
+      "survivors": 0,
+      "effects": []
+    },
+    {
+      "size": 5,
+      "spec": "druid",
+      "boss": "patchwerk",
+      "seed": 503,
+      "result": "lost",
+      "seconds": 45,
+      "survivors": 0,
+      "effects": []
+    },
+    {
+      "size": 5,
+      "spec": "druid",
+      "boss": "sapphiron",
+      "seed": 17,
+      "result": "won",
+      "seconds": 89.8,
+      "survivors": 5,
+      "effects": []
+    },
+    {
+      "size": 5,
+      "spec": "druid",
+      "boss": "sapphiron",
+      "seed": 91,
+      "result": "won",
+      "seconds": 86.3,
+      "survivors": 5,
+      "effects": []
+    },
+    {
+      "size": 5,
+      "spec": "druid",
+      "boss": "sapphiron",
+      "seed": 503,
+      "result": "won",
+      "seconds": 86.5,
+      "survivors": 5,
+      "effects": []
+    },
+    {
+      "size": 5,
+      "spec": "shaman",
+      "boss": "rend",
+      "seed": 17,
+      "result": "won",
+      "seconds": 81.2,
+      "survivors": 5,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Cairne": {
+              "uptime": 39.20000000000032,
+              "effectiveUptime": 39.20000000000032,
+              "armorPrevented": 1250.8880138576212,
+              "healthDamagePrevented": 1250.8880138576212,
+              "procs": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 5,
+      "spec": "shaman",
+      "boss": "rend",
+      "seed": 91,
+      "result": "won",
+      "seconds": 74.9,
+      "survivors": 5,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Cairne": {
+              "uptime": 29.600000000000186,
+              "effectiveUptime": 29.600000000000186,
+              "armorPrevented": 1090.728757237521,
+              "healthDamagePrevented": 1090.728757237521,
+              "procs": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 5,
+      "spec": "shaman",
+      "boss": "rend",
+      "seed": 503,
+      "result": "won",
+      "seconds": 83.7,
+      "survivors": 5,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Cairne": {
+              "uptime": 48.199999999998944,
+              "effectiveUptime": 48.199999999998944,
+              "armorPrevented": 1908.7753251656616,
+              "healthDamagePrevented": 1908.7753251656616,
+              "procs": 5
+            },
+            "Illidan": {
+              "uptime": 14.999999999999979,
+              "effectiveUptime": 14.999999999999979,
+              "armorPrevented": 48.51039308184022,
+              "healthDamagePrevented": 48.51039308184022,
+              "procs": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 5,
+      "spec": "shaman",
+      "boss": "patchwerk",
+      "seed": 17,
+      "result": "lost",
+      "seconds": 78.1,
+      "survivors": 0,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Cairne": {
+              "uptime": 40.400000000000055,
+              "effectiveUptime": 40.400000000000055,
+              "armorPrevented": 4407.2187085178475,
+              "healthDamagePrevented": 4169.546727652031,
+              "procs": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 5,
+      "spec": "shaman",
+      "boss": "patchwerk",
+      "seed": 91,
+      "result": "lost",
+      "seconds": 80.1,
+      "survivors": 0,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Cairne": {
+              "uptime": 33.89999999999982,
+              "effectiveUptime": 33.89999999999982,
+              "armorPrevented": 3899.593983552927,
+              "healthDamagePrevented": 3666.2001823787396,
+              "procs": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 5,
+      "spec": "shaman",
+      "boss": "patchwerk",
+      "seed": 503,
+      "result": "lost",
+      "seconds": 30,
+      "survivors": 0,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Cairne": {
+              "uptime": 8.300000000000006,
+              "effectiveUptime": 8.300000000000006,
+              "armorPrevented": 1347.5468488036013,
+              "healthDamagePrevented": 1109.8748679377848,
+              "procs": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 5,
+      "spec": "shaman",
+      "boss": "sapphiron",
+      "seed": 17,
+      "result": "won",
+      "seconds": 86.6,
+      "survivors": 5,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Cairne": {
+              "uptime": 26.999999999999282,
+              "effectiveUptime": 26.999999999999282,
+              "armorPrevented": 428.2062689138668,
+              "healthDamagePrevented": 428.2062689138668,
+              "procs": 2
+            },
+            "Illidan": {
+              "uptime": 14.999999999999964,
+              "effectiveUptime": 14.999999999999964,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 5,
+      "spec": "shaman",
+      "boss": "sapphiron",
+      "seed": 91,
+      "result": "won",
+      "seconds": 89,
+      "survivors": 5,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Cairne": {
+              "uptime": 41.29999999999961,
+              "effectiveUptime": 41.29999999999961,
+              "armorPrevented": 1070.5156722846668,
+              "healthDamagePrevented": 1070.5156722846668,
+              "procs": 4
+            },
+            "Illidan": {
+              "uptime": 33.39999999999892,
+              "effectiveUptime": 33.39999999999892,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 5,
+      "spec": "shaman",
+      "boss": "sapphiron",
+      "seed": 503,
+      "result": "won",
+      "seconds": 85.8,
+      "survivors": 5,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Cairne": {
+              "uptime": 37.40000000000005,
+              "effectiveUptime": 37.40000000000005,
+              "armorPrevented": 1070.5156722846668,
+              "healthDamagePrevented": 1070.5156722846668,
+              "procs": 3
+            },
+            "Illidan": {
+              "uptime": 14.999999999999964,
+              "effectiveUptime": 14.999999999999964,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 5,
+      "spec": "paladin",
+      "boss": "rend",
+      "seed": 17,
+      "result": "won",
+      "seconds": 82.1,
+      "survivors": 5,
+      "effects": []
+    },
+    {
+      "size": 5,
+      "spec": "paladin",
+      "boss": "rend",
+      "seed": 91,
+      "result": "won",
+      "seconds": 78,
+      "survivors": 5,
+      "effects": []
+    },
+    {
+      "size": 5,
+      "spec": "paladin",
+      "boss": "rend",
+      "seed": 503,
+      "result": "won",
+      "seconds": 83.3,
+      "survivors": 5,
+      "effects": []
+    },
+    {
+      "size": 5,
+      "spec": "paladin",
+      "boss": "patchwerk",
+      "seed": 17,
+      "result": "lost",
+      "seconds": 42,
+      "survivors": 0,
+      "effects": []
+    },
+    {
+      "size": 5,
+      "spec": "paladin",
+      "boss": "patchwerk",
+      "seed": 91,
+      "result": "lost",
+      "seconds": 45,
+      "survivors": 0,
+      "effects": []
+    },
+    {
+      "size": 5,
+      "spec": "paladin",
+      "boss": "patchwerk",
+      "seed": 503,
+      "result": "lost",
+      "seconds": 34,
+      "survivors": 0,
+      "effects": []
+    },
+    {
+      "size": 5,
+      "spec": "paladin",
+      "boss": "sapphiron",
+      "seed": 17,
+      "result": "won",
+      "seconds": 89.4,
+      "survivors": 5,
+      "effects": []
+    },
+    {
+      "size": 5,
+      "spec": "paladin",
+      "boss": "sapphiron",
+      "seed": 91,
+      "result": "won",
+      "seconds": 87.9,
+      "survivors": 5,
+      "effects": []
+    },
+    {
+      "size": 5,
+      "spec": "paladin",
+      "boss": "sapphiron",
+      "seed": 503,
+      "result": "won",
+      "seconds": 86.6,
+      "survivors": 5,
+      "effects": []
+    },
+    {
+      "size": 5,
+      "spec": "discipline",
+      "boss": "rend",
+      "seed": 17,
+      "result": "won",
+      "seconds": 80.3,
+      "survivors": 5,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 39.20000000000009,
+              "effectiveUptime": 39.20000000000009,
+              "armorPrevented": 1363.4109465469014,
+              "healthDamagePrevented": 1363.4109465469014,
+              "procs": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 5,
+      "spec": "discipline",
+      "boss": "rend",
+      "seed": 91,
+      "result": "won",
+      "seconds": 76.6,
+      "survivors": 5,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 54.39999999999941,
+              "effectiveUptime": 54.39999999999941,
+              "armorPrevented": 1636.0931358562814,
+              "healthDamagePrevented": 1636.0931358562814,
+              "procs": 5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 5,
+      "spec": "discipline",
+      "boss": "rend",
+      "seed": 503,
+      "result": "won",
+      "seconds": 81.9,
+      "survivors": 5,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 65.19999999999979,
+              "effectiveUptime": 65.19999999999979,
+              "armorPrevented": 2516.9690472668317,
+              "healthDamagePrevented": 2516.9690472668317,
+              "procs": 6
+            },
+            "Illidan": {
+              "uptime": 14.999999999999957,
+              "effectiveUptime": 14.999999999999957,
+              "armorPrevented": 48.51039308184022,
+              "healthDamagePrevented": 48.51039308184022,
+              "procs": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 5,
+      "spec": "discipline",
+      "boss": "patchwerk",
+      "seed": 17,
+      "result": "won",
+      "seconds": 110.7,
+      "survivors": 2,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Inspiration",
+          "tanks": {
+            "Illidan": {
+              "uptime": 1.399999999999995,
+              "effectiveUptime": 1.399999999999995,
+              "armorPrevented": 177.68783785972073,
+              "healthDamagePrevented": 0,
+              "procs": 1
+            },
+            "Cairne": {
+              "uptime": 87.99999999999957,
+              "effectiveUptime": 87.99999999999957,
+              "armorPrevented": 8703.671617411108,
+              "healthDamagePrevented": 8196.046892446187,
+              "procs": 17
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 5,
+      "spec": "discipline",
+      "boss": "patchwerk",
+      "seed": 91,
+      "result": "lost",
+      "seconds": 70,
+      "survivors": 0,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Inspiration",
+          "tanks": {
+            "Illidan": {
+              "uptime": 2.4999999999999925,
+              "effectiveUptime": 2.4999999999999925,
+              "armorPrevented": 177.68783785972073,
+              "healthDamagePrevented": 0,
+              "procs": 1
+            },
+            "Cairne": {
+              "uptime": 40.20000000000032,
+              "effectiveUptime": 40.20000000000032,
+              "armorPrevented": 4264.1721456599735,
+              "healthDamagePrevented": 3621.7489364402636,
+              "procs": 7
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 5,
+      "spec": "discipline",
+      "boss": "patchwerk",
+      "seed": 503,
+      "result": "lost",
+      "seconds": 21,
+      "survivors": 0,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Inspiration",
+          "tanks": {
+            "Illidan": {
+              "uptime": 1.399999999999995,
+              "effectiveUptime": 1.399999999999995,
+              "armorPrevented": 177.68783785972073,
+              "healthDamagePrevented": 0,
+              "procs": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 5,
+      "spec": "discipline",
+      "boss": "sapphiron",
+      "seed": 17,
+      "result": "won",
+      "seconds": 80.3,
+      "survivors": 5,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 14.999999999999964,
+              "effectiveUptime": 14.999999999999964,
+              "armorPrevented": 499.57398039951124,
+              "healthDamagePrevented": 499.57398039951124,
+              "procs": 1
+            },
+            "Illidan": {
+              "uptime": 14.999999999999964,
+              "effectiveUptime": 14.999999999999964,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 5,
+      "spec": "discipline",
+      "boss": "sapphiron",
+      "seed": 91,
+      "result": "won",
+      "seconds": 90.5,
+      "survivors": 5,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 42.19999999999996,
+              "effectiveUptime": 42.19999999999996,
+              "armorPrevented": 856.4125378277336,
+              "healthDamagePrevented": 856.4125378277336,
+              "procs": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 5,
+      "spec": "discipline",
+      "boss": "sapphiron",
+      "seed": 503,
+      "result": "won",
+      "seconds": 92.6,
+      "survivors": 5,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 56.09999999999959,
+              "effectiveUptime": 56.09999999999959,
+              "armorPrevented": 1070.5156722846668,
+              "healthDamagePrevented": 1070.5156722846668,
+              "procs": 4
+            },
+            "Illidan": {
+              "uptime": 44.90000000000001,
+              "effectiveUptime": 44.90000000000001,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 5,
+      "spec": "holy",
+      "boss": "rend",
+      "seed": 17,
+      "result": "won",
+      "seconds": 80.1,
+      "survivors": 5,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 29.99999999999998,
+              "effectiveUptime": 29.99999999999998,
+              "armorPrevented": 1090.7287572375212,
+              "healthDamagePrevented": 1090.7287572375212,
+              "procs": 2
+            },
+            "Illidan": {
+              "uptime": 19.999999999999694,
+              "effectiveUptime": 19.999999999999694,
+              "armorPrevented": 48.51039308184022,
+              "healthDamagePrevented": 48.51039308184022,
+              "procs": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 5,
+      "spec": "holy",
+      "boss": "rend",
+      "seed": 91,
+      "result": "won",
+      "seconds": 80.4,
+      "survivors": 5,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 45,
+              "effectiveUptime": 45,
+              "armorPrevented": 1363.4109465469012,
+              "healthDamagePrevented": 1363.4109465469012,
+              "procs": 3
+            },
+            "Illidan": {
+              "uptime": 9.599999999999454,
+              "effectiveUptime": 9.599999999999454,
+              "armorPrevented": 24.25519654092011,
+              "healthDamagePrevented": 24.25519654092011,
+              "procs": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 5,
+      "spec": "holy",
+      "boss": "rend",
+      "seed": 503,
+      "result": "won",
+      "seconds": 80.3,
+      "survivors": 5,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 43.89999999999919,
+              "effectiveUptime": 43.89999999999919,
+              "armorPrevented": 1203.2516899268012,
+              "healthDamagePrevented": 1203.2516899268012,
+              "procs": 3
+            },
+            "Illidan": {
+              "uptime": 15,
+              "effectiveUptime": 15,
+              "armorPrevented": 24.25519654092011,
+              "healthDamagePrevented": 24.25519654092011,
+              "procs": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 5,
+      "spec": "holy",
+      "boss": "patchwerk",
+      "seed": 17,
+      "result": "lost",
+      "seconds": 51,
+      "survivors": 0,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 35.000000000000284,
+              "effectiveUptime": 35.000000000000284,
+              "armorPrevented": 3186.578040955478,
+              "healthDamagePrevented": 2814.134764646742,
+              "procs": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 5,
+      "spec": "holy",
+      "boss": "patchwerk",
+      "seed": 91,
+      "result": "won",
+      "seconds": 107.7,
+      "survivors": 4,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 86.49999999999909,
+              "effectiveUptime": 86.49999999999909,
+              "armorPrevented": 6500.062263152184,
+              "healthDamagePrevented": 6246.2499006697235,
+              "procs": 11
+            },
+            "Illidan": {
+              "uptime": 6.699999999999976,
+              "effectiveUptime": 6.699999999999976,
+              "armorPrevented": 533.0635135791622,
+              "healthDamagePrevented": 355.37567571944146,
+              "procs": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 5,
+      "spec": "holy",
+      "boss": "patchwerk",
+      "seed": 503,
+      "result": "lost",
+      "seconds": 51,
+      "survivors": 0,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 29.900000000000087,
+              "effectiveUptime": 29.900000000000087,
+              "armorPrevented": 3043.531478097604,
+              "healthDamagePrevented": 2789.719115615144,
+              "procs": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 5,
+      "spec": "holy",
+      "boss": "sapphiron",
+      "seed": 17,
+      "result": "won",
+      "seconds": 86.3,
+      "survivors": 5,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Inspiration",
+          "tanks": {
+            "Illidan": {
+              "uptime": 49.49999999999889,
+              "effectiveUptime": 49.49999999999889,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 4
+            },
+            "Cairne": {
+              "uptime": 46.60000000000004,
+              "effectiveUptime": 46.60000000000004,
+              "armorPrevented": 1284.6188067416006,
+              "healthDamagePrevented": 1284.6188067416006,
+              "procs": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 5,
+      "spec": "holy",
+      "boss": "sapphiron",
+      "seed": 91,
+      "result": "won",
+      "seconds": 80.5,
+      "survivors": 5,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 44.09999999999999,
+              "effectiveUptime": 44.09999999999999,
+              "armorPrevented": 1141.8833837703114,
+              "healthDamagePrevented": 1141.8833837703114,
+              "procs": 4
+            },
+            "Illidan": {
+              "uptime": 64.40000000000023,
+              "effectiveUptime": 64.40000000000023,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 5,
+      "spec": "holy",
+      "boss": "sapphiron",
+      "seed": 503,
+      "result": "won",
+      "seconds": 85.8,
+      "survivors": 5,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 75.39999999999972,
+              "effectiveUptime": 75.39999999999972,
+              "armorPrevented": 2069.663633083691,
+              "healthDamagePrevented": 2069.663633083691,
+              "procs": 7
+            },
+            "Illidan": {
+              "uptime": 14.999999999999957,
+              "effectiveUptime": 14.999999999999957,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "druid",
+      "boss": "rend",
+      "seed": 17,
+      "result": "won",
+      "seconds": 197.9,
+      "survivors": 20,
+      "effects": [
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 86.39999999999816,
+              "effectiveUptime": 81.49999999999758,
+              "armorPrevented": 7016.919232977669,
+              "healthDamagePrevented": 7016.919232977669,
+              "procs": 9
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Illidan": {
+              "uptime": 29.800000000000296,
+              "effectiveUptime": 29.800000000000296,
+              "armorPrevented": 74.76334631177582,
+              "healthDamagePrevented": 74.76334631177582,
+              "procs": 2
+            },
+            "Cairne": {
+              "uptime": 29.800000000000182,
+              "effectiveUptime": 18.999999999999858,
+              "armorPrevented": 1868.857606145124,
+              "healthDamagePrevented": 1868.857606145124,
+              "procs": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "druid",
+      "boss": "rend",
+      "seed": 91,
+      "result": "won",
+      "seconds": 201.7,
+      "survivors": 20,
+      "effects": [
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 125.79999999999636,
+              "effectiveUptime": 125.79999999999636,
+              "armorPrevented": 10196.496161908763,
+              "healthDamagePrevented": 10187.98486753802,
+              "procs": 14
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Cairne": {
+              "uptime": 29.90000000000007,
+              "effectiveUptime": 20.199999999999598,
+              "armorPrevented": 1836.4504801338521,
+              "healthDamagePrevented": 1836.4504801338521,
+              "procs": 2
+            },
+            "Gavinrad": {
+              "uptime": 14.90000000000002,
+              "effectiveUptime": 14.90000000000002,
+              "armorPrevented": 32.17910518793062,
+              "healthDamagePrevented": 32.17910518793062,
+              "procs": 1
+            },
+            "Illidan": {
+              "uptime": 3.499999999999801,
+              "effectiveUptime": 3.499999999999801,
+              "armorPrevented": 24.921115437258607,
+              "healthDamagePrevented": 24.921115437258607,
+              "procs": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "druid",
+      "boss": "rend",
+      "seed": 503,
+      "result": "won",
+      "seconds": 203.6,
+      "survivors": 20,
+      "effects": [
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 83.6999999999988,
+              "effectiveUptime": 68.09999999999883,
+              "armorPrevented": 5771.014162214251,
+              "healthDamagePrevented": 5771.014162214251,
+              "procs": 7
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Illidan": {
+              "uptime": 29.900000000000112,
+              "effectiveUptime": 29.900000000000112,
+              "armorPrevented": 74.76334631177582,
+              "healthDamagePrevented": 74.76334631177582,
+              "procs": 2
+            },
+            "Cairne": {
+              "uptime": 37.19999999999982,
+              "effectiveUptime": 33.30000000000004,
+              "armorPrevented": 2294.9616717366866,
+              "healthDamagePrevented": 2294.9616717366866,
+              "procs": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "druid",
+      "boss": "patchwerk",
+      "seed": 17,
+      "result": "lost",
+      "seconds": 104.1,
+      "survivors": 0,
+      "effects": [
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Gavinrad": {
+              "uptime": 64.20000000000013,
+              "effectiveUptime": 46.29999999999997,
+              "armorPrevented": 7620.06438935396,
+              "healthDamagePrevented": 6398.436264278425,
+              "procs": 6
+            },
+            "Cairne": {
+              "uptime": 15,
+              "effectiveUptime": 15,
+              "armorPrevented": 1881.3072820322832,
+              "healthDamagePrevented": 1881.3072820322832,
+              "procs": 1
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Gavinrad": {
+              "uptime": 34.70000000000005,
+              "effectiveUptime": 17.90000000000016,
+              "armorPrevented": 3516.952795086443,
+              "healthDamagePrevented": 2881.2592022736862,
+              "procs": 3
+            },
+            "Cairne": {
+              "uptime": 22.39999999999975,
+              "effectiveUptime": 22.39999999999975,
+              "armorPrevented": 3725.824451396071,
+              "healthDamagePrevented": 3135.512136720472,
+              "procs": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "druid",
+      "boss": "patchwerk",
+      "seed": 91,
+      "result": "lost",
+      "seconds": 78.1,
+      "survivors": 0,
+      "effects": [
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Gavinrad": {
+              "uptime": 15,
+              "effectiveUptime": 9.599999999999966,
+              "armorPrevented": 1758.4763975432215,
+              "healthDamagePrevented": 1490.4251475130077,
+              "procs": 1
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Gavinrad": {
+              "uptime": 22.100000000000108,
+              "effectiveUptime": 22.100000000000108,
+              "armorPrevented": 4103.111594267517,
+              "healthDamagePrevented": 3219.642268373056,
+              "procs": 2
+            },
+            "Cairne": {
+              "uptime": 20.40000000000029,
+              "effectiveUptime": 20.40000000000029,
+              "armorPrevented": 2785.170810379929,
+              "healthDamagePrevented": 2194.8584957043304,
+              "procs": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "druid",
+      "boss": "patchwerk",
+      "seed": 503,
+      "result": "lost",
+      "seconds": 62,
+      "survivors": 0,
+      "effects": [
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 22.400000000000105,
+              "effectiveUptime": 22.400000000000105,
+              "armorPrevented": 4906.449080747268,
+              "healthDamagePrevented": 4040.916513708681,
+              "procs": 5
+            },
+            "Gavinrad": {
+              "uptime": 4.40000000000002,
+              "effectiveUptime": 4.40000000000002,
+              "armorPrevented": 1172.3175983621477,
+              "healthDamagePrevented": 586.1587991810743,
+              "procs": 1
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Gavinrad": {
+              "uptime": 12.79999999999999,
+              "effectiveUptime": 8.39999999999997,
+              "armorPrevented": 1758.4763975432215,
+              "healthDamagePrevented": 1185.5839466940815,
+              "procs": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "druid",
+      "boss": "sapphiron",
+      "seed": 17,
+      "result": "won",
+      "seconds": 219.5,
+      "survivors": 20,
+      "effects": [
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 45.800000000000296,
+              "effectiveUptime": 45.800000000000296,
+              "armorPrevented": 2626.3944740798843,
+              "healthDamagePrevented": 2626.3944740798843,
+              "procs": 4
+            },
+            "Illidan": {
+              "uptime": 4.799999999999727,
+              "effectiveUptime": 4.799999999999727,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 1
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Cairne": {
+              "uptime": 44.900000000000084,
+              "effectiveUptime": 44.899999999999814,
+              "armorPrevented": 2976.580403957202,
+              "healthDamagePrevented": 2976.580403957202,
+              "procs": 3
+            },
+            "Illidan": {
+              "uptime": 44.700000000000315,
+              "effectiveUptime": 44.700000000000315,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 3
+            },
+            "Gavinrad": {
+              "uptime": 14.900000000000148,
+              "effectiveUptime": 14.900000000000148,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "druid",
+      "boss": "sapphiron",
+      "seed": 91,
+      "result": "won",
+      "seconds": 220,
+      "survivors": 20,
+      "effects": [
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 100.19999999999777,
+              "effectiveUptime": 100.19999999999777,
+              "armorPrevented": 7353.904527423676,
+              "healthDamagePrevented": 7353.904527423676,
+              "procs": 9
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Illidan": {
+              "uptime": 59.700000000000415,
+              "effectiveUptime": 59.700000000000415,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 4
+            },
+            "Cairne": {
+              "uptime": 14.900000000000148,
+              "effectiveUptime": 7.799999999999557,
+              "armorPrevented": 700.3718597546358,
+              "healthDamagePrevented": 700.3718597546358,
+              "procs": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "druid",
+      "boss": "sapphiron",
+      "seed": 503,
+      "result": "won",
+      "seconds": 218.1,
+      "survivors": 20,
+      "effects": [
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Illidan": {
+              "uptime": 14.900000000000162,
+              "effectiveUptime": 14.900000000000162,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 1
+            },
+            "Cairne": {
+              "uptime": 16.299999999999926,
+              "effectiveUptime": 16.299999999999926,
+              "armorPrevented": 1050.5577896319537,
+              "healthDamagePrevented": 1050.5577896319537,
+              "procs": 2
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Illidan": {
+              "uptime": 17.299999999999848,
+              "effectiveUptime": 17.299999999999848,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 2
+            },
+            "Cairne": {
+              "uptime": 29.900000000000055,
+              "effectiveUptime": 29.900000000000055,
+              "armorPrevented": 1750.9296493865895,
+              "healthDamagePrevented": 1750.9296493865895,
+              "procs": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "shaman",
+      "boss": "rend",
+      "seed": 17,
+      "result": "won",
+      "seconds": 201.7,
+      "survivors": 20,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Cairne": {
+              "uptime": 89.70000000000019,
+              "effectiveUptime": 64.19999999999942,
+              "armorPrevented": 6361.5595715846885,
+              "healthDamagePrevented": 6361.5595715846885,
+              "procs": 6
+            }
+          }
+        },
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 73.6999999999995,
+              "effectiveUptime": 48.69999999999908,
+              "armorPrevented": 4163.819277881811,
+              "healthDamagePrevented": 4131.41215187054,
+              "procs": 6
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Cairne": {
+              "uptime": 72.69999999999862,
+              "effectiveUptime": 52.59999999999757,
+              "armorPrevented": 5312.502970611415,
+              "healthDamagePrevented": 5312.502970611415,
+              "procs": 7
+            },
+            "Illidan": {
+              "uptime": 14.900000000000162,
+              "effectiveUptime": 14.900000000000162,
+              "armorPrevented": 49.84223087451721,
+              "healthDamagePrevented": 49.84223087451721,
+              "procs": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "shaman",
+      "boss": "rend",
+      "seed": 91,
+      "result": "won",
+      "seconds": 198.4,
+      "survivors": 20,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Cairne": {
+              "uptime": 63.999999999999055,
+              "effectiveUptime": 36.599999999998246,
+              "armorPrevented": 3114.76267690854,
+              "healthDamagePrevented": 3114.76267690854,
+              "procs": 6
+            }
+          }
+        },
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 109.59999999999894,
+              "effectiveUptime": 94.09999999999897,
+              "armorPrevented": 6393.966697595959,
+              "healthDamagePrevented": 6393.966697595959,
+              "procs": 9
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Cairne": {
+              "uptime": 29.90000000000007,
+              "effectiveUptime": 20.499999999999297,
+              "armorPrevented": 1672.0091363549786,
+              "healthDamagePrevented": 1672.0091363549786,
+              "procs": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "shaman",
+      "boss": "rend",
+      "seed": 503,
+      "result": "won",
+      "seconds": 200.6,
+      "survivors": 20,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Cairne": {
+              "uptime": 48.69999999999983,
+              "effectiveUptime": 40.79999999999934,
+              "armorPrevented": 2524.217267538104,
+              "healthDamagePrevented": 2524.217267538104,
+              "procs": 4
+            }
+          }
+        },
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 74.19999999999918,
+              "effectiveUptime": 66.29999999999878,
+              "armorPrevented": 4589.923343473374,
+              "healthDamagePrevented": 4589.923343473374,
+              "procs": 6
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Illidan": {
+              "uptime": 14.900000000000148,
+              "effectiveUptime": 14.900000000000148,
+              "armorPrevented": 49.84223087451721,
+              "healthDamagePrevented": 49.84223087451721,
+              "procs": 1
+            },
+            "Cairne": {
+              "uptime": 14.900000000000091,
+              "effectiveUptime": 14.900000000000091,
+              "armorPrevented": 1245.905070763416,
+              "healthDamagePrevented": 1245.905070763416,
+              "procs": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "shaman",
+      "boss": "patchwerk",
+      "seed": 17,
+      "result": "lost",
+      "seconds": 72,
+      "survivors": 0,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Gavinrad": {
+              "uptime": 19.69999999999999,
+              "effectiveUptime": 5.700000000000008,
+              "armorPrevented": 1172.3175983621477,
+              "healthDamagePrevented": 994.4251475130077,
+              "procs": 2
+            },
+            "Cairne": {
+              "uptime": 0.5000000000000071,
+              "effectiveUptime": 0.5000000000000071,
+              "armorPrevented": 903.863528347646,
+              "healthDamagePrevented": 313.5512136720472,
+              "procs": 1
+            }
+          }
+        },
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 15,
+              "effectiveUptime": 1.699999999999994,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 1
+            },
+            "Gavinrad": {
+              "uptime": 21.300000000000303,
+              "effectiveUptime": 9.80000000000014,
+              "armorPrevented": 1758.4763975432215,
+              "healthDamagePrevented": 672.5326363611603,
+              "procs": 3
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Cairne": {
+              "uptime": 27.20000000000011,
+              "effectiveUptime": 26.700000000000102,
+              "armorPrevented": 3449.063350392519,
+              "healthDamagePrevented": 3449.063350392519,
+              "procs": 3
+            },
+            "Gavinrad": {
+              "uptime": 19.400000000000276,
+              "effectiveUptime": 11.500000000000163,
+              "armorPrevented": 2344.6351967242954,
+              "healthDamagePrevented": 2272.116583055242,
+              "procs": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "shaman",
+      "boss": "patchwerk",
+      "seed": 91,
+      "result": "lost",
+      "seconds": 54,
+      "survivors": 0,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Gavinrad": {
+              "uptime": 14.600000000000035,
+              "effectiveUptime": 8.299999999999994,
+              "armorPrevented": 1172.3175983621477,
+              "healthDamagePrevented": 1172.3175983621477,
+              "procs": 3
+            },
+            "Cairne": {
+              "uptime": 11.6000000000001,
+              "effectiveUptime": 8.20000000000005,
+              "armorPrevented": 627.1024273440944,
+              "healthDamagePrevented": 627.1024273440944,
+              "procs": 1
+            }
+          }
+        },
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 16,
+              "effectiveUptime": 9.29999999999997,
+              "armorPrevented": 1254.2048546881888,
+              "healthDamagePrevented": 1254.2048546881888,
+              "procs": 2
+            },
+            "Gavinrad": {
+              "uptime": 1.900000000000027,
+              "effectiveUptime": 1.900000000000027,
+              "armorPrevented": 586.1587991810738,
+              "healthDamagePrevented": 0,
+              "procs": 1
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Gavinrad": {
+              "uptime": 15.700000000000031,
+              "effectiveUptime": 5.500000000000011,
+              "armorPrevented": 1758.4763975432215,
+              "healthDamagePrevented": 1541.5845389930037,
+              "procs": 3
+            },
+            "Cairne": {
+              "uptime": 3.4000000000000483,
+              "effectiveUptime": 3.4000000000000483,
+              "armorPrevented": 1217.4147420196932,
+              "healthDamagePrevented": 627.1024273440944,
+              "procs": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "shaman",
+      "boss": "patchwerk",
+      "seed": 503,
+      "result": "lost",
+      "seconds": 51,
+      "survivors": 0,
+      "effects": [
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 12.999999999999957,
+              "effectiveUptime": 7.5999999999999766,
+              "armorPrevented": 940.6536410161416,
+              "healthDamagePrevented": 940.6536410161416,
+              "procs": 2
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Gavinrad": {
+              "uptime": 3.7999999999999865,
+              "effectiveUptime": 3.7999999999999865,
+              "armorPrevented": 1172.3175983621477,
+              "healthDamagePrevented": 586.1587991810738,
+              "procs": 1
+            },
+            "Cairne": {
+              "uptime": 6.399999999999977,
+              "effectiveUptime": 5.399999999999981,
+              "armorPrevented": 2121.2782703673392,
+              "healthDamagePrevented": 1155.7870296692945,
+              "procs": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "shaman",
+      "boss": "sapphiron",
+      "seed": 17,
+      "result": "won",
+      "seconds": 217.2,
+      "survivors": 20,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Cairne": {
+              "uptime": 76.79999999999998,
+              "effectiveUptime": 50.39999999999986,
+              "armorPrevented": 3501.859298773179,
+              "healthDamagePrevented": 3501.859298773179,
+              "procs": 6
+            },
+            "Illidan": {
+              "uptime": 41.50000000000028,
+              "effectiveUptime": 41.50000000000028,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 3
+            }
+          }
+        },
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Gavinrad": {
+              "uptime": 14.900000000000011,
+              "effectiveUptime": 14.900000000000011,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 1
+            },
+            "Cairne": {
+              "uptime": 46.90000000000016,
+              "effectiveUptime": 38.399999999999466,
+              "armorPrevented": 2451.3015091412253,
+              "healthDamagePrevented": 2451.3015091412253,
+              "procs": 4
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Illidan": {
+              "uptime": 29.800000000000296,
+              "effectiveUptime": 19.09999999999991,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 2
+            },
+            "Cairne": {
+              "uptime": 48.20000000000019,
+              "effectiveUptime": 43.29999999999947,
+              "armorPrevented": 2626.3944740798843,
+              "healthDamagePrevented": 2626.3944740798843,
+              "procs": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "shaman",
+      "boss": "sapphiron",
+      "seed": 91,
+      "result": "won",
+      "seconds": 215.5,
+      "survivors": 20,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Cairne": {
+              "uptime": 104.60000000000059,
+              "effectiveUptime": 87.99999999999966,
+              "armorPrevented": 5602.9748780370865,
+              "healthDamagePrevented": 5602.9748780370865,
+              "procs": 8
+            },
+            "Illidan": {
+              "uptime": 44.700000000000294,
+              "effectiveUptime": 44.700000000000294,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 3
+            }
+          }
+        },
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 40.70000000000012,
+              "effectiveUptime": 22.80000000000026,
+              "armorPrevented": 1575.8366844479306,
+              "healthDamagePrevented": 1575.8366844479306,
+              "procs": 3
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Illidan": {
+              "uptime": 44.80000000000026,
+              "effectiveUptime": 44.80000000000026,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 3
+            },
+            "Cairne": {
+              "uptime": 14.900000000000148,
+              "effectiveUptime": 14.900000000000148,
+              "armorPrevented": 1050.5577896319537,
+              "healthDamagePrevented": 1050.5577896319537,
+              "procs": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "shaman",
+      "boss": "sapphiron",
+      "seed": 503,
+      "result": "won",
+      "seconds": 220.1,
+      "survivors": 20,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Gavinrad": {
+              "uptime": 14.900000000000148,
+              "effectiveUptime": 14.900000000000148,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 1
+            },
+            "Illidan": {
+              "uptime": 49.700000000000145,
+              "effectiveUptime": 49.700000000000145,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 4
+            }
+          }
+        },
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Illidan": {
+              "uptime": 15.000000000000007,
+              "effectiveUptime": 15.000000000000007,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 1
+            },
+            "Cairne": {
+              "uptime": 65.89999999999709,
+              "effectiveUptime": 60.69999999999739,
+              "armorPrevented": 2976.580403957202,
+              "healthDamagePrevented": 2976.580403957202,
+              "procs": 7
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Gavinrad": {
+              "uptime": 14.999999999999972,
+              "effectiveUptime": 14.999999999999972,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 1
+            },
+            "Cairne": {
+              "uptime": 39.19999999999976,
+              "effectiveUptime": 29.499999999999318,
+              "armorPrevented": 2451.3015091412253,
+              "healthDamagePrevented": 2451.3015091412253,
+              "procs": 3
+            },
+            "Illidan": {
+              "uptime": 14.900000000000148,
+              "effectiveUptime": 13.799999999999216,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "paladin",
+      "boss": "rend",
+      "seed": 17,
+      "result": "won",
+      "seconds": 198.7,
+      "survivors": 20,
+      "effects": [
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 138.39999999999728,
+              "effectiveUptime": 136.59999999999738,
+              "armorPrevented": 10919.075789046803,
+              "healthDamagePrevented": 10919.075789046803,
+              "procs": 13
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Illidan": {
+              "uptime": 14.999999999999964,
+              "effectiveUptime": 14.999999999999964,
+              "armorPrevented": 49.84223087451721,
+              "healthDamagePrevented": 49.84223087451721,
+              "procs": 1
+            },
+            "Cairne": {
+              "uptime": 46.30000000000025,
+              "effectiveUptime": 19.49999999999889,
+              "armorPrevented": 1639.6020103437068,
+              "healthDamagePrevented": 1639.6020103437068,
+              "procs": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "paladin",
+      "boss": "rend",
+      "seed": 91,
+      "result": "won",
+      "seconds": 201.1,
+      "survivors": 20,
+      "effects": [
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 137.3999999999994,
+              "effectiveUptime": 112.19999999999945,
+              "armorPrevented": 8950.591091145343,
+              "healthDamagePrevented": 8950.591091145343,
+              "procs": 11
+            },
+            "Illidan": {
+              "uptime": 15,
+              "effectiveUptime": 15,
+              "armorPrevented": 24.921115437258607,
+              "healthDamagePrevented": 24.921115437258607,
+              "procs": 1
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Cairne": {
+              "uptime": 55.90000000000016,
+              "effectiveUptime": 45.19999999999902,
+              "armorPrevented": 4099.005025859267,
+              "healthDamagePrevented": 4099.005025859267,
+              "procs": 5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "paladin",
+      "boss": "rend",
+      "seed": 503,
+      "result": "won",
+      "seconds": 200.1,
+      "survivors": 20,
+      "effects": [
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 100.1999999999996,
+              "effectiveUptime": 99.89999999999962,
+              "armorPrevented": 6688.036545419922,
+              "healthDamagePrevented": 6688.036545419922,
+              "procs": 10
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Cairne": {
+              "uptime": 32.59999999999983,
+              "effectiveUptime": 16.000000000000092,
+              "armorPrevented": 1213.4979447521441,
+              "healthDamagePrevented": 1213.4979447521441,
+              "procs": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "paladin",
+      "boss": "patchwerk",
+      "seed": 17,
+      "result": "lost",
+      "seconds": 69,
+      "survivors": 0,
+      "effects": [
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Gavinrad": {
+              "uptime": 15,
+              "effectiveUptime": 15,
+              "armorPrevented": 1758.4763975432215,
+              "healthDamagePrevented": 1531.8400358612053,
+              "procs": 1
+            },
+            "Cairne": {
+              "uptime": 7.400000000000105,
+              "effectiveUptime": 7.400000000000105,
+              "armorPrevented": 1844.5171693637876,
+              "healthDamagePrevented": 1254.204854688189,
+              "procs": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "paladin",
+      "boss": "patchwerk",
+      "seed": 91,
+      "result": "lost",
+      "seconds": 72,
+      "survivors": 0,
+      "effects": [
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Gavinrad": {
+              "uptime": 15,
+              "effectiveUptime": 12.499999999999964,
+              "armorPrevented": 586.1587991810738,
+              "healthDamagePrevented": 586.1587991810738,
+              "procs": 1
+            },
+            "Cairne": {
+              "uptime": 23.30000000000033,
+              "effectiveUptime": 16.90000000000024,
+              "armorPrevented": 2194.8584957043304,
+              "healthDamagePrevented": 2194.8584957043304,
+              "procs": 2
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Cairne": {
+              "uptime": 21.300000000000097,
+              "effectiveUptime": 13.400000000000112,
+              "armorPrevented": 2471.619596707882,
+              "healthDamagePrevented": 1881.3072820322832,
+              "procs": 2
+            },
+            "Gavinrad": {
+              "uptime": 18.200000000000024,
+              "effectiveUptime": 18.200000000000024,
+              "armorPrevented": 2930.7939959053692,
+              "healthDamagePrevented": 2558.901545056229,
+              "procs": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "paladin",
+      "boss": "patchwerk",
+      "seed": 503,
+      "result": "lost",
+      "seconds": 48,
+      "survivors": 0,
+      "effects": [
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 8.999999999999972,
+              "effectiveUptime": 5.099999999999985,
+              "armorPrevented": 627.1024273440944,
+              "healthDamagePrevented": 627.1024273440944,
+              "procs": 1
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Cairne": {
+              "uptime": 3.899999999999986,
+              "effectiveUptime": 3.899999999999986,
+              "armorPrevented": 1494.1758430232449,
+              "healthDamagePrevented": 903.863528347646,
+              "procs": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "paladin",
+      "boss": "sapphiron",
+      "seed": 17,
+      "result": "lost",
+      "seconds": 302,
+      "survivors": 0,
+      "effects": [
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 44.90000000000016,
+              "effectiveUptime": 37.79999999999957,
+              "armorPrevented": 2976.580403957202,
+              "healthDamagePrevented": 2976.580403957202,
+              "procs": 3
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Cairne": {
+              "uptime": 29.900000000000126,
+              "effectiveUptime": 29.900000000000126,
+              "armorPrevented": 1750.9296493865895,
+              "healthDamagePrevented": 1750.9296493865895,
+              "procs": 2
+            },
+            "Illidan": {
+              "uptime": 14.900000000000148,
+              "effectiveUptime": 14.900000000000148,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "paladin",
+      "boss": "sapphiron",
+      "seed": 91,
+      "result": "won",
+      "seconds": 237.5,
+      "survivors": 13,
+      "effects": [
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 44.80000000000016,
+              "effectiveUptime": 44.80000000000016,
+              "armorPrevented": 3151.673368895861,
+              "healthDamagePrevented": 3151.673368895861,
+              "procs": 3
+            },
+            "Illidan": {
+              "uptime": 15,
+              "effectiveUptime": 15,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 1
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Cairne": {
+              "uptime": 44.90000000000013,
+              "effectiveUptime": 30.99999999999988,
+              "armorPrevented": 2626.3944740798843,
+              "healthDamagePrevented": 2626.3944740798843,
+              "procs": 3
+            },
+            "Illidan": {
+              "uptime": 77.19999999999983,
+              "effectiveUptime": 77.19999999999983,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "paladin",
+      "boss": "sapphiron",
+      "seed": 503,
+      "result": "won",
+      "seconds": 219,
+      "survivors": 17,
+      "effects": [
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 97.4999999999991,
+              "effectiveUptime": 82.09999999999988,
+              "armorPrevented": 5077.69598322111,
+              "healthDamagePrevented": 5077.69598322111,
+              "procs": 10
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Cairne": {
+              "uptime": 74.6000000000005,
+              "effectiveUptime": 70.5999999999998,
+              "armorPrevented": 4377.324123466474,
+              "healthDamagePrevented": 4377.324123466474,
+              "procs": 5
+            },
+            "Illidan": {
+              "uptime": 14.900000000000148,
+              "effectiveUptime": 14.900000000000148,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "discipline",
+      "boss": "rend",
+      "seed": 17,
+      "result": "won",
+      "seconds": 203.1,
+      "survivors": 20,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 42.10000000000016,
+              "effectiveUptime": 31.700000000000138,
+              "armorPrevented": 2262.5545457254148,
+              "healthDamagePrevented": 2262.5545457254148,
+              "procs": 4
+            },
+            "Illidan": {
+              "uptime": 14.999999999999957,
+              "effectiveUptime": 14.999999999999957,
+              "armorPrevented": 49.84223087451721,
+              "healthDamagePrevented": 49.842230874517185,
+              "procs": 1
+            }
+          }
+        },
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 110.59999999999815,
+              "effectiveUptime": 92.49999999999785,
+              "armorPrevented": 7901.534490172069,
+              "healthDamagePrevented": 7901.534490172069,
+              "procs": 10
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Cairne": {
+              "uptime": 56.89999999999945,
+              "effectiveUptime": 39.299999999998974,
+              "armorPrevented": 3082.355550897268,
+              "healthDamagePrevented": 3082.355550897268,
+              "procs": 4
+            },
+            "Illidan": {
+              "uptime": 14.900000000000148,
+              "effectiveUptime": 14.900000000000148,
+              "armorPrevented": 24.921115437258607,
+              "healthDamagePrevented": 24.921115437258607,
+              "procs": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "discipline",
+      "boss": "rend",
+      "seed": 91,
+      "result": "won",
+      "seconds": 197,
+      "survivors": 20,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 50.6999999999998,
+              "effectiveUptime": 26.399999999999267,
+              "armorPrevented": 2065.7060759352694,
+              "healthDamagePrevented": 2058.613473802986,
+              "procs": 4
+            }
+          }
+        },
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 131.09999999999923,
+              "effectiveUptime": 110.39999999999863,
+              "armorPrevented": 8918.18396513407,
+              "healthDamagePrevented": 8918.18396513407,
+              "procs": 11
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Cairne": {
+              "uptime": 42.29999999999937,
+              "effectiveUptime": 21.199999999999108,
+              "armorPrevented": 2262.5545457254148,
+              "healthDamagePrevented": 2262.5545457254148,
+              "procs": 3
+            },
+            "Illidan": {
+              "uptime": 14.900000000000148,
+              "effectiveUptime": 14.900000000000148,
+              "armorPrevented": 49.84223087451721,
+              "healthDamagePrevented": 49.84223087451721,
+              "procs": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "discipline",
+      "boss": "rend",
+      "seed": 503,
+      "result": "won",
+      "seconds": 201.4,
+      "survivors": 20,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 64.9999999999999,
+              "effectiveUptime": 39.399999999998826,
+              "armorPrevented": 2853.099955095851,
+              "healthDamagePrevented": 2853.099955095851,
+              "procs": 7
+            },
+            "Gavinrad": {
+              "uptime": 14.999999999999957,
+              "effectiveUptime": 14.999999999999957,
+              "armorPrevented": 57.81330762577366,
+              "healthDamagePrevented": 57.81330762577366,
+              "procs": 1
+            }
+          }
+        },
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 127.29999999999897,
+              "effectiveUptime": 111.59999999999741,
+              "armorPrevented": 9673.170718283383,
+              "healthDamagePrevented": 9673.170718283383,
+              "procs": 13
+            },
+            "Illidan": {
+              "uptime": 14.999999999999957,
+              "effectiveUptime": 14.999999999999957,
+              "armorPrevented": 49.84223087451721,
+              "healthDamagePrevented": 49.842230874517185,
+              "procs": 1
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Cairne": {
+              "uptime": 39.59999999999968,
+              "effectiveUptime": 27.69999999999942,
+              "armorPrevented": 2327.3687977479585,
+              "healthDamagePrevented": 2327.3687977479585,
+              "procs": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "discipline",
+      "boss": "patchwerk",
+      "seed": 17,
+      "result": "lost",
+      "seconds": 112.1,
+      "survivors": 0,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Inspiration",
+          "tanks": {
+            "Gavinrad": {
+              "uptime": 65.59999999999954,
+              "effectiveUptime": 20.400000000000198,
+              "armorPrevented": 3516.952795086443,
+              "healthDamagePrevented": 3516.9527950864426,
+              "procs": 7
+            },
+            "Cairne": {
+              "uptime": 15,
+              "effectiveUptime": 5.1000000000000725,
+              "armorPrevented": 313.5512136720472,
+              "healthDamagePrevented": 313.5512136720472,
+              "procs": 1
+            }
+          }
+        },
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Gavinrad": {
+              "uptime": 36.50000000000009,
+              "effectiveUptime": 18.500000000000245,
+              "armorPrevented": 2344.6351967242954,
+              "healthDamagePrevented": 2344.6351967242954,
+              "procs": 3
+            },
+            "Cairne": {
+              "uptime": 35.40000000000023,
+              "effectiveUptime": 26.00000000000031,
+              "armorPrevented": 2821.960923048425,
+              "healthDamagePrevented": 2821.960923048425,
+              "procs": 4
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Gavinrad": {
+              "uptime": 70.19999999999958,
+              "effectiveUptime": 39.19999999999922,
+              "armorPrevented": 5861.5879918107385,
+              "healthDamagePrevented": 5275.429192629665,
+              "procs": 6
+            },
+            "Cairne": {
+              "uptime": 14.999999999999979,
+              "effectiveUptime": 14.999999999999979,
+              "armorPrevented": 2194.8584957043304,
+              "healthDamagePrevented": 2194.8584957043304,
+              "procs": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "discipline",
+      "boss": "patchwerk",
+      "seed": 91,
+      "result": "lost",
+      "seconds": 46,
+      "survivors": 0,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Inspiration",
+          "tanks": {
+            "Gavinrad": {
+              "uptime": 15.099999999999985,
+              "effectiveUptime": 4.1000000000000245,
+              "armorPrevented": 586.1587991810738,
+              "healthDamagePrevented": 0,
+              "procs": 3
+            }
+          }
+        },
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Gavinrad": {
+              "uptime": 13.999999999999986,
+              "effectiveUptime": 10.999999999999961,
+              "armorPrevented": 1758.4763975432215,
+              "healthDamagePrevented": 1658.2171208600485,
+              "procs": 2
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Cairne": {
+              "uptime": 14.600000000000035,
+              "effectiveUptime": 14.600000000000035,
+              "armorPrevented": 2471.619596707882,
+              "healthDamagePrevented": 1881.3072820322832,
+              "procs": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "discipline",
+      "boss": "patchwerk",
+      "seed": 503,
+      "result": "lost",
+      "seconds": 38,
+      "survivors": 0,
+      "effects": []
+    },
+    {
+      "size": 20,
+      "spec": "discipline",
+      "boss": "sapphiron",
+      "seed": 17,
+      "result": "lost",
+      "seconds": 834.9,
+      "survivors": 3,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 51.1999999999999,
+              "effectiveUptime": 42.09999999999999,
+              "armorPrevented": 2451.3015091412253,
+              "healthDamagePrevented": 2451.3015091412253,
+              "procs": 7
+            }
+          }
+        },
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 43.1000000000002,
+              "effectiveUptime": 34.39999999999984,
+              "armorPrevented": 2451.3015091412253,
+              "healthDamagePrevented": 2276.2085442025664,
+              "procs": 4
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Cairne": {
+              "uptime": 54.69999999999873,
+              "effectiveUptime": 46.49999999999885,
+              "armorPrevented": 3151.673368895861,
+              "healthDamagePrevented": 3151.673368895861,
+              "procs": 4
+            },
+            "Illidan": {
+              "uptime": 29.90000000000012,
+              "effectiveUptime": 29.90000000000012,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "discipline",
+      "boss": "sapphiron",
+      "seed": 91,
+      "result": "won",
+      "seconds": 305.7,
+      "survivors": 9,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 45,
+              "effectiveUptime": 31.999999999999993,
+              "armorPrevented": 1926.0226143252485,
+              "healthDamagePrevented": 1926.0226143252485,
+              "procs": 3
+            },
+            "Gavinrad": {
+              "uptime": 56.40000000000177,
+              "effectiveUptime": 43.40000000000009,
+              "armorPrevented": 3129.4977783720824,
+              "healthDamagePrevented": 3129.4977783720824,
+              "procs": 4
+            }
+          }
+        },
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 34.599999999999895,
+              "effectiveUptime": 30.999999999999105,
+              "armorPrevented": 2451.3015091412253,
+              "healthDamagePrevented": 2451.3015091412253,
+              "procs": 3
+            },
+            "Illidan": {
+              "uptime": 14.900000000000011,
+              "effectiveUptime": 14.600000000000163,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 1
+            },
+            "Gavinrad": {
+              "uptime": 58.00000000000338,
+              "effectiveUptime": 34.000000000003325,
+              "armorPrevented": 1738.609876873379,
+              "healthDamagePrevented": 1738.609876873379,
+              "procs": 6
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Illidan": {
+              "uptime": 57.49999999999934,
+              "effectiveUptime": 57.49999999999934,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 4
+            },
+            "Cairne": {
+              "uptime": 44.80000000000026,
+              "effectiveUptime": 42.00000000000047,
+              "armorPrevented": 2976.580403957202,
+              "healthDamagePrevented": 2976.580403957202,
+              "procs": 3
+            },
+            "Gavinrad": {
+              "uptime": 37.900000000001626,
+              "effectiveUptime": 27.40000000000299,
+              "armorPrevented": 695.4439507493516,
+              "healthDamagePrevented": 695.4439507493516,
+              "procs": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "discipline",
+      "boss": "sapphiron",
+      "seed": 503,
+      "result": "lost",
+      "seconds": 834.9,
+      "survivors": 3,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Inspiration",
+          "tanks": {
+            "Illidan": {
+              "uptime": 14.90000000000001,
+              "effectiveUptime": 14.90000000000001,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 1
+            },
+            "Cairne": {
+              "uptime": 45,
+              "effectiveUptime": 41.699999999999335,
+              "armorPrevented": 2276.2085442025664,
+              "healthDamagePrevented": 2276.2085442025664,
+              "procs": 3
+            }
+          }
+        },
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 46.00000000000014,
+              "effectiveUptime": 33.699999999998994,
+              "armorPrevented": 2451.3015091412253,
+              "healthDamagePrevented": 2451.3015091412253,
+              "procs": 4
+            },
+            "Gavinrad": {
+              "uptime": 14.900000000000011,
+              "effectiveUptime": 14.900000000000011,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 1
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Cairne": {
+              "uptime": 73.29999999999964,
+              "effectiveUptime": 37.999999999999375,
+              "armorPrevented": 3151.673368895861,
+              "healthDamagePrevented": 3151.673368895861,
+              "procs": 6
+            },
+            "Illidan": {
+              "uptime": 29.999999999999922,
+              "effectiveUptime": 29.999999999999922,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "holy",
+      "boss": "rend",
+      "seed": 17,
+      "result": "won",
+      "seconds": 201.7,
+      "survivors": 20,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 56.90000000000006,
+              "effectiveUptime": 33.50000000000012,
+              "armorPrevented": 2853.099955095851,
+              "healthDamagePrevented": 2853.099955095851,
+              "procs": 4
+            }
+          }
+        },
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 114.89999999999887,
+              "effectiveUptime": 99.29999999999791,
+              "armorPrevented": 9082.625308912946,
+              "healthDamagePrevented": 9050.218182901674,
+              "procs": 12
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Cairne": {
+              "uptime": 29.800000000000153,
+              "effectiveUptime": 23.300000000000153,
+              "armorPrevented": 1639.6020103437068,
+              "healthDamagePrevented": 1639.6020103437068,
+              "procs": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "holy",
+      "boss": "rend",
+      "seed": 91,
+      "result": "won",
+      "seconds": 200.7,
+      "survivors": 20,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 73.79999999999919,
+              "effectiveUptime": 50.59999999999881,
+              "armorPrevented": 4066.597899847995,
+              "healthDamagePrevented": 4066.597899847995,
+              "procs": 6
+            },
+            "Illidan": {
+              "uptime": 15,
+              "effectiveUptime": 15,
+              "armorPrevented": 24.921115437258607,
+              "healthDamagePrevented": 24.921115437258607,
+              "procs": 1
+            },
+            "Gavinrad": {
+              "uptime": 14.900000000000091,
+              "effectiveUptime": 14.900000000000091,
+              "armorPrevented": 57.81330762577366,
+              "healthDamagePrevented": 57.81330762577366,
+              "procs": 1
+            }
+          }
+        },
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 103.9999999999998,
+              "effectiveUptime": 84.1999999999993,
+              "armorPrevented": 6787.663637176252,
+              "healthDamagePrevented": 6782.602342805509,
+              "procs": 8
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Illidan": {
+              "uptime": 14.900000000000148,
+              "effectiveUptime": 14.900000000000148,
+              "armorPrevented": 49.84223087451721,
+              "healthDamagePrevented": 49.84223087451721,
+              "procs": 1
+            },
+            "Cairne": {
+              "uptime": 14.900000000000091,
+              "effectiveUptime": 10.999999999999375,
+              "armorPrevented": 1245.905070763416,
+              "healthDamagePrevented": 1245.905070763416,
+              "procs": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "holy",
+      "boss": "rend",
+      "seed": 503,
+      "result": "won",
+      "seconds": 202.3,
+      "survivors": 20,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 81.69999999999865,
+              "effectiveUptime": 63.799999999997944,
+              "armorPrevented": 4557.516217462102,
+              "healthDamagePrevented": 4557.516217462102,
+              "procs": 6
+            }
+          }
+        },
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 60.9000000000001,
+              "effectiveUptime": 36.099999999999824,
+              "armorPrevented": 2656.2514853057055,
+              "healthDamagePrevented": 2524.458883173422,
+              "procs": 5
+            },
+            "Illidan": {
+              "uptime": 30,
+              "effectiveUptime": 30,
+              "armorPrevented": 74.76334631177582,
+              "healthDamagePrevented": 74.76334631177582,
+              "procs": 2
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Cairne": {
+              "uptime": 31.700000000000003,
+              "effectiveUptime": 26.999999999999996,
+              "armorPrevented": 2688.6586113169774,
+              "healthDamagePrevented": 2688.6586113169774,
+              "procs": 3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "holy",
+      "boss": "patchwerk",
+      "seed": 17,
+      "result": "lost",
+      "seconds": 46,
+      "survivors": 0,
+      "effects": [
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Cairne": {
+              "uptime": 1.399999999999995,
+              "effectiveUptime": 1.399999999999995,
+              "armorPrevented": 903.863528347646,
+              "healthDamagePrevented": 313.5512136720472,
+              "procs": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "holy",
+      "boss": "patchwerk",
+      "seed": 91,
+      "result": "lost",
+      "seconds": 56,
+      "survivors": 0,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Inspiration",
+          "tanks": {
+            "Gavinrad": {
+              "uptime": 2.9999999999999893,
+              "effectiveUptime": 2.9999999999999893,
+              "armorPrevented": 586.1587991810738,
+              "healthDamagePrevented": 0,
+              "procs": 1
+            }
+          }
+        },
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 3.9000000000000554,
+              "effectiveUptime": 3.9000000000000554,
+              "armorPrevented": 1217.4147420196932,
+              "healthDamagePrevented": 903.863528347646,
+              "procs": 3
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Cairne": {
+              "uptime": 14.900000000000004,
+              "effectiveUptime": 11.699999999999994,
+              "armorPrevented": 1530.9659556917404,
+              "healthDamagePrevented": 1530.9659556917404,
+              "procs": 1
+            },
+            "Gavinrad": {
+              "uptime": 4.399999999999984,
+              "effectiveUptime": 1.399999999999995,
+              "armorPrevented": 586.1587991810738,
+              "healthDamagePrevented": 586.1587991810738,
+              "procs": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "holy",
+      "boss": "patchwerk",
+      "seed": 503,
+      "result": "lost",
+      "seconds": 44,
+      "survivors": 0,
+      "effects": [
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 8.999999999999972,
+              "effectiveUptime": 7.5999999999999766,
+              "armorPrevented": 1217.4147420196932,
+              "healthDamagePrevented": 1217.4147420196932,
+              "procs": 1
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Cairne": {
+              "uptime": 1.399999999999995,
+              "effectiveUptime": 1.399999999999995,
+              "armorPrevented": 903.863528347646,
+              "healthDamagePrevented": 313.5512136720472,
+              "procs": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "holy",
+      "boss": "sapphiron",
+      "seed": 17,
+      "result": "won",
+      "seconds": 264.8,
+      "survivors": 6,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Inspiration",
+          "tanks": {
+            "Illidan": {
+              "uptime": 69.69999999999968,
+              "effectiveUptime": 69.69999999999968,
+              "armorPrevented": 269.2933640564397,
+              "healthDamagePrevented": 269.2933640564397,
+              "procs": 5
+            },
+            "Cairne": {
+              "uptime": 67.40000000000015,
+              "effectiveUptime": 60.69999999999967,
+              "armorPrevented": 4202.231158527815,
+              "healthDamagePrevented": 4202.231158527815,
+              "procs": 6
+            }
+          }
+        },
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 29.90000000000009,
+              "effectiveUptime": 29.90000000000009,
+              "armorPrevented": 1400.7437195092716,
+              "healthDamagePrevented": 1400.7437195092716,
+              "procs": 2
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Illidan": {
+              "uptime": 14.999999999999957,
+              "effectiveUptime": 9.999999999999716,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 1
+            },
+            "Gavinrad": {
+              "uptime": 14.900000000000148,
+              "effectiveUptime": 14.900000000000148,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "holy",
+      "boss": "sapphiron",
+      "seed": 91,
+      "result": "lost",
+      "seconds": 834.9,
+      "survivors": 3,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 71.00000000000013,
+              "effectiveUptime": 46.09999999999983,
+              "armorPrevented": 3151.673368895861,
+              "healthDamagePrevented": 3151.673368895861,
+              "procs": 6
+            },
+            "Illidan": {
+              "uptime": 15,
+              "effectiveUptime": 15,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 1
+            }
+          }
+        },
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 29.900000000000162,
+              "effectiveUptime": 29.900000000000162,
+              "armorPrevented": 1400.7437195092716,
+              "healthDamagePrevented": 1400.7437195092716,
+              "procs": 2
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Cairne": {
+              "uptime": 29.80000000000024,
+              "effectiveUptime": 29.80000000000024,
+              "armorPrevented": 1926.0226143252485,
+              "healthDamagePrevented": 1926.0226143252485,
+              "procs": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "size": 20,
+      "spec": "holy",
+      "boss": "sapphiron",
+      "seed": 503,
+      "result": "won",
+      "seconds": 261.3,
+      "survivors": 11,
+      "effects": [
+        {
+          "healer": "Player",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 102.19999999999993,
+              "effectiveUptime": 83.3000000000002,
+              "armorPrevented": 4552.417088405133,
+              "healthDamagePrevented": 4552.417088405133,
+              "procs": 8
+            },
+            "Illidan": {
+              "uptime": 29.8000000000001,
+              "effectiveUptime": 29.8000000000001,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 2
+            }
+          }
+        },
+        {
+          "healer": "Tyrande",
+          "buff": "Inspiration",
+          "tanks": {
+            "Cairne": {
+              "uptime": 42.500000000000114,
+              "effectiveUptime": 33.900000000000134,
+              "armorPrevented": 2101.1155792639074,
+              "healthDamagePrevented": 2101.1155792639074,
+              "procs": 3
+            }
+          }
+        },
+        {
+          "healer": "Rehgar",
+          "buff": "Ancestral Healing",
+          "tanks": {
+            "Cairne": {
+              "uptime": 62.20000000000087,
+              "effectiveUptime": 40.69999999999868,
+              "armorPrevented": 2976.580403957202,
+              "healthDamagePrevented": 2976.580403957202,
+              "procs": 5
+            },
+            "Illidan": {
+              "uptime": 14.900000000000148,
+              "effectiveUptime": 14.900000000000148,
+              "armorPrevented": 0,
+              "healthDamagePrevented": 0,
+              "procs": 1
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

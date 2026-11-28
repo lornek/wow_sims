@@ -1,4 +1,5 @@
-import {resolveMelee} from './defenses.mjs';
+import {applyArmorBuff,strongestArmorBuff,advanceArmorUptime,creditArmorReduction} from './armor-buffs.mjs';
+import {armorTaken,defenseFor,resolveMelee} from './defenses.mjs';
 import {revelationSpells} from './enchant-effects.mjs';
 import {omenModel, omenChance} from './omen-of-clarity.mjs';
 import {recordHealingEvent} from './healing-events.mjs';
@@ -8,11 +9,12 @@ export function createPull(profile, spells, encounter, random = Math.random, onH
   const party = encounter.sharedParty ?? encounter.party.map(unit => ({...unit, hp: unit.max, poison: 0}));
   if(encounter.windfuryTotem)for(const unit of party)unit.windfuryTotem=true;
   const caster = party[encounter.healerIndex ?? party.length - 1];
+  if(Number.isFinite(profile.armor))caster.armor=profile.armor;
   let damageBatch=false;
   const groupMembers = (target=caster) => encounter.raid ? party.filter(unit=>unit.group===target.group) : party;
   if (encounter.id && !encounter.supportMode) setupPartyCombat(party);
   const state = {party, phase: 'ready', time: 0, mana: profile.mana, boss: encounter.health,bossMax:encounter.health,
-    enchantAuras:{}, enchantNext:{}, enchantProcs:{},
+    armorMitigation:{}, enchantAuras:{}, enchantNext:{}, enchantProcs:{},
     cast: null, gcd: 0, lastSpend: -Infinity, cooldowns: {}, effects: [],
     healing: 0, overheal: 0, manaSpent: 0, message: '', nextSwing: 2, innervateUntil: 0, graceUntil: 0,
     manaPerSpirit: 0, manaPerMp5: 0, manaGained: 0, manaSources: {}, waterShieldUptime: 0, survivalSeconds: 0, focusSpend: -Infinity, clearcastingSpend: -Infinity, clearcastingUntil: 0, omenNext: 0, omenProcs: 0, clearcastingUses: 0,
@@ -106,7 +108,7 @@ export function createPull(profile, spells, encounter, random = Math.random, onH
       unit.aegis = {credit:n=>creditAbsorb('aegis',n),amount:existing+added, expires:state.time+12};
       if(encounter.raid)unit.aegis.credits=[...(existing?(previous.credits??[{amount:existing,credit:previous.credit}]):[]),{amount:added,credit:n=>creditAbsorb('aegis',n)}];
     }
-    if (crit && !periodic && profile.inspiration) unit.inspiration = {expires:state.time + 15};
+    if(crit&&!periodic){for(const [key,name,bonus]of [['inspiration','Inspiration',profile.inspiration],['ancestralHealing','Ancestral Healing',profile.ancestralHealing]])applyArmorBuff(unit,{key,name,bonus,time:state.time,owner:caster.name,report:state.armorMitigation});}
     onHeal({key, target: party.indexOf(unit), from: from ? party.indexOf(from) : null, bounce, amount, effective, crit, periodic:isTick});
     if (!periodic && key !== 'mending') triggerMending(unit);
     if (!periodic && spell && componentKey !== 'binding' && !['mending','vigil','bloom'].includes(key)) triggerEnchants(spell,crit);
@@ -341,10 +343,11 @@ export function createPull(profile, spells, encounter, random = Math.random, onH
 
   function damage(unit, amount, physical = true, procMending = true, canPushback = true, melee = false) {
     const incomingAmount = amount;
+    const armorBuff=strongestArmorBuff(unit,state.time);let unbuffedAmount=amount;
     if(melee&&encounter.mitigation){
       const holyShield=unit.spec==='protectionPaladin'&&unit.rotation?.holyShieldUntil>state.time&&unit.rotation.holyShieldCharges>0;
-      const result=resolveMelee(unit,amount,random,{offTank:!encounter.raid&&encounter.id==='patchwerk'&&unit===party[1],armorBonus:unit.inspiration?.expires>state.time?profile.inspiration??0:0,holyShield});
-      amount=result.amount;unit.defenseEvents??={};unit.defenseEvents[result.outcome]=(unit.defenseEvents[result.outcome]??0)+1;
+      const result=resolveMelee(unit,amount,random,{offTank:!encounter.raid&&encounter.id==='patchwerk'&&unit===party[1],armorBonus:armorBuff?.bonus??0,holyShield});
+      amount=result.amount;unbuffedAmount=result.unbuffedAmount??0;unit.defenseEvents??={};unit.defenseEvents[result.outcome]=(unit.defenseEvents[result.outcome]??0)+1;
       if(['dodge','parry','block'].includes(result.outcome)&&unit.rotation)unit.rotation.revengeUntil=state.time+5;
       if(amount===0)return 0;
       if(holyShield&&result.outcome==='block'){
@@ -357,14 +360,11 @@ export function createPull(profile, spells, encounter, random = Math.random, onH
       const reflected=Math.min(state.boss,Math.round(221+.08*(unit.combatStats?.power??0))),m=unit.damage['Holy Shield']??={attempts:0,hits:0,crits:0,total:0};m.attempts++;m.hits++;m.total+=reflected;state.boss-=reflected;
       if(reflected)onDamage({source:unit.name,sourceIndex:party.indexOf(unit),color:unit.color,spell:'Holy Shield',amount:reflected,crit:false,time:state.time});
     }
-    if (!(melee&&encounter.mitigation) && physical && unit.inspiration?.expires > state.time) {
-      const armor = unit.role === 'Tank' ? 4500 : 1500;
-      amount *= (5500 + armor) / (5500 + armor * (1 + profile.inspiration));
+    if(!(melee&&encounter.mitigation)&&physical&&encounter.mitigation){
+      const armor=defenseFor(unit).armor;
+      unbuffedAmount=amount*armorTaken(armor);amount=amount*armorTaken(armor*(1+(armorBuff?.bonus??0)));
     }
-    if (!(melee&&encounter.mitigation) && physical && unit.resource?.type === 'Rage' && random() < .25) {
-      amount = Math.max(0, amount - 45);
-      unit.rotation.revengeUntil = state.time + 5;
-    }
+    if(physical&&encounter.mitigation){const absorbs=['shield','aegis','enchantAbsorb'].reduce((sum,key)=>sum+(unit[key]?.expires>state.time?unit[key].amount??0:0),0);creditArmorReduction(armorBuff,unbuffedAmount,amount,unit.hp,absorbs);}
     if (amount > 0 && unit === caster) triggerWaterShield();
     for (const key of ['shield', 'aegis', ...(physical ? ['enchantAbsorb'] : [])]) {
       const absorb = unit[key];
@@ -463,6 +463,7 @@ export function createPull(profile, spells, encounter, random = Math.random, onH
   }
 
   function step(dt) {
+    if(state.phase==='active'&&!encounter.supportMode)advanceArmorUptime(party,state.time,Math.min(state.time+dt,encounter.limit??Infinity));
     if (state.phase !== 'active') return;
     const end = state.time + dt;
     if (state.cast && end >= state.cast.end) {

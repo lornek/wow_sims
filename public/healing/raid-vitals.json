@@ -39,7 +39,11 @@
         19321,
         18323
       ],
-      "unresolved": []
+      "unresolved": [],
+      "equipmentArmor": 6212,
+      "baseAgility": 75,
+      "gearAgility": 64,
+      "armor": 6490
     },
     "fury": {
       "healthMultiplier": 1,
@@ -71,7 +75,11 @@
         871,
         19107
       ],
-      "unresolved": []
+      "unresolved": [],
+      "equipmentArmor": 2260,
+      "baseAgility": 75,
+      "gearAgility": 80,
+      "armor": 2570
     },
     "protectionPaladin": {
       "healthMultiplier": 1,
@@ -111,7 +119,11 @@
       ],
       "unresolved": [
         "horn_of_veho"
-      ]
+      ],
+      "equipmentArmor": 6722,
+      "baseAgility": 65,
+      "gearAgility": 5,
+      "armor": 6862
     },
     "retribution": {
       "healthMultiplier": 1,
@@ -142,7 +154,11 @@
         647,
         23203
       ],
-      "unresolved": []
+      "unresolved": [],
+      "equipmentArmor": 3685,
+      "baseAgility": 65,
+      "gearAgility": 0,
+      "armor": 3815
     },
     "Sylvanas": {
       "healthMultiplier": 1,
@@ -173,7 +189,11 @@
         250619,
         19107
       ],
-      "unresolved": []
+      "unresolved": [],
+      "equipmentArmor": 1745,
+      "baseAgility": 90,
+      "gearAgility": 217,
+      "armor": 2359
     },
     "Jaina": {
       "healthMultiplier": 1,
@@ -204,7 +224,11 @@
         944,
         13938
       ],
-      "unresolved": []
+      "unresolved": [],
+      "equipmentArmor": 579,
+      "baseAgility": 45,
+      "gearAgility": 0,
+      "armor": 669
     },
     "Illidan": {
       "healthMultiplier": 1,
@@ -236,7 +260,11 @@
         871,
         18323
       ],
-      "unresolved": []
+      "unresolved": [],
+      "equipmentArmor": 1080,
+      "baseAgility": 130,
+      "gearAgility": 159,
+      "armor": 1658
     },
     "mutilate": {
       "healthMultiplier": 1,
@@ -268,7 +296,11 @@
         18392,
         18323
       ],
-      "unresolved": []
+      "unresolved": [],
+      "equipmentArmor": 1064,
+      "baseAgility": 130,
+      "gearAgility": 133,
+      "armor": 1590
     },
     "enhancement": {
       "healthMultiplier": 1,
@@ -299,7 +331,11 @@
         13285,
         22395
       ],
-      "unresolved": []
+      "unresolved": [],
+      "equipmentArmor": 2267,
+      "baseAgility": 55,
+      "gearAgility": 0,
+      "armor": 2377
     },
     "elemental": {
       "healthMultiplier": 1,
@@ -330,7 +366,11 @@
         20220,
         23199
       ],
-      "unresolved": []
+      "unresolved": [],
+      "equipmentArmor": 1884,
+      "baseAgility": 55,
+      "gearAgility": 0,
+      "armor": 1994
     },
     "shadow": {
       "healthMultiplier": 1,
@@ -361,7 +401,11 @@
         13937,
         13396
       ],
-      "unresolved": []
+      "unresolved": [],
+      "equipmentArmor": 546,
+      "baseAgility": 40,
+      "gearAgility": 0,
+      "armor": 626
     },
     "balance": {
       "healthMultiplier": 1,
@@ -392,7 +436,11 @@
         20220,
         272430
       ],
-      "unresolved": []
+      "unresolved": [],
+      "equipmentArmor": 1169,
+      "baseAgility": 65,
+      "gearAgility": 0,
+      "armor": 1299
     },
     "affliction": {
       "healthMultiplier": 1,
@@ -424,7 +472,11 @@
         18316,
         13396
       ],
-      "unresolved": []
+      "unresolved": [],
+      "equipmentArmor": 535,
+      "baseAgility": 50,
+      "gearAgility": 0,
+      "armor": 635
     },
     "destruction": {
       "healthMultiplier": 1,
@@ -456,7 +508,11 @@
         11904,
         13938
       ],
-      "unresolved": []
+      "unresolved": [],
+      "equipmentArmor": 536,
+      "baseAgility": 50,
+      "gearAgility": 0,
+      "armor": 636
     }
   }
 }

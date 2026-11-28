@@ -109,10 +109,10 @@ export function chooseHeal(actor,party,incoming){
 export function createRaidPull(profile,spells,encounter,random,onHeal,onDamage,onSpell,adapters,average,enabledBuffs=new Set(['mageblood'])){
  const actors=[],all=[];
  const onGroupMana=(caster,amount,source,members)=>{for(const actor of all)if(actor.unit!==caster&&actor.unit.hp&&(members?members.includes(actor.unit):actor.unit.group===caster.group))actor.pull.grantMana(amount,source+' · group');};
- const main=createPull(profile,spells,{...encounter,bossMax:encounter.health,party:encounter.party.map(unit=>({...unit,combatStats:raidCombatStats(unit,enabledBuffs,combatants[unit.combatantKey??unit.name])})),raid:true,onGroupMana,onDamageTaken:(unit,amount)=>{if(amount>0)for(const a of actors)a.pull.reactToDamage(unit);},onRaidDamageBatch:units=>{for(const a of actors){const target=a.pull.state.mending?.target??a.unit;if(units.includes(target))a.pull.reactToDamage(target);}}},random,onHeal,onDamage,onSpell);
- const party=main.state.party;all.push({pull:main,unit:party.at(-1),profile,spells});
+ const main=createPull(profile,spells,{...encounter,bossMax:encounter.health,party:encounter.party.map(unit=>({...unit,armor:raidMemberArmor(unit,enabledBuffs),combatStats:raidCombatStats(unit,enabledBuffs,combatants[unit.combatantKey??unit.name])})),raid:true,onGroupMana,onDamageTaken:(unit,amount)=>{if(amount>0)for(const a of actors)a.pull.reactToDamage(unit);},onRaidDamageBatch:units=>{for(const a of actors){const target=a.pull.state.mending?.target??a.unit;if(units.includes(target))a.pull.reactToDamage(target);}}},random,onHeal,onDamage,onSpell);
+ const party=main.state.party;party.at(-1).armor=profile.armor??party.at(-1).armor;all.push({pull:main,unit:party.at(-1),profile,spells});
  for(const unit of party.filter(u=>u.support!==undefined)){
-  const build=companionBuild(adapters[unit.className],average,enabledBuffs,unit.spec);unit.max=build.profile.health;unit.hp=unit.max;
+  const build=companionBuild(adapters[unit.className],average,enabledBuffs,unit.spec);unit.max=build.profile.health;unit.hp=unit.max;unit.armor=build.profile.armor;
   const actor={...build,unit,focus:unit.focus};
   actor.pull=createPull(build.profile,build.spells,{...encounter,raid:true,supportMode:true,sharedParty:party,healerIndex:party.indexOf(unit),startWaterShield:!!build.spells.waterShield,onGroupMana},random,()=>{});
   actors.push(actor);all.push(actor);
@@ -132,3 +132,5 @@ export function createRaidPull(profile,spells,encounter,random,onHeal,onDamage,o
 export function raidMemberMax(unit,buffs){const base=unit.stamina??180,bonus=(buffs.has('fortitude')?70:0)+(buffs.has('mark')?16:0),stamina=Math.floor((base+bonus)*(buffs.has('kings')?1.1:1));return Math.round(unit.max+(stamina-base)*10*(unit.healthMultiplier??1));}
 
 export const raidSpecLabels={fury:'Fury Warrior',mutilate:'Mutilate Rogue',enhancement:'Enhancement Shaman',elemental:'Elemental Shaman',balance:'Balance Druid',shadow:'Shadow Priest',affliction:'Affliction Warlock',destruction:'Destruction Warlock',retribution:'Retribution Paladin',protectionPaladin:'Protection Paladin',Cairne:'Protection Warrior',Illidan:'Combat Rogue',Sylvanas:'Hunter',Jaina:'Mage'};
+
+export function raidMemberArmor(unit,buffs){return Number.isFinite(unit.equipmentArmor)?unit.equipmentArmor+2*Math.floor(((unit.baseAgility??0)+(unit.gearAgility??0)+(buffs.has('mark')?16:0))*(buffs.has('kings')?1.1:1)):unit.armor;}

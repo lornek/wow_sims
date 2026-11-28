@@ -15,9 +15,9 @@ const slots = [
 const common = {'Twin Disciplines':5,'Mental Strength':5,'Mental Agility':3,'Inner Focus':1,'Improved Power Word: Shield':3,Meditation:3};
 const presets = {
   Discipline:{...common,'Soul Warding':1,Penance:1,'Renewed Hope':5,'Divine Aegis':3,'Power Infusion':1,
-    'Twilight Focus':3,'Improved Renew':3,'Holy Specialization':5,'Divine Fury':5,'Improved Healing':3,'Holy Nova':1},
+    'Twilight Focus':3,Inspiration:3,'Holy Specialization':5,'Divine Fury':5,'Improved Healing':3,'Holy Nova':1},
   Holy:{...common,'Twilight Focus':3,'Improved Renew':3,'Holy Specialization':5,'Divine Fury':5,'Improved Healing':2,'Holy Nova':1,
-    'Holy Binding':1,'Litany of Light':2,'Spirit of Redemption':1,'Spiritual Guidance':4,'Spiritual Healing':3,'Prayer of Mending':1}
+    'Holy Binding':1,'Litany of Light':2,'Spirit of Redemption':1,Inspiration:3,'Spiritual Guidance':1,'Spiritual Healing':3,'Prayer of Mending':1}
 };
 const utility = {prayer:{self:true},nova:{self:true},desperate:{self:true},focus:{offGcd:true,activateBuff:'innerFocus'},
   potion:{offGcd:true,manaRange:[1350,2250]}};

@@ -341,3 +341,7 @@
  .healing.raid-mode .heal-stage>.player-cast{grid-column:1 / -1;grid-row:6}
  .healing.raid-mode .heal-stage>.heal-spells{grid-column:1 / -1;grid-row:7}
 }
+.armor-report{margin-top:12px;border:1px solid #746034;padding:8px;background:#19120d}
+.armor-report>summary{color:#e4ba5b;cursor:pointer}.armor-report p{font-size:.8rem;color:#cabf9d}
+.armor-report-scroll{overflow-x:auto}.armor-report table{border-collapse:collapse;width:100%;font-size:.8rem;white-space:nowrap}
+.armor-report th,.armor-report td{padding:5px 8px;text-align:right;border-bottom:1px solid #524127}.armor-report th:first-child,.armor-report td:first-child{text-align:left}

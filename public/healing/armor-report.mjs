@@ -1,0 +1,10 @@
+const panels=new WeakMap();
+export function renderArmorReport(root,state){
+ let panel=panels.get(root);if(panel&&!root.contains(panel))panel=null;if(!panel){panel=document.createElement('details');panel.className='armor-report';const heading=document.createElement('summary');heading.textContent='Armor mitigation';panel.append(heading);const text=document.createElement('p');text.textContent='Uptime uses total fight duration. Active = strongest armor buff. Armor prevented is before absorbs; HP prevented also accounts for shields and overkill. These values are not healing.';panel.append(text);const wrap=document.createElement('div');wrap.className='armor-report-scroll';panel.append(wrap);root.querySelector('.healing-score').append(panel);panels.set(root,panel);}
+ const actors=state.raidActors??[{pull:{state}}],duration=state.endedAt??state.time,rows=[];
+ for(const actor of actors)for(const effect of Object.values(actor.pull.state.armorMitigation??{}))for(const [target,m]of Object.entries(effect.targets))rows.push([effect.owner,effect.name,target,m]);
+ panel.hidden=!rows.length;const key=JSON.stringify([Math.floor(duration*2),state.phase,rows.map(r=>[r[0],r[1],r[2],Math.round(r[3].healthDamagePrevented)])]);if(panel.dataset.signature===key)return;panel.dataset.signature=key;
+ const table=document.createElement('table'),head=document.createElement('tr');for(const label of ['Healer','Buff','Target','Base armor','Procs','Uptime','Active','Armor prevented','HP prevented']){const th=document.createElement('th');th.textContent=label;head.append(th);}table.append(head);
+ for(const [owner,name,target,m]of rows){const tr=document.createElement('tr'),time=n=>n.toFixed(1)+'s ('+(100*n/Math.max(.001,duration)).toFixed(1)+'%)';for(const value of [owner,name,target,Math.round(state.party.find(unit=>unit.name===target)?.armor??0).toLocaleString(),m.procs,time(m.uptime),time(m.effectiveUptime),Math.round(m.armorPrevented).toLocaleString(),Math.round(m.healthDamagePrevented).toLocaleString()]){const td=document.createElement('td');td.textContent=value;tr.append(td);}table.append(tr);}
+ panel.querySelector('.armor-report-scroll').replaceChildren(table);
+}
