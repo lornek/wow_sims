@@ -38,3 +38,12 @@ The suite covers gear armor, source ownership, overlapping strengths and expiry,
 `node scripts/armor-audit.mjs --legendary` reproduces 90 policy runs: five healer specs, 5/20-player modes, three bosses, three seeds. Tank-only evidence is in `armor-mitigation-audit.json`. These runs completed with 32/45 wins in five-player and 26/45 in twenty-player; they are AI benchmarks, not human win rates.
 
 Example: 20-player Rend, Holy player, seed 17, 201.7-second deathless win. On Cairne, the player supplied 56.9 seconds of Inspiration uptime and 2,853 HP damage prevented; Tyrande supplied 114.9 seconds and 9,050 HP prevented; Rehgar supplied 29.8 seconds of Ancestral Healing and 1,640 HP prevented. Their individual uptimes overlap, while active uptime and prevented damage are credited once per hit.
+
+
+## Patchwerk follow-up and aura icons
+
+A 480-run Legendary follow-up (30 seeds per size/gear/policy scenario) is summarized in `patchwerk-disc-audit.json`; reproduce with `node scripts/patchwerk-disc-audit.mjs`. A dedicated player Discipline Priest won 0/30 Tier 2 and 2/30 Tier 4 twenty-player pulls. The same policy won 1/30 Tier 2 and 26/30 Tier 4 ten-player pulls. Default raid triage won 0/30 and 2/30 in twenty-player, versus 13/30 and 29/30 in ten-player. These are scripted priorities, not proof of impossibility or optimal player strategies. Only healer gear changes; tank gear stays fixed. General tank focus is available in the UI; the Hateful-only policy is an audit experiment, not a new UI assignment.
+
+The buffed Hateful tank has 6,910 armor in these runs. Legendary twenty-player unblocked Hateful damage is about 4,884 without an armor proc and 4,297 with a 25% proc, before shields. The buff helps, but healer recovery/targeting and melee bursts remain limiting factors.
+
+Inspiration uses the Priest talent icon `spell_holy_layonhands`; Ancestral Healing uses the Shaman talent icon `spell_nature_undyingstrength`. Weakened Soul (debuff 6788) uses `spell_holy_ashestoashes`, replacing the incorrect Power Word: Shield artwork. Its bundled PNG is the original named texture from `NSO73/WoW-Vanilla-Addon-Resources`, commit `42bbe067f2d0054477927e156c2342ddc73f2f60`, `Interface/Icons/Spell_Holy_AshesToAshes.png`. All three are named spell/talent art, not generic purpose icons. Build-generated inventories include the new asset.

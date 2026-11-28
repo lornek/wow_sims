@@ -18393,6 +18393,15 @@
       "tags": []
     },
     {
+      "id": "ability:spell_holy_ashestoashes",
+      "name": "spell holy ashestoashes",
+      "path": "icons/spell_holy_ashestoashes.png",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "spell_holy_ashestoashes.png",
+      "tags": []
+    },
+    {
       "id": "ability:spell_holy_auraoflight",
       "name": "spell holy auraoflight",
       "path": "icons/spell_holy_auraoflight.jpg",

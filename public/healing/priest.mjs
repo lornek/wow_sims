@@ -24,7 +24,7 @@ const utility = {prayer:{self:true},nova:{self:true},desperate:{self:true},focus
 const spellGroups = describeTalentSpells(catalog,trees,{holy:slots.map(([,name]) => name),
   discipline:['Power Word: Shield','Power Word: Fortitude','Penance','Power Infusion','Inner Focus','Divine Spirit'],
   shadow:['Shadow Word: Pain','Shadow Word: Death','Mind Blast','Devouring Plague']});
-catalog['Weakened Soul'] = {icon:'spell_holy_powerwordshield.jpg', ranks:[]};
+catalog['Weakened Soul'] = {icon:'spell_holy_ashestoashes.png', ranks:[]};
 const castRanks = ranks.filter(row => !['Penance','Prayer of Mending','Holy Nova'].includes(row.name) || row.gcd > 0);
 function configureSpell(spell,row) {
   if (spell.key === 'pi') return {...spell, offGcd:true, powerInfusion:true};

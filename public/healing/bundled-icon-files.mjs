@@ -347,6 +347,7 @@ export const bundledIconFiles = {
   "spell_frost_windwalkon": "icons/spell_frost_windwalkon.jpg",
   "spell_frost_wizardmark": "icons/spell_frost_wizardmark.jpg",
   "spell_frostresistancetotem_01": "icons/spell_frostresistancetotem_01.jpg",
+  "spell_holy_ashestoashes": "icons/spell_holy_ashestoashes.png",
   "spell_holy_auraoflight": "icons/spell_holy_auraoflight.jpg",
   "spell_holy_blessedrecovery": "icons/spell_holy_blessedrecovery.jpg",
   "spell_holy_blessedresillience": "icons/spell_holy_blessedresillience.jpg",
