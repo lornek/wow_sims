@@ -22,3 +22,11 @@ Confirmed successful live deployment: https://github.com/lornek/wow_sims/actions
 Published source SHA: `f95d0c6` (the exact-ID deployment fix). GitHub reports the deployment URL as https://lornek.github.io/wow_sims/. Direct retrieval of the Pages hostname was blocked by this workspace network policy, so this confirmation is based on the successful GitHub deployment status, not a fetched live version.json.
 
 Full suite after the fix: 251 passing tests.
+
+## November 28 follow-up: terminal hosting failure
+
+Run https://github.com/lornek/wow_sims/actions/runs/46172223076 (`b85a840`) passed artifact upload/discovery, created a Pages deployment, then returned the terminal status `deployment_failed`. This is distinct from the November 26 artifact lookup error. The run summary exposes no more specific hosting reason; an underlying GitHub outage or artifact fault is not proven. All 259 tests pass from a clean archive of that commit; the new icon is a valid 64×64 PNG, and the uploaded artifact is 87 MB.
+
+The deployment helper now logs the deployment ID, terminal status, and any Pages error details, and retries only a confirmed `deployment_failed` terminal response. Retries reuse the same verified artifact and commit, with a ten-second delay and a maximum of three deployment attempts. Permission/content/cancellation errors fail immediately. A creation request that errors ambiguously, a lost deployment, or a polling timeout is not blindly recreated, because it could still be running. Failure after all attempts remains a red workflow.
+
+Tests cover successful recovery after a terminal failure, exhaustion at three attempts, and no retry after an ambiguous creation error. This reduces disruption from generic hosting failures; it does not assert that every future failure will be transient. Live verification is recorded in the completion note below.
