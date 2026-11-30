@@ -33,10 +33,10 @@ export function buildWarriorProfile(kit, extra, buffs, talents) {
   const off = oh?.speed ? weapon(oh) : null;
   const shield = oh?.weaponType === 7;
   const masteryCrit = [1,6].includes(main.type) ? talentRank(talents, 'Weaponmaster') : 0;
-  return {strength, agility, stamina, health:1689 + stamina * 10 + (gear.health ?? 0),
-    attackPower:160 + strength * 2 + (gear.attackPower ?? 0) + (buffs.has('shout') ? 139 : 0) + (buffs.has('might') ? 133 : 0),
-    crit:clamp((3.1891 + agility / 20 + (gear.crit ?? 0) + talentRank(talents,'Cruelty') + masteryCrit + (buffs.has('mongoose') ? 2 : 0) + (buffs.has('dragonslayer') ? 5 : 0)) / 100, 0, 1),
-    spellCrit:clamp((3 + (gear.crit ?? 0) + (buffs.has('mongoose') ? 2 : 0) + (buffs.has('dragonslayer') ? 10 : 0)) / 100, 0, 1),
+  return {strength, agility, stamina, health:1689 + Math.max(0,stamina - 20) * 10 + (gear.health ?? 0),
+    attackPower:160 + strength * 2 + (gear.attackPower ?? 0) + (buffs.has('shout') ? 139 : 0) + (buffs.has('might') ? 133 : 0) + (buffs.has('dragonslayer') ? 140 : 0),
+    crit:clamp((agility / 20 + (gear.crit ?? 0) + talentRank(talents,'Cruelty') + masteryCrit + (buffs.has('mongoose') ? 2 : 0) + (buffs.has('dragonslayer') ? 5 : 0)) / 100, 0, 1),
+    spellCrit:clamp(( (gear.crit ?? 0) + (buffs.has('mongoose') ? 2 : 0) + (buffs.has('dragonslayer') ? 10 : 0)) / 100, 0, 1),
     hit:(gear.hit ?? 0) / 100, armorPen:gear.armorPen ?? 0,
     blockValue:shield ? (gear.blockValue ?? 0) + Math.max(0, strength / 20 - 1) : 0,
     main, off, shield, weaponEquipped:!!mh, talents, buffs,
