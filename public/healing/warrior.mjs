@@ -24,7 +24,7 @@ const buffList = [
   ['kings','Blessing of Kings','+10% attributes','spell_magic_magearmor'],
   ['giants','Elixir of Giants','+25 Strength','inv_potion_61'],
   ['mongoose','Elixir of the Mongoose','+25 Agility and +2% crit','inv_potion_54'],
-  ['dragonslayer','Rallying Cry of the Dragonslayer','+5% melee crit and +10% spell crit','inv_misc_head_dragon_01'],
+  ['dragonslayer','Rallying Cry of the Dragonslayer','+140 attack power, +5% melee crit and +10% spell crit','inv_misc_head_dragon_01'],
   ['windfury','Windfury Totem','20% chance of an extra attack with +246 AP; assumes ready','spell_nature_windfury']
 ];
 for (const [key,name,description,icon] of buffList) {
@@ -54,7 +54,7 @@ const slots={};
 for(const [group,names] of Object.entries(groups)) for(const name of names) {
   const image=document.createElement('img');image.alt='';image.width=image.height=36;
   const slotButton=document.createElement('button');slotButton.type='button';slotButton.className='equipment-slot';slotButton.append(image);
-  const file={Back:'empty',Chest:'empty',Relic:'ranged'}[name]??name.toLowerCase().replace(/ [12]$/,'').replaceAll(' ','');
+  const file={Back:'empty',Chest:'empty',Relic:'relic'}[name]??name.toLowerCase().replace(/ [12]$/,'').replaceAll(' ','');
   slots[name]={image,slotButton,file,tip:document.createElement('span')};find('[data-equipment="'+group+'"]').append(slotButton);
 }
 let gearEditor;

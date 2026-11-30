@@ -69,3 +69,10 @@ test('saved Warrior gear accepts an offhand weapon and rejects main-hand-only of
  assert.equal(canEquip({type:1,armorType:4,classAllowlist:[1]},'Head','warrior'),true);
  assert.equal(canEquip({type:1,armorType:4,classAllowlist:[2]},'Head','warrior'),false);
 });
+
+test('Forever Warrior base crit, hit rating and Dragonslayer AP match pinned tables',()=>{
+ const base=buildWarriorProfile(kit,{},new Set(),{});
+ close(base.crit,76/20/100);close(base.spellCrit,0);
+ const buffed=buildWarriorProfile(kit,{},new Set(['dragonslayer']),{});
+ close(buffed.attackPower-base.attackPower,140);close(buffed.crit-base.crit,.05);close(buffed.spellCrit-base.spellCrit,.10);
+});
