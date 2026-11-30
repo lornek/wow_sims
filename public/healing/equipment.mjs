@@ -38,7 +38,7 @@ export function canEquip(item, slot, className) {
   if (item.type === 13) {
     if (!weapons[className]?.includes(item.weaponType)) return false;
     if (slot === 'Main hand') return item.handType !== 3 && ![5,7].includes(item.weaponType);
-    return className === 'warrior' ? item.handType !== 4 && item.handType !== 2 : item.handType !== 4 && [5,7].includes(item.weaponType);
+    return className === 'warrior' ? item.handType !== 4 && item.handType !== 1 : item.handType !== 4 && [5,7].includes(item.weaponType);
   }
   if (item.type === 14 && className === 'warrior') return [1,2,3,4].includes(item.rangedWeaponType);
   if (item.type === 14) return item.rangedWeaponType === ({priest:5,druid:6,paladin:7,shaman:8}[className]);
