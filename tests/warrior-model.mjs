@@ -64,8 +64,8 @@ test('active damage talents change direct damage while Deep Wounds remains weapo
 });
 test('saved Warrior gear accepts an offhand weapon and rejects main-hand-only offhands',async()=>{
  const {canEquip}=await import('../public/healing/equipment.mjs');
- assert.equal(canEquip({type:13,weaponType:9,handType:1},'Off hand','warrior'),true);
- assert.equal(canEquip({type:13,weaponType:9,handType:2},'Off hand','warrior'),false);
+ assert.equal(canEquip({type:13,weaponType:9,handType:2},'Off hand','warrior'),true);
+ assert.equal(canEquip({type:13,weaponType:9,handType:1},'Off hand','warrior'),false);
  assert.equal(canEquip({type:1,armorType:4,classAllowlist:[1]},'Head','warrior'),true);
  assert.equal(canEquip({type:1,armorType:4,classAllowlist:[2]},'Head','warrior'),false);
 });

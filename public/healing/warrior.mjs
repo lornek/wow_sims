@@ -4,7 +4,8 @@ import {mountGearEditor} from './gear-editor.mjs';
 import {setEquipmentImage} from './gear-images.mjs';
 import {setGameTooltip} from './game-ui.mjs';
 import {warriorTrees} from './warrior-talents.mjs';
-import {warriorLoadouts} from './warrior-loadouts.mjs';
+import {warriorLoadouts,warriorGearSources} from './warrior-loadouts.mjs';
+import {warriorTalentPresets} from './warrior-talent-presets.mjs';
 import {buildWarriorProfile, rankAbilities} from './warrior-model.mjs';
 
 const root = document.querySelector('#warrior-sim');
@@ -47,7 +48,7 @@ for (const [key,label,step] of [['strength','Strength',1],['agility','Agility',1
 }
 const gearSelect=find('[data-loadout]');
 for(const name of Object.keys(warriorLoadouts)) gearSelect.add(new Option(name,name));
-gearSelect.add(new Option('Custom','Custom'));gearSelect.value=warriorLoadouts[saved.loadout]?saved.loadout:'Two-handed';
+gearSelect.add(new Option('Custom','Custom'));gearSelect.value=warriorLoadouts[saved.loadout]?saved.loadout:'2H · Arms pre-BiS';
 find('[data-character-icon]').src='../assets/warrior.jpg';
 const groups={left:['Head','Neck','Shoulders','Back','Chest','Wrists'],right:['Hands','Waist','Legs','Feet','Finger 1','Finger 2','Trinket 1','Trinket 2'],weapons:['Main hand','Off hand','Relic']};
 const slots={};
@@ -58,7 +59,21 @@ for(const [group,names] of Object.entries(groups)) for(const name of names) {
   slots[name]={image,slotButton,file,tip:document.createElement('span')};find('[data-equipment="'+group+'"]').append(slotButton);
 }
 let gearEditor;
+let talentPresetSelect;
+const gearSource=document.createElement('p');gearSource.className='heal-credit';find('.character-sheet').append(gearSource);
 const talentTree=mountTalentTree(find('[data-talents]'),saved.talents??{},()=>render(),warriorTrees);
+const talentPresetLabel=document.createElement('label');
+talentPresetLabel.className='warrior-talent-preset';
+talentPresetLabel.append(document.createTextNode('WoWSims talent preset '));
+talentPresetSelect=document.createElement('select');
+talentPresetSelect.setAttribute('aria-label','WoWSims talent preset');
+talentPresetSelect.add(new Option('Custom build',''));
+for(const [name,build] of Object.entries(warriorTalentPresets)) {
+  const counts=warriorTrees.map(tree=>tree.nodes.reduce((sum,node)=>sum+(build[node.name]??0),0));
+  talentPresetSelect.add(new Option(name+' · '+counts.join('/'),name));
+}
+talentPresetSelect.onchange=()=>{const preset=warriorTalentPresets[talentPresetSelect.value];if(preset)talentTree.load(preset);};
+talentPresetLabel.append(talentPresetSelect);find('#panel-talents').prepend(talentPresetLabel);
 gearEditor=mountGearEditor({container:find('.character-sheet'),slots,className:'warrior',loadouts:warriorLoadouts,select:gearSelect,onchange:()=>render(),isActive:()=>false});
 mountTabs(find('.heal-menu'));
 const statFields={};
@@ -77,6 +92,12 @@ function render() {
   const displayCrit=profile.crit+(options.stance==='berserker'?.03:0);
   for(const [key,element] of Object.entries(statFields)) element.textContent=['crit','spellCrit','hit'].includes(key)?format(100*(key==='crit'?displayCrit:profile[key]))+'%':format(profile[key]);
   find('[data-loadout-label]').textContent=gearSelect.value;
+  talentPresetSelect.value=Object.keys(warriorTalentPresets).find(name=>warriorTrees.every(tree=>tree.nodes.every(node=>(talentTree.build[node.name]??0)===(warriorTalentPresets[name][node.name]??0))))??'';
+  gearSource.replaceChildren();
+  if(warriorGearSources[gearSelect.value]) {
+    const link=document.createElement('a');link.href=warriorGearSources[gearSelect.value];link.textContent='WoWSims gear selection';
+    gearSource.append(link,document.createTextNode(' · Includes the selected enchants. Crusader and shield-spike procs are retained with the set; the rankings use passive stats.'));
+  }
   for(const [name,slot] of Object.entries(slots)) {
     const item=gearEditor.baseKit[name];setEquipmentImage(slot.image,item,slot.file);
     slot.slotButton.dataset.quality=item?.quality??'';
