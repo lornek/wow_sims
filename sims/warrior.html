@@ -1,0 +1,39 @@
+<section class="panel healing warrior-sim" id="warrior-sim" data-healer-class="warrior">
+<h2>Warrior damage per rage</h2>
+<p>Expected damage from one use, including critical strikes, selected talents and bleed damage.</p>
+<section class="heal-meter healing-score warrior-meter" aria-label="Ability rankings">
+<div class="healing-meter-heading"><h3>Damage per rage</h3><label><input type="checkbox" name="incremental" checked> Compare added damage for queued attacks</label></div>
+<p data-war-summary role="status"></p><div data-war-meter></div></section>
+<section class="heal-menu"><div class="heal-tabs" role="tablist" aria-label="Warrior settings"><button type="button" role="tab" id="tab-character" aria-controls="panel-character">Character</button><button type="button" role="tab" id="tab-talents" aria-controls="panel-talents">Talents</button></div><section class="heal-settings heal-tab-panel" role="tabpanel" id="panel-character" aria-labelledby="tab-character">  <section class="character-sheet" aria-labelledby="character-title">
+    <header>
+      <div class="character-identity"><img data-character-icon alt="" width="44" height="44"><div>
+        <h2 id="character-title">Dwarf Warrior</h2><p>Level 60 · <span data-loadout-label>Ungeared</span></p>
+      </div></div>
+      <div class="character-header-controls"><label>Gear preset <select data-loadout></select></label>
+        <button type="button" class="gear-icon-button" data-reset-character aria-label="Reset character" title="Reset character"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 9M3 4v6h6"/></svg></button>
+      </div>
+    </header>
+    <div class="character-body">
+      <div class="paper-doll" aria-label="Equipment">
+        <div data-equipment="left"></div>
+        <div class="doll-preview" aria-hidden="true">
+          <svg viewBox="0 0 160 220"><path d="M58 49c0-19 11-31 22-31s22 12 22 31l6 14-11 9 17 12 21 13 12 47-17 13-13-13-7-27-4 44 10 35-27 7-9-26-9 26-27-7 10-35-4-44-7 27-13 13-17-13 12-47 21-13 17-12-11-9z"/><path class="doll-beard" d="m58 59 22 13 22-13-6 28-16 18-16-18z"/></svg>
+        </div>
+        <div data-equipment="right"></div>
+        <div data-equipment="weapons"></div>
+      </div>
+      <div class="character-stats" data-profile></div>
+    </div>
+  </section>
+</section><section class="heal-settings heal-tab-panel" role="tabpanel" id="panel-talents" aria-labelledby="tab-talents" hidden><p>Click to spend a point, right-click or press Delete to remove one, and Shift-click to fill a talent.</p><div data-talents></div></section></section>
+<section class="heal-settings"><h3>Buffs and consumables</h3><div class="warrior-buffs" data-war-buffs></div></section>
+<details class="warrior-options" open><summary>Target and ability conditions</summary><div class="warrior-controls"><label>Target armor<input name="armor" type="number" value="3000" min="0" max="20000" step="1"></label><label>Melee miss %<input name="miss" type="number" value="5" min="0" max="100" step="0.1"></label><label>Target dodge %<input name="dodge" type="number" value="5" min="0" max="100" step="0.1"></label><label>Target parry %<input name="parry" type="number" value="0" min="0" max="100" step="0.1"></label><label>Spell miss %<input name="spellMiss" type="number" value="4" min="0" max="100" step="0.1"></label><label>Crit suppression %<input name="critSuppression" type="number" value="0" min="0" max="100" step="0.1"></label><label>Bleed time available (s)<input name="bleedSeconds" type="number" value="21" min="0" max="600" step="1"></label><label>Execute extra rage<input name="executeRage" type="number" value="0" min="0" max="85" step="1"></label><label>Rage lost per replaced swing<input name="lostRage" type="number" value="5" min="0" max="100" step="0.1"></label><label>Sweeping Strikes activation rage per use<input name="sweepingRage" type="number" value="6" min="0" max="30" step="0.1"></label><label>Stance<select name="stance"><option value="battle">Battle</option><option value="berserker">Berserker</option><option value="defensive">Defensive</option></select></label></div>
+<div class="warrior-checks"><label><input type="checkbox" name="includeLostRage" checked> Include lost auto-attack rage for queued attacks</label><label><input type="checkbox" name="sweeping"> Sweeping Strikes active</label><label><input type="checkbox" name="reckless"> Reckless Swings active</label><label><input type="checkbox" name="enrage"> Enrage active</label><label><input type="checkbox" name="deathWish"> Death Wish active</label><label><input type="checkbox" name="spearingBonus"> Spearing Strike bonus target</label></div>
+<p>Defaults represent a same-level target attacked from behind. Set miss, avoidance and crit suppression for your target. Heroic Strike and Cleave replace an auto attack. Adjust lost rage to match your normal swing.</p></details>
+<details class="warrior-options"><summary>Additional character stats</summary><div class="warrior-controls" data-war-extra></div></details>
+<details class="warrior-options"><summary>Selected talent effects</summary><div data-war-talent-effects></div></details>
+<details class="warrior-options"><summary>Calculation details and sources</summary>
+<p>Level 60 Dwarf. Damage per rage uses expected damage divided by expected net rage, including miss refunds and Unbridled Wrath. Expand a row for its damage breakdown. Rend and Deep Wounds bypass armor. Deep Wounds credits the available portion of a full bleed per qualifying crit.</p>
+<p>These rankings compare individual uses. Flurry, Bloodthrill, Anger Management, cooldowns, defensive talents and active rage generators also change which abilities a rotation can use. Their selected effects are listed above. Item procs and set bonuses are outside these per-use estimates. Weaponmaster sword extra attacks include their recursive expectation. Windfury assumes its cooldown is ready; cooldown competition and cross-proc interactions can change its contribution.</p>
+<p><a href="https://github.com/wowsims/forever/tree/98707e94839f0d4c0a3e2828699a9aa2bd032836/sim/warrior">WoWSims Forever Warrior mechanics</a> · <a href="https://wowforevertalents.com/warrior/">Forever talent tree and tooltips</a></p></details>
+</section><link rel="stylesheet" href="../healing/healing.css"><link rel="stylesheet" href="../healing/warrior.css"><script type="module" src="../healing/warrior.mjs"></script>

@@ -15279,6 +15279,15 @@
       "tags": []
     },
     {
+      "id": "ability:ability_backstab",
+      "name": "ability backstab",
+      "path": "icons/ability_backstab.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "ability_backstab.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:ability_bullrush",
       "name": "ability bullrush",
       "path": "icons/ability_bullrush.jpg",
@@ -15486,6 +15495,15 @@
       "tags": []
     },
     {
+      "id": "ability:ability_dualwield",
+      "name": "ability dualwield",
+      "path": "icons/ability_dualwield.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "ability_dualwield.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:ability_eyeoftheowl",
       "name": "ability eyeoftheowl",
       "path": "icons/ability_eyeoftheowl.jpg",
@@ -15510,6 +15528,15 @@
       "category": "wow",
       "family": "WoW icons",
       "filename": "ability_golemthunderclap.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:ability_gouge",
+      "name": "ability gouge",
+      "path": "icons/ability_gouge.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "ability_gouge.jpg",
       "tags": []
     },
     {
@@ -15747,6 +15774,15 @@
       "tags": []
     },
     {
+      "id": "ability:ability_racial_bloodrage",
+      "name": "ability racial bloodrage",
+      "path": "icons/ability_racial_bloodrage.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "ability_racial_bloodrage.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:ability_racial_cannibalize",
       "name": "ability racial cannibalize",
       "path": "icons/ability_racial_cannibalize.jpg",
@@ -15810,6 +15846,24 @@
       "tags": []
     },
     {
+      "id": "ability:ability_rogue_sprint",
+      "name": "ability rogue sprint",
+      "path": "icons/ability_rogue_sprint.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "ability_rogue_sprint.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:ability_searingarrow",
+      "name": "ability searingarrow",
+      "path": "icons/ability_searingarrow.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "ability_searingarrow.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:ability_shaman_stormstrike",
       "name": "ability shaman stormstrike",
       "path": "icons/ability_shaman_stormstrike.jpg",
@@ -15834,6 +15888,15 @@
       "category": "wow",
       "family": "WoW icons",
       "filename": "ability_shaman_watershield.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:ability_shockwave",
+      "name": "ability shockwave",
+      "path": "icons/ability_shockwave.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "ability_shockwave.jpg",
       "tags": []
     },
     {
@@ -15882,12 +15945,120 @@
       "tags": []
     },
     {
+      "id": "ability:ability_warrior_battleshout",
+      "name": "ability warrior battleshout",
+      "path": "icons/ability_warrior_battleshout.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "ability_warrior_battleshout.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:ability_warrior_bloodbath",
+      "name": "ability warrior bloodbath",
+      "path": "icons/ability_warrior_bloodbath.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "ability_warrior_bloodbath.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:ability_warrior_bloodfrenzy",
+      "name": "ability warrior bloodfrenzy",
+      "path": "icons/ability_warrior_bloodfrenzy.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "ability_warrior_bloodfrenzy.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:ability_warrior_charge",
+      "name": "ability warrior charge",
+      "path": "icons/ability_warrior_charge.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "ability_warrior_charge.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:ability_warrior_cleave",
+      "name": "ability warrior cleave",
+      "path": "icons/ability_warrior_cleave.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "ability_warrior_cleave.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:ability_warrior_decisivestrike",
+      "name": "ability warrior decisivestrike",
+      "path": "icons/ability_warrior_decisivestrike.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "ability_warrior_decisivestrike.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:ability_warrior_defensivestance",
+      "name": "ability warrior defensivestance",
+      "path": "icons/ability_warrior_defensivestance.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "ability_warrior_defensivestance.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:ability_warrior_devastate",
+      "name": "ability warrior devastate",
+      "path": "icons/ability_warrior_devastate.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "ability_warrior_devastate.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:ability_warrior_disarm",
+      "name": "ability warrior disarm",
+      "path": "icons/ability_warrior_disarm.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "ability_warrior_disarm.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:ability_warrior_focusedrage",
+      "name": "ability warrior focusedrage",
+      "path": "icons/ability_warrior_focusedrage.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "ability_warrior_focusedrage.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:ability_warrior_incite",
+      "name": "ability warrior incite",
+      "path": "icons/ability_warrior_incite.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "ability_warrior_incite.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:ability_warrior_innerrage",
       "name": "ability warrior innerrage",
       "path": "icons/ability_warrior_innerrage.jpg",
       "category": "wow",
       "family": "WoW icons",
       "filename": "ability_warrior_innerrage.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:ability_warrior_offensivestance",
+      "name": "ability warrior offensivestance",
+      "path": "icons/ability_warrior_offensivestance.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "ability_warrior_offensivestance.jpg",
       "tags": []
     },
     {
@@ -15909,6 +16080,78 @@
       "tags": []
     },
     {
+      "id": "ability:ability_warrior_savageblow",
+      "name": "ability warrior savageblow",
+      "path": "icons/ability_warrior_savageblow.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "ability_warrior_savageblow.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:ability_warrior_secondwind",
+      "name": "ability warrior secondwind",
+      "path": "icons/ability_warrior_secondwind.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "ability_warrior_secondwind.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:ability_warrior_shieldbash",
+      "name": "ability warrior shieldbash",
+      "path": "icons/ability_warrior_shieldbash.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "ability_warrior_shieldbash.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:ability_warrior_shieldbreak",
+      "name": "ability warrior shieldbreak",
+      "path": "icons/ability_warrior_shieldbreak.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "ability_warrior_shieldbreak.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:ability_warrior_shieldcharge",
+      "name": "ability warrior shieldcharge",
+      "path": "icons/ability_warrior_shieldcharge.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "ability_warrior_shieldcharge.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:ability_warrior_shieldguard",
+      "name": "ability warrior shieldguard",
+      "path": "icons/ability_warrior_shieldguard.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "ability_warrior_shieldguard.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:ability_warrior_shieldwall",
+      "name": "ability warrior shieldwall",
+      "path": "icons/ability_warrior_shieldwall.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "ability_warrior_shieldwall.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:ability_warrior_sunder",
+      "name": "ability warrior sunder",
+      "path": "icons/ability_warrior_sunder.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "ability_warrior_sunder.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:ability_whirlwind",
       "name": "ability whirlwind",
       "path": "icons/ability_whirlwind.jpg",
@@ -15927,12 +16170,30 @@
       "tags": []
     },
     {
+      "id": "ability:garrison_weaponupgrade",
+      "name": "garrison weaponupgrade",
+      "path": "icons/garrison_weaponupgrade.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "garrison_weaponupgrade.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:inv_armor_shield_naxxramas_d_01",
       "name": "inv armor shield naxxramas d 01",
       "path": "icons/inv_armor_shield_naxxramas_d_01.jpg",
       "category": "wow",
       "family": "WoW icons",
       "filename": "inv_armor_shield_naxxramas_d_01.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_axe_09",
+      "name": "inv axe 09",
+      "path": "icons/inv_axe_09.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_axe_09.jpg",
       "tags": []
     },
     {
@@ -16428,6 +16689,15 @@
       "category": "wow",
       "family": "WoW icons",
       "filename": "inv_feather_01.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_gauntlets_04",
+      "name": "inv gauntlets 04",
+      "path": "icons/inv_gauntlets_04.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_gauntlets_04.jpg",
       "tags": []
     },
     {
@@ -17277,6 +17547,15 @@
       "tags": []
     },
     {
+      "id": "ability:inv_misc_head_dragon_01",
+      "name": "inv misc head dragon 01",
+      "path": "icons/inv_misc_head_dragon_01.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_misc_head_dragon_01.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:inv_misc_herb_15",
       "name": "inv misc herb 15",
       "path": "icons/inv_misc_herb_15.jpg",
@@ -17565,6 +17844,24 @@
       "tags": []
     },
     {
+      "id": "ability:inv_potion_54",
+      "name": "inv potion 54",
+      "path": "icons/inv_potion_54.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_potion_54.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_potion_61",
+      "name": "inv potion 61",
+      "path": "icons/inv_potion_61.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_potion_61.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:inv_potion_76",
       "name": "inv potion 76",
       "path": "icons/inv_potion_76.jpg",
@@ -17652,6 +17949,15 @@
       "category": "wow",
       "family": "WoW icons",
       "filename": "inv_scroll_07.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_shield_04",
+      "name": "inv shield 04",
+      "path": "icons/inv_shield_04.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_shield_04.jpg",
       "tags": []
     },
     {
@@ -17862,6 +18168,15 @@
       "tags": []
     },
     {
+      "id": "ability:inv_spear_01",
+      "name": "inv spear 01",
+      "path": "icons/inv_spear_01.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_spear_01.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:inv_spear_04",
       "name": "inv spear 04",
       "path": "icons/inv_spear_04.jpg",
@@ -17961,12 +18276,30 @@
       "tags": []
     },
     {
+      "id": "ability:inv_sword_01",
+      "name": "inv sword 01",
+      "path": "icons/inv_sword_01.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_sword_01.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:inv_sword_04",
       "name": "inv sword 04",
       "path": "icons/inv_sword_04.jpg",
       "category": "wow",
       "family": "WoW icons",
       "filename": "inv_sword_04.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_sword_05",
+      "name": "inv sword 05",
+      "path": "icons/inv_sword_05.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_sword_05.jpg",
       "tags": []
     },
     {
@@ -18102,6 +18435,15 @@
       "category": "wow",
       "family": "WoW icons",
       "filename": "inv_weapon_shortblade_21.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:racial_troll_berserk",
+      "name": "racial troll berserk",
+      "path": "icons/racial_troll_berserk.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "racial_troll_berserk.jpg",
       "tags": []
     },
     {
@@ -18390,6 +18732,15 @@
       "category": "wow",
       "family": "WoW icons",
       "filename": "spell_frostresistancetotem_01.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:spell_holy_ashestoashes",
+      "name": "spell holy ashestoashes",
+      "path": "icons/spell_holy_ashestoashes.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "spell_holy_ashestoashes.jpg",
       "tags": []
     },
     {
@@ -19212,6 +19563,15 @@
       "tags": []
     },
     {
+      "id": "ability:spell_nature_ancestralguardian",
+      "name": "spell nature ancestralguardian",
+      "path": "icons/spell_nature_ancestralguardian.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "spell_nature_ancestralguardian.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:spell_nature_astralrecal",
       "name": "spell nature astralrecal",
       "path": "icons/spell_nature_astralrecal.jpg",
@@ -19806,6 +20166,15 @@
       "tags": []
     },
     {
+      "id": "ability:spell_nature_thunderclap",
+      "name": "spell nature thunderclap",
+      "path": "icons/spell_nature_thunderclap.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "spell_nature_thunderclap.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:spell_nature_timestop",
       "name": "spell nature timestop",
       "path": "icons/spell_nature_timestop.jpg",
@@ -19938,6 +20307,24 @@
       "category": "wow",
       "family": "WoW icons",
       "filename": "spell_shadow_deadofnight.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:spell_shadow_deathpact",
+      "name": "spell shadow deathpact",
+      "path": "icons/spell_shadow_deathpact.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "spell_shadow_deathpact.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:spell_shadow_deathscream",
+      "name": "spell shadow deathscream",
+      "path": "icons/spell_shadow_deathscream.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "spell_shadow_deathscream.jpg",
       "tags": []
     },
     {
@@ -20127,6 +20514,15 @@
       "category": "wow",
       "family": "WoW icons",
       "filename": "spell_shadow_soulleech_2.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:spell_shadow_summonimp",
+      "name": "spell shadow summonimp",
+      "path": "icons/spell_shadow_summonimp.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "spell_shadow_summonimp.jpg",
       "tags": []
     },
     {

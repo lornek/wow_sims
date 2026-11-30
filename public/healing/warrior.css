@@ -1,0 +1,18 @@
+.warrior-sim .warrior-meter { margin-bottom:22px; }
+.warrior-sim .meter-row summary { background:linear-gradient(90deg,#69482d var(--share),#20150f var(--share)); min-height:42px; font-family:var(--ui); }
+.warrior-sim .meter-row summary strong { text-align:right; font-variant-numeric:tabular-nums; }
+.warrior-breakdown { padding:12px; background:#100c08; }
+.warrior-breakdown dl { display:grid; grid-template-columns:minmax(150px,1fr) 1fr; gap:4px 20px; max-width:540px; margin:0; }
+.warrior-breakdown dd { margin:0; text-align:right; font-variant-numeric:tabular-nums; }
+.warrior-buffs,.warrior-controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+.warrior-buffs label { display:flex; align-items:center; gap:7px; font-family:var(--ui); }
+.warrior-buffs img { border:1px solid var(--border); border-radius:3px; }
+.warrior-controls label { display:grid; gap:4px; }
+.warrior-controls input,.warrior-controls select { width:100%; }
+.warrior-checks { display:flex; flex-wrap:wrap; gap:14px; margin-block:14px; }
+.warrior-options { margin-top:18px; }
+.warrior-options>summary { cursor:pointer; color:var(--gold); padding-block:8px; }
+.warrior-sim .talent-grid.warrior-arms { background-image:linear-gradient(#08060478,#080604a8),url(warrior-arms-tree.jpg); }
+.warrior-sim .talent-grid.warrior-fury { background-image:linear-gradient(#08060478,#080604a8),url(warrior-fury-tree.jpg); }
+.warrior-sim .talent-grid.warrior-protection { background-image:linear-gradient(#08060478,#080604a8),url(warrior-protection-tree.jpg); }
+@media(max-width:650px){.warrior-sim .meter-row summary { flex-wrap:wrap; }.warrior-sim .meter-row summary strong { margin-left:auto; }}
