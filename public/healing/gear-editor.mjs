@@ -2,7 +2,7 @@ import {healerEnchantChoices} from './healer-enchants.mjs';
 import {hideGameTooltip} from './game-ui.mjs';
 import {exportGearSet} from './gear-export.mjs';
 import {setEquipmentImage} from './gear-images.mjs';
-import {loadGearCatalog,canEquip,sanitizeEquipment,effectiveEquipment,equipItem,createGearHistory,gearStatText} from './equipment.mjs';
+import {loadGearCatalog,canEnchant,canEquip,sanitizeEquipment,effectiveEquipment,equipItem,createGearHistory,gearStatText} from './equipment.mjs';
 export function mountGearEditor({container,slots,className,loadouts,select,onchange,isActive}) {
   function setsSafe(value){return value && typeof value==='object' && !Array.isArray(value)}
   const key='wow-forever-sims.gear.'+className+'.v1';
@@ -36,7 +36,7 @@ export function mountGearEditor({container,slots,className,loadouts,select,oncha
   const dialog=document.createElement('dialog');dialog.className='gear-dialog';dialog.setAttribute('aria-label','Choose gear and enchants');
   const heading=document.createElement('h2');const close=button('Close',()=>dialog.close());const search=document.createElement('input');search.type='search';search.placeholder='Search item name or ID';search.setAttribute('aria-label','Search items');
   const realm=document.createElement('select');for(const r of ['Forever','Season of Discovery'])realm.add(new Option(r,r));realm.setAttribute('aria-label','Item ruleset');
-  const tabs=document.createElement('div');const results=document.createElement('div');results.className='gear-results';const help=document.createElement('p');help.textContent='Static stats apply immediately. Procs, on-use effects, set bonuses and weapon damage are not simulated by this prototype.';
+  const tabs=document.createElement('div');const results=document.createElement('div');results.className='gear-results';const help=document.createElement('p');help.textContent=className==='warrior'?'Weapon damage and passive stats apply immediately. Item procs and set bonuses require separate modeling.':'Static stats apply immediately. Procs, on-use effects, set bonuses and weapon damage are not simulated by this prototype.';
   dialog.append(close,heading,tabs,search,realm,help,results);container.append(dialog);
   let slot,mode='items',limit=50;
   tabs.append(button('Items',()=>{mode='items';draw()}),button('Enchants',()=>{mode='enchants';draw()}),button('Unequip',()=>{commit(equipItem(custom??loadouts[select.value],slot,null));draw()}));
@@ -58,16 +58,16 @@ export function mountGearEditor({container,slots,className,loadouts,select,oncha
     search.hidden=realm.hidden=mode==='enchants';
     if(mode==='enchants'){
       results.append(button('Remove enchant',()=>{const next=structuredClone(kit);if(next[slot])delete next[slot].enchantId;commit(next);draw()}));
-      for(const e of healerEnchantChoices(catalog.enchants,current,className))results.append(row(e,()=>{commit({...kit,[slot]:{...current,enchantId:e.id}});draw()},e.id===current?.enchantId));
+      for(const e of (className==='warrior'?catalog.enchants.filter(e=>canEnchant(e,current,className)):healerEnchantChoices(catalog.enchants,current,className)))results.append(row(e,()=>{commit({...kit,[slot]:{...current,enchantId:e.id}});draw()},e.id===current?.enchantId));
       if(results.children.length===1)results.append(document.createTextNode('No high-level healer enchants available for this item.'));
       return;
     }
-    const query=search.value.trim().toLowerCase();const matches=catalog.items.filter(i=>i.source===realm.value&&canEquip(i,slot,className)&&(!query||i.name.toLowerCase().includes(query)||String(i.id)===query)).sort((a,b)=>(b.stats.power??0)-(a.stats.power??0)||(b.ilvl??0)-(a.ilvl??0)||a.name.localeCompare(b.name));
-    const count=document.createElement('p');count.textContent=matches.length+' compatible items · sorted by +healing';results.append(count);
+    const query=search.value.trim().toLowerCase();const matches=catalog.items.filter(i=>i.source===realm.value&&canEquip(i,slot,className)&&(!query||i.name.toLowerCase().includes(query)||String(i.id)===query)).sort((a,b)=>(className==='warrior'?(b.stats.attackPower??0)+2*(b.stats.strength??0)-(a.stats.attackPower??0)-2*(a.stats.strength??0):(b.stats.power??0)-(a.stats.power??0))||(b.ilvl??0)-(a.ilvl??0)||a.name.localeCompare(b.name));
+    const count=document.createElement('p');count.textContent=matches.length+(className==='warrior'?' compatible items · sorted by attack power':' compatible items · sorted by +healing');results.append(count);
     for(const i of matches.slice(0,limit))results.append(row(i,()=>{commit(equipItem(kit,slot,i));draw()},i.key===current?.key));
     if(matches.length>limit)results.append(button('Show more',()=>{limit+=50;draw()}));
   }
-  function row(item,click,selected){const b=button('',click);b.className='gear-choice';b.setAttribute('aria-pressed',String(selected));const img=document.createElement('img');setEquipmentImage(img,item);img.alt='';img.loading='lazy';const text=document.createElement('span');const title=document.createElement('strong');title.textContent=item.name;title.dataset.quality=item.quality??'';const stats=document.createElement('small');stats.textContent=gearStatText(item.stats);text.append(title,stats);if(item.ilvl){const details=document.createElement('small');details.textContent='Item level '+item.ilvl+' · '+item.source;text.append(details);const current=(custom??loadouts[select.value])[slot];const delta=document.createElement('small');delta.textContent=['power','intellect','spirit','mp5','crit'].filter(key=>item.stats[key]||current?.stats[key]).map(key=>{const value=item.stats[key]??0;return [key,value]}).map(([key,value])=>{const d=value-(current?.stats[key]??0);return (d>=0?'+':'')+Number(d.toFixed(2))+' '+({power:'+healing'}[key]??key)}).join(' · ');if(delta.textContent)text.append(delta);}if(item.description){const note=document.createElement('small');note.textContent=item.description;text.append(note)}if(item.effects){const note=document.createElement('small');note.textContent='May have effects not simulated';text.append(note)}b.append(img,text);return b}
+  function row(item,click,selected){const b=button('',click);b.className='gear-choice';b.setAttribute('aria-pressed',String(selected));const img=document.createElement('img');setEquipmentImage(img,item);img.alt='';img.loading='lazy';const text=document.createElement('span');const title=document.createElement('strong');title.textContent=item.name;title.dataset.quality=item.quality??'';const stats=document.createElement('small');stats.textContent=gearStatText(item.stats);text.append(title,stats);if(item.ilvl){const details=document.createElement('small');details.textContent='Item level '+item.ilvl+' · '+item.source;text.append(details);const current=(custom??loadouts[select.value])[slot];const delta=document.createElement('small');delta.textContent=(className==='warrior'?['attackPower','strength','agility','hit','crit']:['power','intellect','spirit','mp5','crit']).filter(key=>item.stats[key]||current?.stats[key]).map(key=>{const value=item.stats[key]??0;return [key,value]}).map(([key,value])=>{const d=value-(current?.stats[key]??0);return (d>=0?'+':'')+Number(d.toFixed(2))+' '+({power:'+healing'}[key]??key)}).join(' · ');if(delta.textContent)text.append(delta);}if(item.description){const note=document.createElement('small');note.textContent=item.description;text.append(note)}if(item.effects){const note=document.createElement('small');note.textContent='May have effects not simulated';text.append(note)}b.append(img,text);return b}
   search.oninput=()=>{limit=50;draw()};realm.onchange=()=>{limit=50;draw()};
   const touchCleanups=[];
   async function openSlot(s,touch=false){

@@ -28,18 +28,19 @@ export async function loadGearCatalog() {
   })();
   try { return await pending; } catch (error) { pending = undefined; throw error; }
 }
-const ids = {paladin:2,priest:5,shaman:7,druid:11};
-const weapons = {paladin:[1,4,5,6,7,9],priest:[2,4,5,8],shaman:[1,2,3,4,5,7,8],druid:[2,3,4,5,6,8]};
+const ids = {warrior:1,paladin:2,priest:5,shaman:7,druid:11};
+const weapons = {warrior:[1,2,3,4,5,6,7,8,9],paladin:[1,4,5,6,7,9],priest:[2,4,5,8],shaman:[1,2,3,4,5,7,8],druid:[2,3,4,5,6,8]};
 const slotTypes = {Head:1,Neck:2,Shoulders:3,Back:4,Chest:5,Wrists:6,Hands:7,Waist:8,Legs:9,Feet:10,'Finger 1':11,'Finger 2':11,'Trinket 1':12,'Trinket 2':12,'Main hand':13,'Off hand':13,Relic:14};
 export function canEquip(item, slot, className) {
   if (!item || item.type !== slotTypes[slot] || (item.reqLvl ?? 0) > 60) return false;
   if (item.classAllowlist?.length && !item.classAllowlist.includes(ids[className])) return false;
-  if ((item.armorType ?? 0) > ({priest:1,druid:2,shaman:3,paladin:4}[className])) return false;
+  if ((item.armorType ?? 0) > ({warrior:4,priest:1,druid:2,shaman:3,paladin:4}[className])) return false;
   if (item.type === 13) {
     if (!weapons[className]?.includes(item.weaponType)) return false;
     if (slot === 'Main hand') return item.handType !== 3 && ![5,7].includes(item.weaponType);
-    return item.handType !== 4 && [5,7].includes(item.weaponType);
+    return className === 'warrior' ? item.handType !== 4 && item.handType !== 2 : item.handType !== 4 && [5,7].includes(item.weaponType);
   }
+  if (item.type === 14 && className === 'warrior') return [1,2,3,4].includes(item.rangedWeaponType);
   if (item.type === 14) return item.rangedWeaponType === ({priest:5,druid:6,paladin:7,shaman:8}[className]);
   return true;
 }

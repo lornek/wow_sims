@@ -113,7 +113,7 @@ for (const slug of healers) {
  fs.writeFileSync(path.join(directory,'index.html'),html);
 }
 
-fs.writeFileSync(path.join(output, 'index.html'), page('WoW Forever Sims', './', '', '<section class="panel"><h2>Available now</h2><p><a href="./healbot-raid/">Healbot Raid · 10 &amp; 20 players</a></p><p><a href="./warrior/#cleave-efficiency">Warrior · Cleave rage efficiency</a></p><p><a href="./healbot/">Shaman · Healing practice</a></p><p><a href="./healbot/druid/">Druid · Healing practice</a></p><p><a href="./healbot/paladin/">Paladin · Healing practice</a></p><p><a href="./healbot/priest/">Priest · Healing practice</a></p></section>'));
+fs.writeFileSync(path.join(output, 'index.html'), page('WoW Forever Sims', './', '', '<section class="panel"><h2>Available now</h2><p><a href="./healbot-raid/">Healbot Raid · 10 &amp; 20 players</a></p><p><a href="./warrior/">Warrior · Damage per rage</a></p><p><a href="./healbot/">Shaman · Healing practice</a></p><p><a href="./healbot/druid/">Druid · Healing practice</a></p><p><a href="./healbot/paladin/">Paladin · Healing practice</a></p><p><a href="./healbot/priest/">Priest · Healing practice</a></p></section>'));
 for (const [name] of classes) {
   const slug = name.toLowerCase();
   const directory = path.join(output, slug);
@@ -123,7 +123,7 @@ for (const [name] of classes) {
     fs.writeFileSync(path.join(directory, 'index.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Healbot</title><meta http-equiv="refresh" content="0;url=${destination}"></head><body><a href="${destination}">Open Healbot</a></body></html>`);
     continue;
   }
-  const content = slug === 'warrior' ? cleave : `<section class="panel"><h2>${name} calculators</h2><p>Coming soon.</p></section>`;
+  const content = slug === 'warrior' ? fs.readFileSync(path.join(__dirname,'sims/warrior.html'),'utf8') : `<section class="panel"><h2>${name} calculators</h2><p>Coming soon.</p></section>`;
   fs.writeFileSync(path.join(directory, 'index.html'), page(`${name} Sims`, '../', slug, content));
 }
 
