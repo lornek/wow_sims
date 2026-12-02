@@ -2,7 +2,7 @@
 
 Raid Patchwerk (10 and 20 players) now replaces roster slot 3, one ranged DPS, with Hamuul, a Tauren Dire Bear tank. Raid size, group slots, player settings and healer slots remain intact. Other encounters restore the ordinary roster. The five-player Hateful off-tank rule is unchanged.
 
-Every Hateful Strike selects the living melee character with the highest **current HP**, excluding the main tank. This includes melee DPS when they outrank the surviving off-tanks. Maximum HP, HP percentage, incoming heals and absorb shields do not affect selection. No eligible melee target means no target; ranged characters and the main tank are not fallback targets. Ties retain roster order. Existing 3-second strike timing and encounter damage/HP tuning are preserved; this is the requested targeting model, not a complete live encounter reconstruction (no threat shortlist or measured melee movement).
+Every Hateful Strike selects the living melee character with the highest **current HP**, excluding the main tank. This includes melee DPS when they outrank the surviving off-tanks. Maximum HP, HP percentage, incoming heals and absorb shields do not affect selection. No eligible melee target means no target; ranged characters and the main tank are not fallback targets. Ties retain roster order. If the original main tank dies, the replacement main-tank swing target is excluded instead (the first living roster member in the existing boss swing model). Existing 3-second strike timing and encounter damage/HP tuning are preserved; this is the requested targeting model, not a complete live encounter reconstruction (no threat shortlist or measured melee movement).
 
 ## Sources and confidence
 
@@ -88,7 +88,7 @@ Warrior health remains unchanged because his intended loadout was already select
 
 ## Verification and balance implications
 
-- 298 unit/regression tests passed, including dynamic Hateful selection, dead/ranged/MT exclusions, current-vs-max HP, shield exclusion, five-player behavior, Bear defense restrictions, stats, raid size/group preservation, real Bear rage/damage, and shared tank gear inputs.
+- 299 unit/regression tests passed, including dynamic Hateful selection, dead/ranged/MT exclusions, current-vs-max HP, shield exclusion, five-player behavior, Bear defense restrictions, stats, raid size/group preservation, real Bear rage/damage, and shared tank gear inputs.
 - Browser checks at 1440px and 390px verify Hamuul's tank frame, HP, emblem and resource bar, then restoration of Sylvanas when switching to Sapphiron. No page errors.
 - `node scripts/patchwerk-three-tank-audit.mjs` writes the 24 seeded current-hotfix Legendary-20 replays in `docs/patchwerk-three-tank-replays.json`. Four dungeon-geared AI Druids, ordinary production policy, full default raid buffs.
 - After the gear reconciliation: **24/24 wins, 23 deathless**, median 219.2s. Hateful targets: Hamuul 1,584; Gavinrad 158; Cairne zero. Mean modeled Bear DPS: **332.8**.

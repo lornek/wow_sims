@@ -38,3 +38,5 @@ test('real raid Bear retains combat stats, earns rage, attacks and appears only 
   p.start();if(boss==='patchwerk'){const b=p.state.party[2];assert.equal(b.max,bearProfile(buffs).health);assert.equal(b.resource.type,'Rage');for(let i=0;i<100;i++)p.step(.1);assert.ok(b.damage['Bear melee']?.total>0);assert.ok(b.damage['Lacerate']||b.damage['Primal Bite']);}else assert.equal(p.state.party[2].name,'Sylvanas');
  }
 });
+
+test('Hateful excludes the replacement main-tank swing target after the original MT dies',()=>{const party=[{role:'Tank',hp:0,melee:true},{role:'Tank',hp:9000,melee:true},{role:'Tank',hp:8000,melee:true}];assert.equal(hatefulStrikeTarget(party),party[2]);});

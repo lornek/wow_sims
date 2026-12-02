@@ -20,7 +20,8 @@ export function patchwerkRaidParty(party,buffs=new Set(),rules={}){
   const p=bearProfile(buffs,rules);return {name:'Hamuul',className:'druid',spec:'feralBear',combatantKey:'feralBear',role:'Tank',group:unit.group,color:classColors.druid,dps:0,melee:true,max:p.health,armor:p.armor,defenses:p.defenses,combatStats:p.combatStats};});
 }
 export function hatefulStrikeTarget(party){
- const mainTank=party.find(u=>u.role==='Tank');
+ // The shared boss swing model attacks the first living roster member.
+ const mainTank=party.find(u=>u.hp>0);
  return party.reduce((best,u)=>u!==mainTank&&u.hp>0&&u.melee===true&&(!best||u.hp>best.hp)?u:best,null);
 }
 // Reduced native-spell Bear priority, not an execution of the upstream APL.
