@@ -11,13 +11,13 @@ export function defenseFor(unit,{offTank=false}={}){
 export const armorTaken=armor=>Math.max(.25,5755/(5755+armor));
 // Preserve the old tank's mean melee intake, including its old 25% × 45 block.
 export function bossMeleeRaw(baseline){if(!(baseline>0))return 0;const d=tankDefenses.warrior;return (Math.max(0,baseline-11.25)+d.block*d.blockValue)/((1-d.miss-d.dodge-d.parry)*armorTaken(d.armor));}
-export function resolveMelee(unit,baseline,random,{offTank=false,armorBonus=0,holyShield=false}={}){
+export function resolveMelee(unit,baseline,random,{offTank=false,armorBonus=0,holyShield=false,damageMultiplier=1}={}){
  const d=defenseFor(unit,{offTank}),roll=random();let threshold=d.miss;
  if(roll<threshold)return {amount:0,outcome:'miss'};
  if(roll<(threshold+=d.dodge))return {amount:0,outcome:'dodge'};
  if(roll<(threshold+=d.parry))return {amount:0,outcome:'parry'};
  const blocked=roll<threshold+Math.min(1-threshold,d.block+(holyShield?.3:0));
- const amount=Math.max(0,bossMeleeRaw(baseline)*armorTaken(d.armor*(1+armorBonus))-(blocked?d.blockValue:0));
- const unbuffedAmount=Math.max(0,bossMeleeRaw(baseline)*armorTaken(d.armor)-(blocked?d.blockValue:0));
+ const amount=Math.max(0,bossMeleeRaw(baseline)*damageMultiplier*armorTaken(d.armor*(1+armorBonus))-(blocked?d.blockValue:0));
+ const unbuffedAmount=Math.max(0,bossMeleeRaw(baseline)*damageMultiplier*armorTaken(d.armor)-(blocked?d.blockValue:0));
  return {amount,unbuffedAmount,outcome:blocked?'block':'hit'};
 }

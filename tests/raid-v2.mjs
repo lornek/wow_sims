@@ -24,10 +24,10 @@ test("Light's Vigil group burst follows the marked target's group",()=>{
 });
 for(const className of Object.keys(adapters))test(`${className}: Fortitude and selected consumables propagate into companion stats`,()=>{
  const all=new Set(buffs.map(([key])=>key));const a=companionBuild(adapters[className],75,all),noFort=new Set(all),noElixir=new Set(all);noFort.delete('fortitude');noElixir.delete('mageblood');
- assert.equal(a.profile.health-companionBuild(adapters[className],75,noFort).profile.health,770);assert.equal(a.profile.mp5-companionBuild(adapters[className],75,noElixir).profile.mp5,20);
+ assert.equal(a.profile.health-companionBuild(adapters[className],75,noFort).profile.health,1155);assert.equal(a.profile.mp5-companionBuild(adapters[className],75,noElixir).profile.mp5,20);
 });
 test('Fortitude applies to ordinary raid members and all requested specs exist in 20m',()=>{
- assert.equal(raidMemberMax({max:2900,stamina:180},new Set(['fortitude'])),3600);
+ assert.equal(raidMemberMax({max:2900,stamina:180},new Set(['fortitude'])),3950);
  const members=raidRoster(raidSettings(),{name:'Hero',role:'Healer',max:5000});for(const spec of Object.keys(raidDpsStats))assert.ok(members.some(u=>u.spec===spec),spec);
  assert.equal(members[1].spec,'protectionPaladin');assert.equal(members.find(u=>u.name==='Illidan').className,'rogue');
 });

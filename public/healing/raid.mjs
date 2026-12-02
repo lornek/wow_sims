@@ -1,3 +1,4 @@
+import {characterHealth,staminaHealth} from './hotfix-rules.mjs';
 import {combatantVitals} from './raid-vitals.mjs';
 import {raidCombatStats} from './raid-dps.mjs';
 import {combatants} from './party-combat.mjs';
@@ -20,9 +21,9 @@ export function raidRoster(settings,hero){
 }
 export function averageItemLevel(kit){const items=Object.values(kit??{}).filter(i=>i?.stats&&Number.isFinite(i.ilvl));return items.length?items.reduce((s,i)=>s+i.ilvl,0)/items.length:0;}
 export function matchingKit(adapter,average){return Object.entries(adapter.loadouts).map(([name,kit])=>({name,average:averageItemLevel(kit)})).sort((a,b)=>Math.abs(a.average-average)-Math.abs(b.average-average))[0];}
-export function companionBuild(adapter,average,enabledBuffs=new Set(['mageblood']),spec){
+export function companionBuild(adapter,average,enabledBuffs=new Set(['mageblood']),spec,rules={}){
  const kit=matchingKit(adapter,average),build=(spec==='holy'?adapter.presets?.Holy:spec==='discipline'?adapter.presets?.Discipline:null)??adapter.defaultTalents??{},points=Object.fromEntries(adapter.talents.map(([key,name])=>[key,build[name]??build[key]??0]));
- const profile=adapter.buildProfile(kit.name,new Set([...enabledBuffs,...(adapter.className==='druid'?['omen']:[])]),0,points),spells={};
+ const profile=adapter.buildProfile(kit.name,new Set([...enabledBuffs,...(adapter.className==='druid'?['omen']:[])]),0,points,rules),spells={};
  for(const[key,name]of adapter.slots){
   if(adapter.unlocks?.includes(key)&&!build[name])continue;
   const row=adapter.ranks.filter(r=>r.name===name&&r.level<=60).sort((a,b)=>a.level-b.level||a.id-b.id).at(-1);if(!row)continue;
@@ -109,10 +110,10 @@ export function chooseHeal(actor,party,incoming){
 export function createRaidPull(profile,spells,encounter,random,onHeal,onDamage,onSpell,adapters,average,enabledBuffs=new Set(['mageblood'])){
  const actors=[],all=[];
  const onGroupMana=(caster,amount,source,members)=>{for(const actor of all)if(actor.unit!==caster&&actor.unit.hp&&(members?members.includes(actor.unit):actor.unit.group===caster.group))actor.pull.grantMana(amount,source+' · group');};
- const main=createPull(profile,spells,{...encounter,bossMax:encounter.health,party:encounter.party.map(unit=>({...unit,armor:raidMemberArmor(unit,enabledBuffs),combatStats:raidCombatStats(unit,enabledBuffs,combatants[unit.combatantKey??unit.name])})),raid:true,onGroupMana,onDamageTaken:(unit,amount)=>{if(amount>0)for(const a of actors)a.pull.reactToDamage(unit);},onRaidDamageBatch:units=>{for(const a of actors){const target=a.pull.state.mending?.target??a.unit;if(units.includes(target))a.pull.reactToDamage(target);}}},random,onHeal,onDamage,onSpell);
+ const main=createPull(profile,spells,{...encounter,bossMax:encounter.health,party:encounter.party.map(unit=>({...unit,max:unit.role!=='Healer'&&unit.baseHealth!==undefined?raidMemberMax(unit,enabledBuffs,{preHotfix:encounter.preHotfix}):unit.max,armor:raidMemberArmor(unit,enabledBuffs),combatStats:raidCombatStats(unit,enabledBuffs,combatants[unit.combatantKey??unit.name])})),raid:true,onGroupMana,onDamageTaken:(unit,amount)=>{if(amount>0)for(const a of actors)a.pull.reactToDamage(unit);},onRaidDamageBatch:units=>{for(const a of actors){const target=a.pull.state.mending?.target??a.unit;if(units.includes(target))a.pull.reactToDamage(target);}}},random,onHeal,onDamage,onSpell);
  const party=main.state.party;party.at(-1).armor=profile.armor??party.at(-1).armor;all.push({pull:main,unit:party.at(-1),profile,spells});
  for(const unit of party.filter(u=>u.support!==undefined)){
-  const build=companionBuild(adapters[unit.className],average,enabledBuffs,unit.spec);unit.max=build.profile.health;unit.hp=unit.max;unit.armor=build.profile.armor;
+  const build=companionBuild(adapters[unit.className],average,enabledBuffs,unit.spec,{preHotfix:encounter.preHotfix});unit.max=build.profile.health;unit.hp=unit.max;unit.armor=build.profile.armor;
   const actor={...build,unit,focus:unit.focus};
   actor.pull=createPull(build.profile,build.spells,{...encounter,raid:true,supportMode:true,sharedParty:party,healerIndex:party.indexOf(unit),startWaterShield:!!build.spells.waterShield,onGroupMana},random,()=>{});
   actors.push(actor);all.push(actor);
@@ -129,7 +130,7 @@ export function createRaidPull(profile,spells,encounter,random,onHeal,onDamage,o
  }};
 }
 
-export function raidMemberMax(unit,buffs){const base=unit.stamina??180,bonus=(buffs.has('fortitude')?70:0)+(buffs.has('mark')?16:0),stamina=Math.floor((base+bonus)*(buffs.has('kings')?1.1:1));return Math.round(unit.max+(stamina-base)*10*(unit.healthMultiplier??1));}
+export function raidMemberMax(unit,buffs,rules={}){const base=unit.stamina??180,bonus=(buffs.has('fortitude')?70:0)+(buffs.has('mark')?16:0),stamina=Math.floor((base+bonus)*(buffs.has('kings')?1.1:1));return unit.baseHealth!==undefined?characterHealth(unit.baseHealth,stamina,unit.gearHealth??0,unit.healthMultiplier??1,rules):Math.round(unit.max+(staminaHealth(stamina,rules)-staminaHealth(base,rules))*(unit.healthMultiplier??1));}
 
 export const raidSpecLabels={fury:'Fury Warrior',mutilate:'Mutilate Rogue',enhancement:'Enhancement Shaman',elemental:'Elemental Shaman',balance:'Balance Druid',shadow:'Shadow Priest',affliction:'Affliction Warlock',destruction:'Destruction Warlock',retribution:'Retribution Paladin',protectionPaladin:'Protection Paladin',Cairne:'Protection Warrior',Illidan:'Combat Rogue',Sylvanas:'Hunter',Jaina:'Mage'};
 

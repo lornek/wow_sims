@@ -1,3 +1,4 @@
+import {encounterDamageMultiplier} from './hotfix-rules.mjs';
 import {raidDpsStats,advanceRaidDps} from './raid-dps.mjs';
 import {warriorGear} from './warrior-gear.mjs';
 
@@ -11,9 +12,9 @@ export const encounters = {
 };
 
 // Shared tuning for the browser and deterministic replay tools. HP never scales with difficulty.
-export function encounterTuning(boss,level=0,size=5){
+export function encounterTuning(boss,level=0,size=5,rules={}){
  const health=1.3**level,damage=1.1*(1.15*1.1)**level,raid=size===20?12:size===10?4:1,melee=size===20?2.5:size===10?1.5:1;
- const result={...boss,health:Math.round(boss.health*health*raid),limit:boss.limit*health*(size===20?4:size===10?2:1)};
+ const result={...boss,preHotfix:rules.preHotfix===true,enemyDamageMultiplier:encounterDamageMultiplier(rules),health:Math.round(boss.health*health*raid),limit:boss.limit*health*(size===20?4:size===10?2:1)};
  for(const key of ['swing','flurry','poisonTick','strike','frost'])if(boss[key])result[key]=Math.round(boss[key]*damage*(['swing','strike'].includes(key)?melee:1));
  return result;
 }

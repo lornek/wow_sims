@@ -12,4 +12,4 @@ for profile in data['profiles'].values():
  profile['baseAgility']=base[profile['className']];profile['gearAgility']=sum(s.get('1',0) for s in stats)
  profile['armor']=profile['equipmentArmor']+2*(profile['baseAgility']+profile['gearAgility'])
 path.write_text(json.dumps(data,indent=2)+'\n')
-m=r/'public/healing/raid-vitals.mjs';text=m.read_text();start=text.index('export const raidVitals=');end=text.index(';\nexport function',start);text=text[:start]+'export const raidVitals='+json.dumps(data['profiles'],separators=(',',':'))+text[end:];text=text.replace('stamina:p.stamina,','armor:p.armor,equipmentArmor:p.equipmentArmor,baseAgility:p.baseAgility,gearAgility:p.gearAgility,stamina:p.stamina,');m.write_text(text)
+m=r/'public/healing/raid-vitals.mjs';text=m.read_text();start=text.index('export const raidVitals=');end=text.index(';\nexport function',start);text=text[:start]+'export const raidVitals='+json.dumps(data['profiles'],separators=(',',':'))+text[end:];m.write_text(text)

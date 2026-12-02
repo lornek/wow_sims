@@ -1,3 +1,4 @@
+import {hotfixPreferenceKey,preHotfixFromSearch} from './hotfix-rules.mjs';
 import {renderArmorReport} from './armor-report.mjs';
 import {mountFrameNameFades} from './frame-name-fades.mjs';
 import {combatantVitals} from './raid-vitals.mjs';
@@ -125,6 +126,10 @@ export function mountHealing({className, healer, healerColor, catalog, ranks, sp
   let currentEncounter = encounter;
   const difficulty = find('[data-difficulty]');
   const encounterSelect = find('[data-encounter]');
+  const preHotfixToggle=find('[data-pre-hotfix]');
+  let savedPreHotfix=false;try{savedPreHotfix=JSON.parse(localStorage.getItem(hotfixPreferenceKey))===true;}catch{}
+  preHotfixToggle.checked=preHotfixFromSearch(location.search,savedPreHotfix);
+  setGameTooltip(preHotfixToggle.parentElement,'Hotfix comparison',['Unchecked: 15 HP per Stamina above 20 and +10% encounter damage.','Checked: previous 10 HP per point above 20 and previous encounter damage.','The first 20 Stamina grant 1 HP each in both modes. Switching resets the pull.']);
   if (Object.hasOwn(encounters, saved.encounter)) encounterSelect.value = saved.encounter;
   if (Number.isInteger(saved.difficulty) && saved.difficulty >= 0 && saved.difficulty <= 3) difficulty.value = saved.difficulty;
   if (Object.hasOwn(encounters, params.get('encounter'))) encounterSelect.value = params.get('encounter');
@@ -388,7 +393,7 @@ export function mountHealing({className, healer, healerColor, catalog, ranks, sp
   function configuredSpells() {
     const points = talentPoints = Object.fromEntries(talents.map(([key, name]) => [key, talentTree.build[name] ?? 0]));
     enabled = new Set([...root.querySelectorAll('[data-buff]:checked')].map(input => input.value));
-    profile = buildProfile(gearEditor.kit, enabled, readAdditionalStats(), points);
+    profile = buildProfile(gearEditor.kit, enabled, readAdditionalStats(), points,{preHotfix:preHotfixToggle.checked});
     currentSpells = Object.fromEntries(spellEntries.map(({row, key, name}) =>
       [key, applyTalents(spellFor(key, name, row), points)]));
     for (const [key, name] of slots.filter(([key]) => unlocks.includes(key))) {
@@ -413,9 +418,9 @@ export function mountHealing({className, healer, healerColor, catalog, ranks, sp
     const party = encounter.party.map((unit, index) => ({
       ...unit,...(!raid?combatantVitals(unit.name):{}),
       armor:raidMemberArmor({...unit,...(!raid?combatantVitals(unit.name):{})},enabled),
-      max: Math.round(index === encounter.party.length - 1 ? profile.health : raidMemberMax({...unit,...(!raid?combatantVitals(unit.name):{})},enabled))
+      max: Math.round(index === encounter.party.length - 1 ? profile.health : raidMemberMax({...unit,...(!raid?combatantVitals(unit.name):{})},enabled,{preHotfix:preHotfixToggle.checked}))
     }));
-    currentEncounter = {...encounterTuning(boss,level,raid?.size??5),id,party,hazard,mitigation:true,windfuryTotem:enabled.has('windfury'),startWaterShield:enabled.has('waterShield')};
+    currentEncounter = {...encounterTuning(boss,level,raid?.size??5,{preHotfix:preHotfixToggle.checked}),id,party,hazard,mitigation:true,windfuryTotem:enabled.has('windfury'),startWaterShield:enabled.has('waterShield')};
     find('[data-boss-name]').textContent = boss.name;
     difficulty.dataset.level = difficulty.value;
     mountBossAbilities(id);
@@ -424,6 +429,7 @@ export function mountHealing({className, healer, healerColor, catalog, ranks, sp
       const destination = new URL(link.href);
       destination.searchParams.set('encounter', id);
       destination.searchParams.set('difficulty', level);
+      destination.searchParams.set('preHotfix',preHotfixToggle.checked?'1':'0');
       link.href = destination;
     }
     const mobilePortrait = find('[data-boss-portrait-mobile]');
@@ -635,7 +641,7 @@ export function mountHealing({className, healer, healerColor, catalog, ranks, sp
     find('[data-reset-character]').disabled = active;
     gearEditor.lock(active || gearEditor.loading);
     find('[data-start]').disabled = gearEditor.loading;
-    encounterSelect.disabled = difficulty.disabled = active;
+    encounterSelect.disabled = difficulty.disabled = preHotfixToggle.disabled = active;
     for (const input of root.querySelectorAll('[data-buff]')) input.disabled = active;
     talentTree.setLocked(active);
     renderMeters(s);
@@ -899,6 +905,10 @@ export function mountHealing({className, healer, healerColor, catalog, ranks, sp
   find('[data-buffs]').onchange = () => reset();
   find('[data-talents]').onchange = () => reset();
   find('[data-start]').onclick = () => reset(pull.state.phase === 'ready');
+  preHotfixToggle.onchange=()=>{
+    try{localStorage.setItem(hotfixPreferenceKey,JSON.stringify(preHotfixToggle.checked));}catch{}
+    const url=new URL(location.href);url.searchParams.set('preHotfix',preHotfixToggle.checked?'1':'0');history.replaceState(null,'',url);reset();
+  };
   difficulty.onchange = encounterSelect.onchange = () => {
     const url = new URL(location.href);
     url.searchParams.set('encounter', encounterSelect.value);

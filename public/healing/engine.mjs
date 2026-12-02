@@ -203,7 +203,7 @@ export function createPull(profile, spells, encounter, random = Math.random, onH
       restoreMana(spell.manaRange[0] + random() * (spell.manaRange[1] - spell.manaRange[0]), spell.name);
       if (spell.healthCost) {
         const cost = Math.round(spell.healthCost[0] + random() * (spell.healthCost[1] - spell.healthCost[0]));
-        damage(caster, cost, false);
+        damage(caster,cost,false,true,true,false,false);
         state.message = spell.name + ' · ' + cost + ' self-damage';
       }
     } else if (spell.dispel) {
@@ -341,12 +341,14 @@ export function createPull(profile, spells, encounter, random = Math.random, onH
     if (!caster.hp) checkFightEnd();
   }
 
-  function damage(unit, amount, physical = true, procMending = true, canPushback = true, melee = false) {
+  function damage(unit, amount, physical = true, procMending = true, canPushback = true, melee = false, enemy = true) {
     const incomingAmount = amount;
+    const damageMultiplier=enemy?(encounter.enemyDamageMultiplier??1):1;
+    if(!(melee&&encounter.mitigation))amount*=damageMultiplier;
     const armorBuff=strongestArmorBuff(unit,state.time);let unbuffedAmount=amount;
     if(melee&&encounter.mitigation){
       const holyShield=unit.spec==='protectionPaladin'&&unit.rotation?.holyShieldUntil>state.time&&unit.rotation.holyShieldCharges>0;
-      const result=resolveMelee(unit,amount,random,{offTank:!encounter.raid&&encounter.id==='patchwerk'&&unit===party[1],armorBonus:armorBuff?.bonus??0,holyShield});
+      const result=resolveMelee(unit,amount,random,{offTank:!encounter.raid&&encounter.id==='patchwerk'&&unit===party[1],armorBonus:armorBuff?.bonus??0,holyShield,damageMultiplier});
       amount=result.amount;unbuffedAmount=result.unbuffedAmount??0;unit.defenseEvents??={};unit.defenseEvents[result.outcome]=(unit.defenseEvents[result.outcome]??0)+1;
       if(['dodge','parry','block'].includes(result.outcome)&&unit.rotation)unit.rotation.revengeUntil=state.time+5;
       if(amount===0)return 0;
@@ -517,7 +519,7 @@ export function createPull(profile, spells, encounter, random = Math.random, onH
       state.nextSpecial += 2;
       damageParty(encounter.frost, false, false);
     }
-    if (encounter.id) advancePartyCombat(state, dt, random, onDamage,(unit,amount)=>damage(unit,amount,false));
+    if (encounter.id) advancePartyCombat(state, dt, random, onDamage,(unit,amount)=>damage(unit,amount,false,true,true,false,false));
     else state.boss = Math.max(0, state.boss - party.reduce((sum, unit) => sum + (unit.hp ? unit.dps : 0), 0) * dt);
     if ((!encounter.id || encounter.id === 'rend') && !state.enraged && state.boss > 0 && state.boss <= encounter.health * .35) {
       state.enraged = true;

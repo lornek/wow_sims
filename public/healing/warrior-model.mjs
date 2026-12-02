@@ -1,3 +1,4 @@
+import {characterHealth} from './hotfix-rules.mjs';
 import {warriorRanks} from './warrior-ranks.mjs';
 
 export const abilityInfo = {
@@ -18,7 +19,7 @@ const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 export const talentRank = (talents, name) => talents[name] ?? 0;
 const effectValue = (effect, level = 60) => (effect?.BasePoints ?? 0) + (effect?.PPL ?? 0) * Math.max(0, Math.min(level, effect?.MaxLevel || level) - (effect?.BaseLevel ?? level));
 
-export function buildWarriorProfile(kit, extra, buffs, talents) {
+export function buildWarriorProfile(kit, extra, buffs, talents, rules={}) {
   const gear = {};
   for (const item of Object.values(kit)) for (const [key, value] of Object.entries(item.stats ?? {})) gear[key] = (gear[key] ?? 0) + value;
   for (const [key, value] of Object.entries(extra)) gear[key] = (gear[key] ?? 0) + value;
@@ -33,7 +34,7 @@ export function buildWarriorProfile(kit, extra, buffs, talents) {
   const off = oh?.speed ? weapon(oh) : null;
   const shield = oh?.weaponType === 7;
   const masteryCrit = [1,6].includes(main.type) ? talentRank(talents, 'Weaponmaster') : 0;
-  return {strength, agility, stamina, health:1689 + Math.max(0,stamina - 20) * 10 + (gear.health ?? 0),
+  return {strength, agility, stamina, health:characterHealth(1689,stamina,gear.health??0,1,rules),
     attackPower:160 + strength * 2 + (gear.attackPower ?? 0) + (buffs.has('shout') ? 139 : 0) + (buffs.has('might') ? 133 : 0) + (buffs.has('dragonslayer') ? 140 : 0),
     crit:clamp((agility / 20 + (gear.crit ?? 0) + talentRank(talents,'Cruelty') + masteryCrit + (buffs.has('mongoose') ? 2 : 0) + (buffs.has('dragonslayer') ? 5 : 0)) / 100, 0, 1),
     spellCrit:clamp(( (gear.crit ?? 0) + (buffs.has('mongoose') ? 2 : 0) + (buffs.has('dragonslayer') ? 10 : 0)) / 100, 0, 1),

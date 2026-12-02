@@ -1,3 +1,4 @@
+import {characterHealth} from './hotfix-rules.mjs';
 import {greaterMageblood} from './consumable-buffs.mjs';
 import {equippedEnchantEffects,enchantPassiveModifiers} from './enchant-effects.mjs';
 import {addAdditionalStats, spellCritPercentPerIntellect} from './additional-stats.mjs';
@@ -19,7 +20,7 @@ export const defaultTalents = {
   Swiftmend: 1, "Nature's Swiftness": 1, 'Living Spirit': 3, 'Improved Regrowth': 5, 'Wild Growth': 1
 };
 
-export function buildProfile(loadout, buffs, bonus, talents = {}) {
+export function buildProfile(loadout, buffs, bonus, talents = {}, rules = {}) {
   const gear = {};
   for (const item of Object.values(typeof loadout === 'object' ? loadout : loadouts[loadout])) {
     for (const [key, value] of Object.entries(item.stats)) gear[key] = (gear[key] ?? 0) + value;
@@ -33,7 +34,7 @@ export function buildProfile(loadout, buffs, bonus, talents = {}) {
   const gearPower = gear.power ?? 0;
   return {armor:(gear.armor??0)+2*stat('agility',65),className:'druid', enchantEffects:equippedEnchantEffects(typeof loadout === 'object' ? loadout : loadouts[loadout]), ...enchantPassiveModifiers(typeof loadout === 'object' ? loadout : loadouts[loadout]), ...manaSourceProfile(110, gear, buffs, spirit, {talent: livingSpirit, talentName: 'Living Spirit'}), strength: stat('strength', 62), agility: stat('agility', 65), intellect, spirit, stamina,
     spiritPerRawPoint: livingSpirit * (buffs.has('kings') ? 1.1 : 1),
-    health: (gear.health ?? 0) + 1483 + 10 * stamina, baseMana: 1244, mana: (gear.mana ?? 0) + 1244 + 15 * intellect - 280 + (buffs.has('flask') ? 2000 : 0),
+    health: characterHealth(1483,stamina,gear.health??0,1,rules), baseMana: 1244, mana: (gear.mana ?? 0) + 1244 + 15 * intellect - 280 + (buffs.has('flask') ? 2000 : 0),
     omen: buffs.has('omen'),
     haste: (gear.haste ?? 0) / 100,
     crit: (1.8 + intellect * spellCritPercentPerIntellect.druid + (gear.crit ?? 0) + 2 * (talents["Nature's Majesty"] ?? 0) + (buffs.has('moonkin') ? 3 : 0)) / 100,

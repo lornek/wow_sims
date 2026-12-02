@@ -345,3 +345,6 @@
 .armor-report>summary{color:#e4ba5b;cursor:pointer}.armor-report p{font-size:.8rem;color:#cabf9d}
 .armor-report-scroll{overflow-x:auto}.armor-report table{border-collapse:collapse;width:100%;font-size:.8rem;white-space:nowrap}
 .armor-report th,.armor-report td{padding:5px 8px;text-align:right;border-bottom:1px solid #524127}.armor-report th:first-child,.armor-report td:first-child{text-align:left}
+.healing .encounter-settings .hotfix-compare{display:inline-flex;align-items:center;gap:7px;margin:6px 0 6px 12px;font-size:.85rem;line-height:1.35;color:#e0cfaa;cursor:pointer}
+.healing .hotfix-compare input{appearance:auto;accent-color:#d6a849;width:18px;height:18px;flex:none;margin:0}
+@media(max-width:760px){.healing .encounter-settings .hotfix-compare{margin-left:0;max-width:100%;white-space:normal}}
