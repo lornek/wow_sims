@@ -1,3 +1,5 @@
+import {equippedTankCombat} from './tank-gear.mjs';
+import {patchwerkRaidParty,bearProfile} from './bear.mjs';
 import {characterHealth,staminaHealth} from './hotfix-rules.mjs';
 import {combatantVitals} from './raid-vitals.mjs';
 import {raidCombatStats} from './raid-dps.mjs';
@@ -108,10 +110,11 @@ export function chooseHeal(actor,party,incoming){
  return null;
 }
 export function createRaidPull(profile,spells,encounter,random,onHeal,onDamage,onSpell,adapters,average,enabledBuffs=new Set(['mageblood'])){
+ if(encounter.id==='patchwerk')encounter={...encounter,party:patchwerkRaidParty(encounter.party,enabledBuffs,{preHotfix:encounter.preHotfix})};
  const actors=[],all=[];
  const onGroupMana=(caster,amount,source,members)=>{for(const actor of all)if(actor.unit!==caster&&actor.unit.hp&&(members?members.includes(actor.unit):actor.unit.group===caster.group))actor.pull.grantMana(amount,source+' · group');};
- const main=createPull(profile,spells,{...encounter,bossMax:encounter.health,party:encounter.party.map(unit=>({...unit,max:unit.role!=='Healer'&&unit.baseHealth!==undefined?raidMemberMax(unit,enabledBuffs,{preHotfix:encounter.preHotfix}):unit.max,armor:raidMemberArmor(unit,enabledBuffs),combatStats:raidCombatStats(unit,enabledBuffs,combatants[unit.combatantKey??unit.name])})),raid:true,onGroupMana,onDamageTaken:(unit,amount)=>{if(amount>0)for(const a of actors)a.pull.reactToDamage(unit);},onRaidDamageBatch:units=>{for(const a of actors){const target=a.pull.state.mending?.target??a.unit;if(units.includes(target))a.pull.reactToDamage(target);}}},random,onHeal,onDamage,onSpell);
- const party=main.state.party;party.at(-1).armor=profile.armor??party.at(-1).armor;all.push({pull:main,unit:party.at(-1),profile,spells});
+ const main=createPull(profile,spells,{...encounter,bossMax:encounter.health,party:encounter.party.map(unit=>({...unit,max:unit.role!=='Healer'&&unit.baseHealth!==undefined?raidMemberMax(unit,enabledBuffs,{preHotfix:encounter.preHotfix}):unit.max,armor:raidMemberArmor(unit,enabledBuffs),combatStats:unit.spec==='feralBear'?unit.combatStats:raidCombatStats(unit,enabledBuffs,combatants[unit.combatantKey??unit.name])})),raid:true,onGroupMana,onDamageTaken:(unit,amount)=>{if(amount>0)for(const a of actors)a.pull.reactToDamage(unit);},onRaidDamageBatch:units=>{for(const a of actors){const target=a.pull.state.mending?.target??a.unit;if(units.includes(target))a.pull.reactToDamage(target);}}},random,onHeal,onDamage,onSpell);
+ const party=main.state.party;for(const unit of party)if(unit.role==='Tank'&&unit.spec!=='feralBear'){Object.assign(unit,equippedTankCombat(unit,enabledBuffs,unit.combatStats));if(unit.resource){unit.resource.max=unit.combatStats.max;unit.resource.value=unit.resource.type==='Rage'?0:unit.resource.max;unit.rotation.swing=unit.combatStats.swingInterval??unit.combatStats.speed;}}party.at(-1).armor=profile.armor??party.at(-1).armor;all.push({pull:main,unit:party.at(-1),profile,spells});
  for(const unit of party.filter(u=>u.support!==undefined)){
   const build=companionBuild(adapters[unit.className],average,enabledBuffs,unit.spec,{preHotfix:encounter.preHotfix});unit.max=build.profile.health;unit.hp=unit.max;unit.armor=build.profile.armor;
   const actor={...build,unit,focus:unit.focus};
@@ -130,7 +133,7 @@ export function createRaidPull(profile,spells,encounter,random,onHeal,onDamage,o
  }};
 }
 
-export function raidMemberMax(unit,buffs,rules={}){const base=unit.stamina??180,bonus=(buffs.has('fortitude')?70:0)+(buffs.has('mark')?16:0),stamina=Math.floor((base+bonus)*(buffs.has('kings')?1.1:1));return unit.baseHealth!==undefined?characterHealth(unit.baseHealth,stamina,unit.gearHealth??0,unit.healthMultiplier??1,rules):Math.round(unit.max+(staminaHealth(stamina,rules)-staminaHealth(base,rules))*(unit.healthMultiplier??1));}
+export function raidMemberMax(unit,buffs,rules={}){if(unit.spec==='feralBear')return bearProfile(buffs,rules).health;const base=unit.stamina??180,bonus=(buffs.has('fortitude')?70:0)+(buffs.has('mark')?16:0),stamina=Math.floor((base+bonus)*(buffs.has('kings')?1.1:1));return unit.baseHealth!==undefined?characterHealth(unit.baseHealth,stamina,unit.gearHealth??0,unit.healthMultiplier??1,rules):Math.round(unit.max+(staminaHealth(stamina,rules)-staminaHealth(base,rules))*(unit.healthMultiplier??1));}
 
 export const raidSpecLabels={fury:'Fury Warrior',mutilate:'Mutilate Rogue',enhancement:'Enhancement Shaman',elemental:'Elemental Shaman',balance:'Balance Druid',shadow:'Shadow Priest',affliction:'Affliction Warlock',destruction:'Destruction Warlock',retribution:'Retribution Paladin',protectionPaladin:'Protection Paladin',Cairne:'Protection Warrior',Illidan:'Combat Rogue',Sylvanas:'Hunter',Jaina:'Mage'};
 

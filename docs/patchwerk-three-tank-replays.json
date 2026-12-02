@@ -1,0 +1,1351 @@
+{
+  "gear": "Level 60 dungeon, four AI Druids",
+  "difficulty": "Legendary 20",
+  "preHotfix": false,
+  "results": [
+    {
+      "seed": 17,
+      "result": "won",
+      "seconds": 219.49999999999181,
+      "survivors": 20,
+      "hatefulTargets": {
+        "Hamuul": 69,
+        "Gavinrad": 4
+      },
+      "bear": {
+        "maxHealth": 11558,
+        "armor": 7911,
+        "defenses": {
+          "armor": 7911,
+          "miss": 0.06520000000000001,
+          "dodge": 0.1382,
+          "parry": 0,
+          "block": 0,
+          "blockValue": 0
+        },
+        "damage": {
+          "Bear melee": {
+            "attempts": 6,
+            "hits": 6,
+            "crits": 0,
+            "total": 1194
+          },
+          "Primal Bite": {
+            "attempts": 35,
+            "hits": 35,
+            "crits": 4,
+            "total": 12361
+          },
+          "Lacerate": {
+            "attempts": 102,
+            "hits": 96,
+            "crits": 10,
+            "total": 12709
+          },
+          "Maul": {
+            "attempts": 79,
+            "hits": 76,
+            "crits": 5,
+            "total": 35252
+          },
+          "Lacerate (bleed)": {
+            "attempts": 71,
+            "hits": 71,
+            "crits": 13,
+            "total": 7664
+          }
+        },
+        "total": 69180,
+        "dps": 315.17084282461315
+      }
+    },
+    {
+      "seed": 7936,
+      "result": "won",
+      "seconds": 220.59999999999175,
+      "survivors": 20,
+      "hatefulTargets": {
+        "Hamuul": 62,
+        "Gavinrad": 11
+      },
+      "bear": {
+        "maxHealth": 11558,
+        "armor": 7911,
+        "defenses": {
+          "armor": 7911,
+          "miss": 0.06520000000000001,
+          "dodge": 0.1382,
+          "parry": 0,
+          "block": 0,
+          "blockValue": 0
+        },
+        "damage": {
+          "Bear melee": {
+            "attempts": 6,
+            "hits": 6,
+            "crits": 0,
+            "total": 1189
+          },
+          "Primal Bite": {
+            "attempts": 35,
+            "hits": 33,
+            "crits": 6,
+            "total": 12437
+          },
+          "Lacerate": {
+            "attempts": 103,
+            "hits": 100,
+            "crits": 13,
+            "total": 13347
+          },
+          "Maul": {
+            "attempts": 79,
+            "hits": 76,
+            "crits": 16,
+            "total": 41702
+          },
+          "Lacerate (bleed)": {
+            "attempts": 71,
+            "hits": 71,
+            "crits": 12,
+            "total": 7531
+          }
+        },
+        "total": 76206,
+        "dps": 345.44877606528945
+      }
+    },
+    {
+      "seed": 15855,
+      "result": "won",
+      "seconds": 220.19999999999177,
+      "survivors": 20,
+      "hatefulTargets": {
+        "Hamuul": 62,
+        "Gavinrad": 11
+      },
+      "bear": {
+        "maxHealth": 11558,
+        "armor": 7911,
+        "defenses": {
+          "armor": 7911,
+          "miss": 0.06520000000000001,
+          "dodge": 0.1382,
+          "parry": 0,
+          "block": 0,
+          "blockValue": 0
+        },
+        "damage": {
+          "Bear melee": {
+            "attempts": 11,
+            "hits": 11,
+            "crits": 0,
+            "total": 2107
+          },
+          "Primal Bite": {
+            "attempts": 35,
+            "hits": 35,
+            "crits": 5,
+            "total": 12989
+          },
+          "Lacerate": {
+            "attempts": 101,
+            "hits": 100,
+            "crits": 16,
+            "total": 14181
+          },
+          "Maul": {
+            "attempts": 74,
+            "hits": 70,
+            "crits": 10,
+            "total": 35236
+          },
+          "Lacerate (bleed)": {
+            "attempts": 71,
+            "hits": 71,
+            "crits": 13,
+            "total": 7704
+          }
+        },
+        "total": 72217,
+        "dps": 327.96094459583423
+      }
+    },
+    {
+      "seed": 23774,
+      "result": "won",
+      "seconds": 223.4999999999916,
+      "survivors": 20,
+      "hatefulTargets": {
+        "Hamuul": 66,
+        "Gavinrad": 8
+      },
+      "bear": {
+        "maxHealth": 11558,
+        "armor": 7911,
+        "defenses": {
+          "armor": 7911,
+          "miss": 0.06520000000000001,
+          "dodge": 0.1382,
+          "parry": 0,
+          "block": 0,
+          "blockValue": 0
+        },
+        "damage": {
+          "Bear melee": {
+            "attempts": 10,
+            "hits": 10,
+            "crits": 2,
+            "total": 2421
+          },
+          "Primal Bite": {
+            "attempts": 35,
+            "hits": 34,
+            "crits": 9,
+            "total": 13860
+          },
+          "Lacerate": {
+            "attempts": 105,
+            "hits": 101,
+            "crits": 18,
+            "total": 14310
+          },
+          "Maul": {
+            "attempts": 76,
+            "hits": 74,
+            "crits": 16,
+            "total": 40245
+          },
+          "Lacerate (bleed)": {
+            "attempts": 72,
+            "hits": 72,
+            "crits": 16,
+            "total": 8118
+          }
+        },
+        "total": 78954,
+        "dps": 353.26174496645626
+      }
+    },
+    {
+      "seed": 31693,
+      "result": "won",
+      "seconds": 218.69999999999186,
+      "survivors": 20,
+      "hatefulTargets": {
+        "Hamuul": 61,
+        "Gavinrad": 11
+      },
+      "bear": {
+        "maxHealth": 11558,
+        "armor": 7911,
+        "defenses": {
+          "armor": 7911,
+          "miss": 0.06520000000000001,
+          "dodge": 0.1382,
+          "parry": 0,
+          "block": 0,
+          "blockValue": 0
+        },
+        "damage": {
+          "Bear melee": {
+            "attempts": 19,
+            "hits": 19,
+            "crits": 0,
+            "total": 3767
+          },
+          "Primal Bite": {
+            "attempts": 33,
+            "hits": 32,
+            "crits": 7,
+            "total": 12634
+          },
+          "Lacerate": {
+            "attempts": 93,
+            "hits": 93,
+            "crits": 22,
+            "total": 13814
+          },
+          "Maul": {
+            "attempts": 65,
+            "hits": 64,
+            "crits": 11,
+            "total": 33276
+          },
+          "Lacerate (bleed)": {
+            "attempts": 71,
+            "hits": 71,
+            "crits": 10,
+            "total": 7362
+          }
+        },
+        "total": 70853,
+        "dps": 323.97347965250407
+      }
+    },
+    {
+      "seed": 39612,
+      "result": "won",
+      "seconds": 218.99999999999184,
+      "survivors": 19,
+      "hatefulTargets": {
+        "Hamuul": 67,
+        "Gavinrad": 5
+      },
+      "bear": {
+        "maxHealth": 11558,
+        "armor": 7911,
+        "defenses": {
+          "armor": 7911,
+          "miss": 0.06520000000000001,
+          "dodge": 0.1382,
+          "parry": 0,
+          "block": 0,
+          "blockValue": 0
+        },
+        "damage": {
+          "Bear melee": {
+            "attempts": 8,
+            "hits": 8,
+            "crits": 1,
+            "total": 1767
+          },
+          "Primal Bite": {
+            "attempts": 34,
+            "hits": 34,
+            "crits": 4,
+            "total": 12030
+          },
+          "Lacerate": {
+            "attempts": 99,
+            "hits": 97,
+            "crits": 15,
+            "total": 13624
+          },
+          "Maul": {
+            "attempts": 77,
+            "hits": 77,
+            "crits": 15,
+            "total": 41054
+          },
+          "Lacerate (bleed)": {
+            "attempts": 70,
+            "hits": 70,
+            "crits": 9,
+            "total": 7139
+          }
+        },
+        "total": 75614,
+        "dps": 345.2694063927069
+      }
+    },
+    {
+      "seed": 47531,
+      "result": "won",
+      "seconds": 217.29999999999194,
+      "survivors": 20,
+      "hatefulTargets": {
+        "Hamuul": 68,
+        "Gavinrad": 4
+      },
+      "bear": {
+        "maxHealth": 11558,
+        "armor": 7911,
+        "defenses": {
+          "armor": 7911,
+          "miss": 0.06520000000000001,
+          "dodge": 0.1382,
+          "parry": 0,
+          "block": 0,
+          "blockValue": 0
+        },
+        "damage": {
+          "Bear melee": {
+            "attempts": 10,
+            "hits": 10,
+            "crits": 0,
+            "total": 1939
+          },
+          "Primal Bite": {
+            "attempts": 34,
+            "hits": 33,
+            "crits": 7,
+            "total": 12805
+          },
+          "Lacerate": {
+            "attempts": 100,
+            "hits": 97,
+            "crits": 13,
+            "total": 13170
+          },
+          "Maul": {
+            "attempts": 74,
+            "hits": 71,
+            "crits": 10,
+            "total": 35925
+          },
+          "Lacerate (bleed)": {
+            "attempts": 70,
+            "hits": 70,
+            "crits": 8,
+            "total": 7056
+          }
+        },
+        "total": 70895,
+        "dps": 326.2540266912224
+      }
+    },
+    {
+      "seed": 55450,
+      "result": "won",
+      "seconds": 223.89999999999156,
+      "survivors": 20,
+      "hatefulTargets": {
+        "Hamuul": 69,
+        "Gavinrad": 5
+      },
+      "bear": {
+        "maxHealth": 11558,
+        "armor": 7911,
+        "defenses": {
+          "armor": 7911,
+          "miss": 0.06520000000000001,
+          "dodge": 0.1382,
+          "parry": 0,
+          "block": 0,
+          "blockValue": 0
+        },
+        "damage": {
+          "Bear melee": {
+            "attempts": 11,
+            "hits": 10,
+            "crits": 3,
+            "total": 2542
+          },
+          "Primal Bite": {
+            "attempts": 35,
+            "hits": 35,
+            "crits": 4,
+            "total": 12486
+          },
+          "Lacerate": {
+            "attempts": 101,
+            "hits": 98,
+            "crits": 17,
+            "total": 13861
+          },
+          "Maul": {
+            "attempts": 75,
+            "hits": 69,
+            "crits": 13,
+            "total": 36727
+          },
+          "Lacerate (bleed)": {
+            "attempts": 73,
+            "hits": 73,
+            "crits": 6,
+            "total": 7110
+          }
+        },
+        "total": 72726,
+        "dps": 324.8146493970645
+      }
+    },
+    {
+      "seed": 63369,
+      "result": "won",
+      "seconds": 217.29999999999194,
+      "survivors": 20,
+      "hatefulTargets": {
+        "Hamuul": 60,
+        "Gavinrad": 12
+      },
+      "bear": {
+        "maxHealth": 11558,
+        "armor": 7911,
+        "defenses": {
+          "armor": 7911,
+          "miss": 0.06520000000000001,
+          "dodge": 0.1382,
+          "parry": 0,
+          "block": 0,
+          "blockValue": 0
+        },
+        "damage": {
+          "Bear melee": {
+            "attempts": 13,
+            "hits": 13,
+            "crits": 0,
+            "total": 2587
+          },
+          "Primal Bite": {
+            "attempts": 34,
+            "hits": 34,
+            "crits": 3,
+            "total": 11584
+          },
+          "Lacerate": {
+            "attempts": 101,
+            "hits": 100,
+            "crits": 10,
+            "total": 13227
+          },
+          "Maul": {
+            "attempts": 71,
+            "hits": 71,
+            "crits": 7,
+            "total": 34591
+          },
+          "Lacerate (bleed)": {
+            "attempts": 70,
+            "hits": 70,
+            "crits": 12,
+            "total": 7506
+          }
+        },
+        "total": 69495,
+        "dps": 319.81132075472885
+      }
+    },
+    {
+      "seed": 71288,
+      "result": "won",
+      "seconds": 217.69999999999192,
+      "survivors": 20,
+      "hatefulTargets": {
+        "Hamuul": 67,
+        "Gavinrad": 5
+      },
+      "bear": {
+        "maxHealth": 11558,
+        "armor": 7911,
+        "defenses": {
+          "armor": 7911,
+          "miss": 0.06520000000000001,
+          "dodge": 0.1382,
+          "parry": 0,
+          "block": 0,
+          "blockValue": 0
+        },
+        "damage": {
+          "Bear melee": {
+            "attempts": 9,
+            "hits": 9,
+            "crits": 1,
+            "total": 1937
+          },
+          "Primal Bite": {
+            "attempts": 34,
+            "hits": 34,
+            "crits": 5,
+            "total": 12314
+          },
+          "Lacerate": {
+            "attempts": 101,
+            "hits": 99,
+            "crits": 12,
+            "total": 13321
+          },
+          "Maul": {
+            "attempts": 75,
+            "hits": 74,
+            "crits": 16,
+            "total": 40302
+          },
+          "Lacerate (bleed)": {
+            "attempts": 71,
+            "hits": 71,
+            "crits": 6,
+            "total": 6948
+          }
+        },
+        "total": 74822,
+        "dps": 343.69315571889194
+      }
+    },
+    {
+      "seed": 79207,
+      "result": "won",
+      "seconds": 222.09999999999167,
+      "survivors": 20,
+      "hatefulTargets": {
+        "Hamuul": 69,
+        "Gavinrad": 5
+      },
+      "bear": {
+        "maxHealth": 11558,
+        "armor": 7911,
+        "defenses": {
+          "armor": 7911,
+          "miss": 0.06520000000000001,
+          "dodge": 0.1382,
+          "parry": 0,
+          "block": 0,
+          "blockValue": 0
+        },
+        "damage": {
+          "Bear melee": {
+            "attempts": 3,
+            "hits": 3,
+            "crits": 0,
+            "total": 607
+          },
+          "Primal Bite": {
+            "attempts": 35,
+            "hits": 34,
+            "crits": 6,
+            "total": 12933
+          },
+          "Lacerate": {
+            "attempts": 104,
+            "hits": 103,
+            "crits": 12,
+            "total": 13929
+          },
+          "Maul": {
+            "attempts": 83,
+            "hits": 80,
+            "crits": 15,
+            "total": 42353
+          },
+          "Lacerate (bleed)": {
+            "attempts": 72,
+            "hits": 72,
+            "crits": 11,
+            "total": 7535
+          }
+        },
+        "total": 77357,
+        "dps": 348.2980639351774
+      }
+    },
+    {
+      "seed": 87126,
+      "result": "won",
+      "seconds": 214.4999999999921,
+      "survivors": 20,
+      "hatefulTargets": {
+        "Hamuul": 64,
+        "Gavinrad": 7
+      },
+      "bear": {
+        "maxHealth": 11558,
+        "armor": 7911,
+        "defenses": {
+          "armor": 7911,
+          "miss": 0.06520000000000001,
+          "dodge": 0.1382,
+          "parry": 0,
+          "block": 0,
+          "blockValue": 0
+        },
+        "damage": {
+          "Bear melee": {
+            "attempts": 16,
+            "hits": 15,
+            "crits": 0,
+            "total": 2992
+          },
+          "Primal Bite": {
+            "attempts": 33,
+            "hits": 32,
+            "crits": 3,
+            "total": 11089
+          },
+          "Lacerate": {
+            "attempts": 95,
+            "hits": 90,
+            "crits": 14,
+            "total": 12567
+          },
+          "Maul": {
+            "attempts": 67,
+            "hits": 66,
+            "crits": 12,
+            "total": 34669
+          },
+          "Lacerate (bleed)": {
+            "attempts": 69,
+            "hits": 69,
+            "crits": 11,
+            "total": 7207
+          }
+        },
+        "total": 68524,
+        "dps": 319.4592074592192
+      }
+    },
+    {
+      "seed": 95045,
+      "result": "won",
+      "seconds": 221.3999999999917,
+      "survivors": 20,
+      "hatefulTargets": {
+        "Hamuul": 71,
+        "Gavinrad": 2
+      },
+      "bear": {
+        "maxHealth": 11558,
+        "armor": 7911,
+        "defenses": {
+          "armor": 7911,
+          "miss": 0.06520000000000001,
+          "dodge": 0.1382,
+          "parry": 0,
+          "block": 0,
+          "blockValue": 0
+        },
+        "damage": {
+          "Bear melee": {
+            "attempts": 15,
+            "hits": 15,
+            "crits": 1,
+            "total": 3232
+          },
+          "Primal Bite": {
+            "attempts": 35,
+            "hits": 34,
+            "crits": 6,
+            "total": 12791
+          },
+          "Lacerate": {
+            "attempts": 102,
+            "hits": 97,
+            "crits": 17,
+            "total": 13790
+          },
+          "Maul": {
+            "attempts": 70,
+            "hits": 66,
+            "crits": 10,
+            "total": 33780
+          },
+          "Lacerate (bleed)": {
+            "attempts": 72,
+            "hits": 72,
+            "crits": 13,
+            "total": 7668
+          }
+        },
+        "total": 71261,
+        "dps": 321.86540198736526
+      }
+    },
+    {
+      "seed": 102964,
+      "result": "won",
+      "seconds": 215.999999999992,
+      "survivors": 20,
+      "hatefulTargets": {
+        "Hamuul": 67,
+        "Gavinrad": 4
+      },
+      "bear": {
+        "maxHealth": 11558,
+        "armor": 7911,
+        "defenses": {
+          "armor": 7911,
+          "miss": 0.06520000000000001,
+          "dodge": 0.1382,
+          "parry": 0,
+          "block": 0,
+          "blockValue": 0
+        },
+        "damage": {
+          "Bear melee": {
+            "attempts": 3,
+            "hits": 2,
+            "crits": 0,
+            "total": 427
+          },
+          "Primal Bite": {
+            "attempts": 34,
+            "hits": 33,
+            "crits": 6,
+            "total": 12612
+          },
+          "Lacerate": {
+            "attempts": 101,
+            "hits": 98,
+            "crits": 12,
+            "total": 13316
+          },
+          "Maul": {
+            "attempts": 80,
+            "hits": 77,
+            "crits": 15,
+            "total": 41294
+          },
+          "Lacerate (bleed)": {
+            "attempts": 70,
+            "hits": 70,
+            "crits": 12,
+            "total": 7448
+          }
+        },
+        "total": 75097,
+        "dps": 347.67129629630915
+      }
+    },
+    {
+      "seed": 110883,
+      "result": "won",
+      "seconds": 219.39999999999182,
+      "survivors": 20,
+      "hatefulTargets": {
+        "Hamuul": 67,
+        "Gavinrad": 6
+      },
+      "bear": {
+        "maxHealth": 11558,
+        "armor": 7911,
+        "defenses": {
+          "armor": 7911,
+          "miss": 0.06520000000000001,
+          "dodge": 0.1382,
+          "parry": 0,
+          "block": 0,
+          "blockValue": 0
+        },
+        "damage": {
+          "Bear melee": {
+            "attempts": 2,
+            "hits": 2,
+            "crits": 0,
+            "total": 379
+          },
+          "Primal Bite": {
+            "attempts": 35,
+            "hits": 35,
+            "crits": 2,
+            "total": 11730
+          },
+          "Lacerate": {
+            "attempts": 103,
+            "hits": 99,
+            "crits": 19,
+            "total": 14353
+          },
+          "Maul": {
+            "attempts": 83,
+            "hits": 80,
+            "crits": 9,
+            "total": 39452
+          },
+          "Lacerate (bleed)": {
+            "attempts": 71,
+            "hits": 71,
+            "crits": 10,
+            "total": 7380
+          }
+        },
+        "total": 73294,
+        "dps": 334.0656335460471
+      }
+    },
+    {
+      "seed": 118802,
+      "result": "won",
+      "seconds": 215.999999999992,
+      "survivors": 20,
+      "hatefulTargets": {
+        "Hamuul": 68,
+        "Gavinrad": 3
+      },
+      "bear": {
+        "maxHealth": 11558,
+        "armor": 7911,
+        "defenses": {
+          "armor": 7911,
+          "miss": 0.06520000000000001,
+          "dodge": 0.1382,
+          "parry": 0,
+          "block": 0,
+          "blockValue": 0
+        },
+        "damage": {
+          "Bear melee": {
+            "attempts": 4,
+            "hits": 4,
+            "crits": 0,
+            "total": 772
+          },
+          "Primal Bite": {
+            "attempts": 34,
+            "hits": 34,
+            "crits": 5,
+            "total": 12590
+          },
+          "Lacerate": {
+            "attempts": 101,
+            "hits": 95,
+            "crits": 15,
+            "total": 13392
+          },
+          "Maul": {
+            "attempts": 79,
+            "hits": 72,
+            "crits": 10,
+            "total": 36257
+          },
+          "Lacerate (bleed)": {
+            "attempts": 70,
+            "hits": 70,
+            "crits": 17,
+            "total": 7974
+          }
+        },
+        "total": 70985,
+        "dps": 328.6342592592714
+      }
+    },
+    {
+      "seed": 126721,
+      "result": "won",
+      "seconds": 222.09999999999167,
+      "survivors": 20,
+      "hatefulTargets": {
+        "Hamuul": 66,
+        "Gavinrad": 8
+      },
+      "bear": {
+        "maxHealth": 11558,
+        "armor": 7911,
+        "defenses": {
+          "armor": 7911,
+          "miss": 0.06520000000000001,
+          "dodge": 0.1382,
+          "parry": 0,
+          "block": 0,
+          "blockValue": 0
+        },
+        "damage": {
+          "Bear melee": {
+            "attempts": 9,
+            "hits": 9,
+            "crits": 1,
+            "total": 1846
+          },
+          "Primal Bite": {
+            "attempts": 35,
+            "hits": 33,
+            "crits": 4,
+            "total": 11824
+          },
+          "Lacerate": {
+            "attempts": 102,
+            "hits": 98,
+            "crits": 25,
+            "total": 15119
+          },
+          "Maul": {
+            "attempts": 77,
+            "hits": 73,
+            "crits": 17,
+            "total": 40847
+          },
+          "Lacerate (bleed)": {
+            "attempts": 71,
+            "hits": 71,
+            "crits": 8,
+            "total": 7164
+          }
+        },
+        "total": 76800,
+        "dps": 345.79018460154384
+      }
+    },
+    {
+      "seed": 134640,
+      "result": "won",
+      "seconds": 219.5999999999918,
+      "survivors": 20,
+      "hatefulTargets": {
+        "Hamuul": 64,
+        "Gavinrad": 9
+      },
+      "bear": {
+        "maxHealth": 11558,
+        "armor": 7911,
+        "defenses": {
+          "armor": 7911,
+          "miss": 0.06520000000000001,
+          "dodge": 0.1382,
+          "parry": 0,
+          "block": 0,
+          "blockValue": 0
+        },
+        "damage": {
+          "Bear melee": {
+            "attempts": 11,
+            "hits": 10,
+            "crits": 2,
+            "total": 2327
+          },
+          "Primal Bite": {
+            "attempts": 34,
+            "hits": 33,
+            "crits": 5,
+            "total": 11943
+          },
+          "Lacerate": {
+            "attempts": 101,
+            "hits": 99,
+            "crits": 15,
+            "total": 13734
+          },
+          "Maul": {
+            "attempts": 74,
+            "hits": 70,
+            "crits": 13,
+            "total": 37215
+          },
+          "Lacerate (bleed)": {
+            "attempts": 71,
+            "hits": 71,
+            "crits": 4,
+            "total": 6689
+          }
+        },
+        "total": 71908,
+        "dps": 327.449908925331
+      }
+    },
+    {
+      "seed": 142559,
+      "result": "won",
+      "seconds": 217.8999999999919,
+      "survivors": 20,
+      "hatefulTargets": {
+        "Hamuul": 65,
+        "Gavinrad": 7
+      },
+      "bear": {
+        "maxHealth": 11558,
+        "armor": 7911,
+        "defenses": {
+          "armor": 7911,
+          "miss": 0.06520000000000001,
+          "dodge": 0.1382,
+          "parry": 0,
+          "block": 0,
+          "blockValue": 0
+        },
+        "damage": {
+          "Bear melee": {
+            "attempts": 20,
+            "hits": 17,
+            "crits": 7,
+            "total": 4701
+          },
+          "Primal Bite": {
+            "attempts": 33,
+            "hits": 33,
+            "crits": 6,
+            "total": 12636
+          },
+          "Lacerate": {
+            "attempts": 94,
+            "hits": 92,
+            "crits": 18,
+            "total": 13349
+          },
+          "Maul": {
+            "attempts": 64,
+            "hits": 64,
+            "crits": 9,
+            "total": 32076
+          },
+          "Lacerate (bleed)": {
+            "attempts": 71,
+            "hits": 71,
+            "crits": 8,
+            "total": 7128
+          }
+        },
+        "total": 69890,
+        "dps": 320.74346030290315
+      }
+    },
+    {
+      "seed": 150478,
+      "result": "won",
+      "seconds": 216.99999999999196,
+      "survivors": 20,
+      "hatefulTargets": {
+        "Hamuul": 66,
+        "Gavinrad": 6
+      },
+      "bear": {
+        "maxHealth": 11558,
+        "armor": 7911,
+        "defenses": {
+          "armor": 7911,
+          "miss": 0.06520000000000001,
+          "dodge": 0.1382,
+          "parry": 0,
+          "block": 0,
+          "blockValue": 0
+        },
+        "damage": {
+          "Bear melee": {
+            "attempts": 6,
+            "hits": 5,
+            "crits": 0,
+            "total": 973
+          },
+          "Primal Bite": {
+            "attempts": 34,
+            "hits": 31,
+            "crits": 8,
+            "total": 12523
+          },
+          "Lacerate": {
+            "attempts": 100,
+            "hits": 95,
+            "crits": 9,
+            "total": 12237
+          },
+          "Maul": {
+            "attempts": 78,
+            "hits": 75,
+            "crits": 14,
+            "total": 40156
+          },
+          "Lacerate (bleed)": {
+            "attempts": 70,
+            "hits": 70,
+            "crits": 8,
+            "total": 7013
+          }
+        },
+        "total": 72902,
+        "dps": 335.9539170507037
+      }
+    },
+    {
+      "seed": 158397,
+      "result": "won",
+      "seconds": 218.0999999999919,
+      "survivors": 20,
+      "hatefulTargets": {
+        "Hamuul": 69,
+        "Gavinrad": 3
+      },
+      "bear": {
+        "maxHealth": 11558,
+        "armor": 7911,
+        "defenses": {
+          "armor": 7911,
+          "miss": 0.06520000000000001,
+          "dodge": 0.1382,
+          "parry": 0,
+          "block": 0,
+          "blockValue": 0
+        },
+        "damage": {
+          "Bear melee": {
+            "attempts": 10,
+            "hits": 10,
+            "crits": 3,
+            "total": 2613
+          },
+          "Primal Bite": {
+            "attempts": 34,
+            "hits": 32,
+            "crits": 3,
+            "total": 11160
+          },
+          "Lacerate": {
+            "attempts": 102,
+            "hits": 98,
+            "crits": 14,
+            "total": 13479
+          },
+          "Maul": {
+            "attempts": 74,
+            "hits": 71,
+            "crits": 18,
+            "total": 40088
+          },
+          "Lacerate (bleed)": {
+            "attempts": 70,
+            "hits": 70,
+            "crits": 8,
+            "total": 6966
+          }
+        },
+        "total": 74306,
+        "dps": 340.69692801468483
+      }
+    },
+    {
+      "seed": 166316,
+      "result": "won",
+      "seconds": 219.9999999999918,
+      "survivors": 20,
+      "hatefulTargets": {
+        "Hamuul": 66,
+        "Gavinrad": 7
+      },
+      "bear": {
+        "maxHealth": 11558,
+        "armor": 7911,
+        "defenses": {
+          "armor": 7911,
+          "miss": 0.06520000000000001,
+          "dodge": 0.1382,
+          "parry": 0,
+          "block": 0,
+          "blockValue": 0
+        },
+        "damage": {
+          "Bear melee": {
+            "attempts": 8,
+            "hits": 8,
+            "crits": 3,
+            "total": 2112
+          },
+          "Primal Bite": {
+            "attempts": 34,
+            "hits": 33,
+            "crits": 6,
+            "total": 12564
+          },
+          "Lacerate": {
+            "attempts": 101,
+            "hits": 100,
+            "crits": 16,
+            "total": 14024
+          },
+          "Maul": {
+            "attempts": 77,
+            "hits": 76,
+            "crits": 15,
+            "total": 40640
+          },
+          "Lacerate (bleed)": {
+            "attempts": 71,
+            "hits": 71,
+            "crits": 7,
+            "total": 7056
+          }
+        },
+        "total": 76396,
+        "dps": 347.2545454545584
+      }
+    },
+    {
+      "seed": 174235,
+      "result": "won",
+      "seconds": 223.79999999999157,
+      "survivors": 20,
+      "hatefulTargets": {
+        "Hamuul": 63,
+        "Gavinrad": 11
+      },
+      "bear": {
+        "maxHealth": 11558,
+        "armor": 7911,
+        "defenses": {
+          "armor": 7911,
+          "miss": 0.06520000000000001,
+          "dodge": 0.1382,
+          "parry": 0,
+          "block": 0,
+          "blockValue": 0
+        },
+        "damage": {
+          "Bear melee": {
+            "attempts": 13,
+            "hits": 13,
+            "crits": 4,
+            "total": 3345
+          },
+          "Primal Bite": {
+            "attempts": 35,
+            "hits": 33,
+            "crits": 7,
+            "total": 12821
+          },
+          "Lacerate": {
+            "attempts": 104,
+            "hits": 96,
+            "crits": 16,
+            "total": 13717
+          },
+          "Maul": {
+            "attempts": 73,
+            "hits": 67,
+            "crits": 5,
+            "total": 31613
+          },
+          "Lacerate (bleed)": {
+            "attempts": 73,
+            "hits": 73,
+            "crits": 13,
+            "total": 7801
+          }
+        },
+        "total": 69297,
+        "dps": 309.6380697051055
+      }
+    },
+    {
+      "seed": 182154,
+      "result": "won",
+      "seconds": 217.7999999999919,
+      "survivors": 20,
+      "hatefulTargets": {
+        "Hamuul": 68,
+        "Gavinrad": 4
+      },
+      "bear": {
+        "maxHealth": 11558,
+        "armor": 7911,
+        "defenses": {
+          "armor": 7911,
+          "miss": 0.06520000000000001,
+          "dodge": 0.1382,
+          "parry": 0,
+          "block": 0,
+          "blockValue": 0
+        },
+        "damage": {
+          "Bear melee": {
+            "attempts": 8,
+            "hits": 8,
+            "crits": 2,
+            "total": 1974
+          },
+          "Primal Bite": {
+            "attempts": 34,
+            "hits": 31,
+            "crits": 5,
+            "total": 11699
+          },
+          "Lacerate": {
+            "attempts": 101,
+            "hits": 98,
+            "crits": 16,
+            "total": 13783
+          },
+          "Maul": {
+            "attempts": 76,
+            "hits": 73,
+            "crits": 12,
+            "total": 38129
+          },
+          "Lacerate (bleed)": {
+            "attempts": 71,
+            "hits": 71,
+            "crits": 10,
+            "total": 7279
+          }
+        },
+        "total": 72864,
+        "dps": 334.54545454546695
+      }
+    }
+  ]
+}

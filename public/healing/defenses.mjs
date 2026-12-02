@@ -4,6 +4,7 @@
 // avoidance includes talents and level-63 attack skill. See docs/raid-combat-audit.md.
 export const tankDefenses=Object.freeze({warrior:{armor:6212,miss:.045,dodge:.12,parry:.10,block:.20,blockValue:125},paladin:{armor:5900,miss:.045,dodge:.09,parry:.10,block:.15,blockValue:120}});
 export function defenseFor(unit,{offTank=false}={}){
+ if(unit.defenses)return {...unit.defenses,...(Number.isFinite(unit.armor)?{armor:unit.armor}:{})};
  if(unit.role==='Tank'||offTank)return {...tankDefenses[unit.spec==='protectionPaladin'?'paladin':'warrior'],...(Number.isFinite(unit.armor)?{armor:unit.armor}:{})};
  const className=unit.className??({Cairne:'warrior',Illidan:'rogue',Sylvanas:'hunter',Jaina:'mage'})[unit.combatantKey??unit.name];
  return {armor:unit.armor??({warrior:3800,paladin:3400,shaman:2300,hunter:2200,rogue:1500,druid:1400})[className]??800,miss:.045,dodge:['rogue','hunter','druid'].includes(className)?.08:.04,parry:['warrior','paladin','rogue'].includes(className)?.05:0,block:0,blockValue:0};

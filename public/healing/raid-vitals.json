@@ -6,10 +6,14 @@
       "healthMultiplier": 1.05,
       "enchantEffects": [
         1503,
-        1503,
+        904,
+        7667,
         1892,
         1886,
+        8207,
+        1503,
         929,
+        1900,
         7663
       ],
       "enchantStamina": 38,
@@ -42,8 +46,9 @@
       "unresolved": [],
       "equipmentArmor": 6212,
       "baseAgility": 75,
-      "gearAgility": 64,
-      "armor": 6490
+      "gearAgility": 74,
+      "armor": 6510,
+      "gearRevision": "eaf385d96a62657790529a5002896c7fba9604ca"
     },
     "fury": {
       "healthMultiplier": 1,
@@ -85,9 +90,12 @@
       "healthMultiplier": 1,
       "enchantEffects": [
         1503,
-        1503,
+        904,
+        7667,
         1892,
         1886,
+        8207,
+        1503,
         929,
         7663
       ],
@@ -96,11 +104,12 @@
       "racialStamina": 0,
       "className": "paladin",
       "baseHealth": 1381,
-      "stamina": 292,
+      "stamina": 302,
       "gearHealth": 200,
       "source": "ui/specs/paladin/protection/gear_sets/default.gear.siml",
       "items": [
         250599,
+        275736,
         272745,
         18413,
         250595,
@@ -117,13 +126,12 @@
         18168,
         23203
       ],
-      "unresolved": [
-        "horn_of_veho"
-      ],
+      "unresolved": [],
       "equipmentArmor": 6722,
       "baseAgility": 65,
-      "gearAgility": 5,
-      "armor": 6862
+      "gearAgility": 15,
+      "armor": 6882,
+      "gearRevision": "eaf385d96a62657790529a5002896c7fba9604ca"
     },
     "retribution": {
       "healthMultiplier": 1,
@@ -514,5 +522,6 @@
       "gearAgility": 0,
       "armor": 636
     }
-  }
+  },
+  "tankGearRevision": "eaf385d96a62657790529a5002896c7fba9604ca"
 }

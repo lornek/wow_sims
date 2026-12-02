@@ -1,7 +1,8 @@
+import {patchwerkRaidParty} from './bear.mjs';
 import {mountRaidCastCues} from './raid-cast-cues.mjs';
 import {specIcon} from './combat-appearance.mjs';
 import {raidSettings,raidRoster,raidStorageKey,raidSpecLabels} from './raid.mjs';
-export function mountRaidSetup(root,config,hero,{onApply=()=>{}}={}){
+export function mountRaidSetup(root,config,hero,{onApply=()=>{},encounterId=()=>null}={}){
  config=raidSettings(JSON.parse(JSON.stringify(config)));
  const panel=document.createElement('details');panel.className='raid-setup';panel.open=false;
  panel.innerHTML='<summary>Raid setup · '+config.size+' players</summary><p class="raid-disclaimer">Companion healers use modeled priorities and your class spell data. Raid scaling and AI decisions are practice rules, not verified encounter behavior. Apply changes to reset the pull. Group heals stay in the selected ally’s group (Healing Stream stays in its Shaman’s own group); Prayer of Mending can cross groups.</p><p data-raid-gear></p><div class="raid-controls"></div><div class="raid-companions"></div><details><summary>Arrange five-player groups</summary><p>Moving a player swaps them with a player in the destination group. Every group stays at five.</p><div class="raid-groups"></div></details><button type="button" data-apply-raid>Apply raid &amp; reset</button>';
@@ -10,7 +11,7 @@ export function mountRaidSetup(root,config,hero,{onApply=()=>{}}={}){
  select(controls,'Raid size',[[20,'20 players · up to 3 companions'],[10,'10 players · up to 1 companion']],config.size,value=>{const next=raidSettings({...config,size:Number(value),groups:[]});Object.assign(config,next);draw();});
  select(controls,'Frame layout',[['groups','Bottom (4 x 5)'],['columns','Bottom (2 x 10)'],['left','Left (4x5)']],config.layout,value=>config.layout=value);
  function draw(){panel.querySelector('.raid-companions').replaceChildren();config.healers.forEach((healer,i)=>{const row=document.createElement('div');row.className='raid-companion';select(row,'Healer '+(i+1),[['none','No companion'],['paladin','Paladin'],['priest','Priest'],['druid','Druid'],['shaman','Shaman']],healer.className,value=>{healer.className=value;drawGroups();});select(row,'Healer '+(i+1)+' focus',[['tanks','Tanks'],['raid','Raid triage'],['group','Own group']],healer.focus,value=>healer.focus=value);panel.querySelector('.raid-companions').append(row);});drawGroups();}
- function drawGroups(){const groups=panel.querySelector('.raid-groups');groups.replaceChildren();const roster=raidRoster(config,hero);roster.forEach((unit,i)=>select(groups,unit.name+(i===roster.length-1?' · You':' · '+(raidSpecLabels[unit.spec]??unit.className)),Array.from({length:config.size/5},(_,g)=>[g,'Group '+(g+1)]),config.groups[i],value=>{const previous=config.groups[i],next=Number(value);const partner=config.groups.findIndex((g,j)=>g===next&&j!==i);if(partner>=0){config.groups[partner]=previous;config.groups[i]=next;}drawGroups();}));}
+ function drawGroups(){const groups=panel.querySelector('.raid-groups');groups.replaceChildren();const base=raidRoster(config,hero),roster=encounterId()==='patchwerk'?patchwerkRaidParty(base):base;roster.forEach((unit,i)=>select(groups,unit.name+(i===roster.length-1?' · You':' · '+(raidSpecLabels[unit.spec]??unit.className)),Array.from({length:config.size/5},(_,g)=>[g,'Group '+(g+1)]),config.groups[i],value=>{const previous=config.groups[i],next=Number(value);const partner=config.groups.findIndex((g,j)=>g===next&&j!==i);if(partner>=0){config.groups[partner]=previous;config.groups[i]=next;}drawGroups();}));}
  panel.querySelector('[data-apply-raid]').onclick=()=>{localStorage.setItem(raidStorageKey,JSON.stringify(raidSettings(config)));onApply(raidSettings(config));};draw();root.prepend(panel);
  const dialog=document.createElement('dialog');dialog.className='co-healer-dialog';dialog.setAttribute('aria-label','Healing Team Setup');root.append(dialog);
  const choices=[['paladin','paladin','Holy Paladin'],['priest','discipline','Discipline Priest'],['priest','holy','Holy Priest'],['druid','druid','Restoration Druid'],['shaman','shaman','Restoration Shaman']];
@@ -29,7 +30,7 @@ export function mountRaidSetup(root,config,hero,{onApply=()=>{}}={}){
   }
   dialog.querySelector('[data-cancel]').onclick=()=>dialog.close();dialog.querySelector('[data-save]').onclick=()=>{current.healers=Array.from({length:limit},(_,i)=>selected[i]??{className:'none'});localStorage.setItem(raidStorageKey,JSON.stringify(raidSettings(current)));dialog.close();onApply(raidSettings(current));};dialog.showModal();
  }
- return {openHealers,destroy(){panel.remove();dialog.remove();}};
+ return {refreshGroups:drawGroups,openHealers,destroy(){panel.remove();dialog.remove();}};
 }
 const auraIcons={weakened:'spell_holy_ashestoashes',inspiration:'spell_holy_layonhands',ancestralHealing:'spell_nature_undyingstrength',regrowth:'spell_nature_resistnature',rejuvenation:'spell_nature_rejuvenation',renew:'spell_holy_renew',growth:'ability_druid_flourish',stream:'inv_spear_04',spring:'spell_nature_manaregentotem',tide:'spell_frost_summonwaterelemental',shield:'spell_holy_powerwordshield',mending:'spell_holy_prayerofmendingtga',oath:'spell_holy_greaterblessingoflight',vigil:'spell_holy_healingaura',innervate:'spell_nature_lightning',tranquility:'spell_nature_tranquility',powerInfusion:'spell_holy_powerinfusion',waterShield:'ability_shaman_watershield',clearcasting:'inv_misc_orb_01',riptide:'spell_nature_riptide'};
 export function mountRaidHud(root,adapters){

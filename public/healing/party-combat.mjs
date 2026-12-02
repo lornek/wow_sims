@@ -1,3 +1,4 @@
+import {advanceBearCombat} from './bear.mjs';
 import {encounterDamageMultiplier} from './hotfix-rules.mjs';
 import {raidDpsStats,advanceRaidDps} from './raid-dps.mjs';
 import {warriorGear} from './warrior-gear.mjs';
@@ -72,6 +73,7 @@ export function advancePartyCombat(state, dt, random, onDamage = () => {},onSelf
   for (const unit of state.party) {
     if (!unit.hp || !unit.rotation || !state.boss) continue;
     const stats = unit.combatStats ?? combatants[unit.combatantKey ?? unit.name];
+    if(unit.spec==='feralBear'){advanceBearCombat(state,unit,dt,random,onDamage,bossArmor(state));continue;}
     if(raidDpsStats[unit.spec]){advanceRaidDps(state,unit,dt,random,onDamage,bossArmor(state),onSelfDamage);continue;}
     const rotation = unit.rotation;
     gain(unit, stats.regen * dt * (rotation.adrenalineUntil > now ? 2 : 1));

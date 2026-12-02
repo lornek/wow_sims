@@ -1,3 +1,4 @@
+import {hatefulStrikeTarget} from './bear.mjs';
 import {applyArmorBuff,strongestArmorBuff,advanceArmorUptime,creditArmorReduction} from './armor-buffs.mjs';
 import {armorTaken,defenseFor,resolveMelee} from './defenses.mjs';
 import {revelationSpells} from './enchant-effects.mjs';
@@ -511,7 +512,9 @@ export function createPull(profile, spells, encounter, random = Math.random, onH
     }
     if (state.time >= state.nextSpecial && encounter.id === 'patchwerk') {
       state.nextSpecial += 3;
-      const target = party[1].hp ? party[1] : party.find(unit => unit.hp);
+      const target = encounter.raid ? hatefulStrikeTarget(party) : party[1].hp ? party[1] : party.find(unit => unit.hp);
+      state.lastHatefulTarget=target?.name??null;
+      state.hatefulTargets??={};if(target)state.hatefulTargets[target.name]=(state.hatefulTargets[target.name]??0)+1;
       if (target) damage(target, encounter.strike,true,true,true,true);
       state.message = 'Hateful Strike hits ' + (target?.name ?? 'the party') + '!';
     }

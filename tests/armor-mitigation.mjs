@@ -5,8 +5,8 @@ import {createPull} from '../public/healing/engine.mjs';
 import {combatantVitals} from '../public/healing/raid-vitals.mjs';
 import {companionBuild} from '../public/healing/raid.mjs';import shaman from '../public/healing/shaman.mjs';
 test('equipment armor is used by tank attacks and includes equipment plus Agility',()=>{
- const warrior=combatantVitals('Cairne'),paladin=combatantVitals('protectionPaladin');assert.equal(warrior.armor,6490);assert.equal(paladin.armor,6862);
- assert.equal(defenseFor({...paladin,role:'Tank',spec:'protectionPaladin'}).armor,6862);
+ const warrior=combatantVitals('Cairne'),paladin=combatantVitals('protectionPaladin');assert.equal(warrior.armor,6510);assert.equal(paladin.armor,6882);
+ assert.equal(defenseFor({...paladin,role:'Tank',spec:'protectionPaladin'}).armor,6882);
  assert.ok(resolveMelee({role:'Tank',armor:9000},1000,()=>.99).amount<resolveMelee({role:'Tank',armor:5000},1000,()=>.99).amount);
  assert.equal(companionBuild(shaman,75).profile.ancestralHealing,.25);
 });

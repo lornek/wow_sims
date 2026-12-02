@@ -123,7 +123,7 @@ export function mountHealing({className, healer, healerColor, catalog, ranks, sp
       {name: 'Jaina', role: 'Damage', max: 2200, dps: 86, color:classColors.mage},
       {name: healer+' (You)', className,spec:className==='priest'?priestSpec:className, role: 'Healer', max: profile.health, dps: 0, color: healerColor}
     ]};
-  if(raid){encounter.party=raidRoster(raid,encounter.party.at(-1));raidSetup=mountRaidSetup(root,raid,encounter.party.at(-1),{onApply:onRaidChange});}
+  if(raid){encounter.party=raidRoster(raid,encounter.party.at(-1));raidSetup=mountRaidSetup(root,raid,encounter.party.at(-1),{onApply:onRaidChange,encounterId:()=>find('[data-encounter]')?.value});}
   let currentEncounter = encounter;
   const difficulty = find('[data-difficulty]');
   const encounterSelect = find('[data-encounter]');
@@ -266,7 +266,7 @@ export function mountHealing({className, healer, healerColor, catalog, ranks, sp
           () => 'At 35% health, Rend attacks and uses abilities 20% faster for the rest of the fight.']
       ],
       patchwerk: [['Hateful Strike', 'ability_warrior_punishingblow', 'nextSpecial', 3,
-        boss => whole(bossMeleeRaw(boss.strike)*(boss.enemyDamageMultiplier??1)) + ' raw physical damage before armor and block to '+(boss.party[1]?.name??'the off-tank')+'. If that target is down, it hits the first living party member.']],
+        boss => whole(bossMeleeRaw(boss.strike)*(boss.enemyDamageMultiplier??1)) + ' raw physical damage before armor and block. '+(raid?'Targets the living melee character with the highest current HP, excluding the main tank. Shields do not count.':'Hits '+(boss.party[1]?.name??'the off-tank')+'. If that target is down, it hits the first living party member.')]],
       sapphiron: [['Frost Aura', 'spell_frost_frostarmor', 'nextSpecial', 2,
         boss => whole(boss.frost*(boss.enemyDamageMultiplier??1)) + ' Frost damage to every living party member on each pulse.']]
     };
@@ -335,7 +335,7 @@ export function mountHealing({className, healer, healerColor, catalog, ranks, sp
       row.append(summary, breakdown);
       damageMeter.append(row);
       const specImage=document.createElement('img');specImage.className='meter-spec-icon';specImage.src=specIcon(unit);specImage.alt='';label.append(specImage,document.createTextNode(unit.name));row.addEventListener('toggle',()=>{if(row.open)render();});
-      damageRows[index] = {row, value, breakdown, lines: new Map()};
+      damageRows[index] = {row, value, label, specImage, breakdown, lines: new Map()};
     }
     frame.onclick = event => {
       if (!touchInput(event)) return attempt(event, index, false);
@@ -424,7 +424,7 @@ export function mountHealing({className, healer, healerColor, catalog, ranks, sp
     currentEncounter = {...encounterTuning(boss,level,raid?.size??5,{preHotfix:preHotfixToggle.checked}),id,party,hazard,mitigation:true,windfuryTotem:enabled.has('windfury'),startWaterShield:enabled.has('waterShield')};
     find('[data-boss-name]').textContent = boss.name;
     difficulty.dataset.level = difficulty.value;
-    mountBossAbilities(id);
+    mountBossAbilities(id);raidSetup?.refreshGroups?.();
     find('.heal-stage').dataset.encounter = id;
     for (const link of classLinks) {
       const destination = new URL(link.href);
@@ -517,10 +517,17 @@ export function mountHealing({className, healer, healerColor, catalog, ranks, sp
     const incoming = pull.incomingHealing();
     s.party.forEach((unit, i) => {
       const frame = frames[i];
+      if(frame.frame.dataset.liveName!==unit.name){
+        frame.frame.dataset.liveName=unit.name;frame.frame.title=unit.name+' · '+unit.role;frame.frame.dataset.frameClass=unit.className??frame.frame.dataset.frameClass;
+        frame.frame.style.setProperty('--unit',unit.color);classShades(frame.frame,unit.color);
+        const emblem=frame.frame.querySelector('.unit-role');emblem.src=new URL('./'+purposeIconPath('role-'+(unit.role==='Tank'?'tank':unit.role==='Healer'?'healer':'dps')),import.meta.url);emblem.alt=unit.role;
+        frame.resource.parentElement.className='heal-bar resource-bar party-resource '+(unit.resource?.type??'Mana').toLowerCase();
+        const entry=damageRows[i];if(entry){entry.specImage.src=specIcon(unit);entry.label.lastChild.textContent=unit.name;entry.row.style.setProperty('--damage-class',unit.color);classShades(entry.row,unit.color);}
+      }
       fill(frame.fill, unit.hp / unit.max);
       frame.incoming.style.left = (100 * unit.hp / unit.max) + '%';
       fill(frame.incoming, incoming[i] / unit.max);
-      frame.label.textContent = unit.name.replace(/ \(You\)$/,'') + (currentEncounter.id === 'patchwerk' && i === 1 ? ' · Off-tank' : '');
+      frame.label.textContent = unit.name.replace(/ \(You\)$/,'') + (currentEncounter.id === 'patchwerk' && (raid?unit.role==='Tank'&&i!==0:i===1) ? ' · Off-tank' : '');
       if (unit.resource) {
         fill(frame.resource, unit.resource.value / unit.resource.max);
         setGameTooltip(frame.resource.parentElement, unit.resource.type, [whole(unit.resource.value) + ' / ' + unit.resource.max]);
