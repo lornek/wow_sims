@@ -1,3 +1,4 @@
+import {bossMeleeRaw} from './defenses.mjs';
 import {hotfixPreferenceKey,preHotfixFromSearch} from './hotfix-rules.mjs';
 import {renderArmorReport} from './armor-report.mjs';
 import {mountFrameNameFades} from './frame-name-fades.mjs';
@@ -253,21 +254,21 @@ export function mountHealing({className, healer, healerColor, catalog, ranks, sp
     for (const ability of bossAbilityRows) ability.tooltip.hide();
     bossActions.dataset.encounter = id;
     const attack = ['Melee', 'ability_meleedamage', 'nextSwing', 2,
-      boss => whole(boss.swing) + ' physical damage to the first living party member, normally Cairne.'];
+      boss => whole(bossMeleeRaw(boss.swing)*(boss.enemyDamageMultiplier??1)) + ' raw physical damage before armor and block to the first living party member, normally Cairne.'];
     const special = {
       rend: [
         ['Poisoned Blade', 'ability_poisons', 'nextPoison', 11,
-          boss => 'Marks a random living party member for 10 sec. Deals ' + whole(boss.poisonTick) +
+          boss => 'Marks a random living party member for 10 sec. Deals ' + whole(boss.poisonTick*(boss.enemyDamageMultiplier??1)) +
             ' damage on each boss swing while marked. The effect can be dispelled.'],
         ['Blade Flurry', 'ability_rogue_slicedice', 'nextFlurry', 9,
-          boss => whole(boss.flurry) + ' physical damage to every living party member. First used at 17 sec.'],
+          boss => whole(boss.flurry*(boss.enemyDamageMultiplier??1)) + ' physical damage before armor to every living party member. First used at 17 sec.'],
         ['Enrage', 'spell_shadow_unholyfrenzy', null, 0,
           () => 'At 35% health, Rend attacks and uses abilities 20% faster for the rest of the fight.']
       ],
       patchwerk: [['Hateful Strike', 'ability_warrior_punishingblow', 'nextSpecial', 3,
-        boss => whole(boss.strike) + ' physical damage to Illidan. If Illidan is down, it hits the first living party member.']],
+        boss => whole(bossMeleeRaw(boss.strike)*(boss.enemyDamageMultiplier??1)) + ' raw physical damage before armor and block to '+(boss.party[1]?.name??'the off-tank')+'. If that target is down, it hits the first living party member.']],
       sapphiron: [['Frost Aura', 'spell_frost_frostarmor', 'nextSpecial', 2,
-        boss => whole(boss.frost) + ' Frost damage to every living party member on each pulse.']]
+        boss => whole(boss.frost*(boss.enemyDamageMultiplier??1)) + ' Frost damage to every living party member on each pulse.']]
     };
     bossAbilityRows = [attack, ...special[id]].map(([name, art, clock, period, description]) => {
       const button = document.createElement('button');
