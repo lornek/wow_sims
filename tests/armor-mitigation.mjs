@@ -39,3 +39,39 @@ test('Inspiration applies its stored strength to physical encounter damage and e
 test('crit proc uptime stops at expiration and dead targets accrue none',()=>{
  const unit={name:'Tank',hp:100},report={};applyArmorBuff(unit,{key:'inspiration',name:'Inspiration',bonus:.25,time:0,owner:'Priest',report});advanceArmorUptime([unit],0,30);assert.equal(report['inspiration:Priest'].targets.Tank.uptime,15);unit.hp=0;advanceArmorUptime([unit],0,10);assert.equal(report['inspiration:Priest'].targets.Tank.uptime,15);
 });
+
+test('Shaman default restores all 51 points including Ancestral Healing, Purification and Riptide',async()=>{
+ globalThis.window??={addEventListener(){}};
+ const {restoreBuild,totalPoints}=await import('../public/healing/talent-tree.mjs');
+ const build=restoreBuild(shaman.defaultTalents,shaman.trees);
+ assert.equal(Object.values(shaman.defaultTalents).reduce((a,b)=>a+b,0),51);
+ assert.equal(totalPoints(build,shaman.trees.flatMap(t=>t.nodes)),51);
+ assert.equal(build['Ancestral Healing'],3);assert.equal(build['Natural Grace']??0,0);assert.equal(build.Purification,5);assert.equal(build.Riptide,1);
+});
+test('report totals attribute mitigation to the contributing healer and exclude overlap duplicates',async()=>{
+ const {armorReportSummary}=await import('../public/healing/armor-report.mjs');
+ const state={armorMitigation:{a:{owner:'You',name:'Ancestral Healing',targets:{Tank:{armorPrevented:200,healthDamagePrevented:100},Mage:{armorPrevented:30,healthDamagePrevented:30}}}}};
+ const raid={raidActors:[{pull:{state}},{pull:{state:{armorMitigation:{b:{owner:'Priest',name:'Inspiration',targets:{Tank:{armorPrevented:70,healthDamagePrevented:50}}}}}}}]};
+ const result=armorReportSummary(raid);assert.equal(result.armorPrevented,300);assert.equal(result.healthDamagePrevented,180);assert.equal(result.healers.length,2);assert.equal(result.healers[0].healthDamagePrevented,130);
+});
+test('Ancestral Healing credits the exact physical hit difference for 25% armor',()=>{
+ const p=createPull({mana:10000,power:0,crit:1,ancestralHealing:.25,regen:0,mp5:0},{heal:{key:'heal',name:'Heal',cast:0,cost:0,low:10,high:10,multiplier:1,coefficient:0}},{party:[{name:'Tank',role:'Tank',armor:6000,max:100000},{name:'Healer',max:100000}],id:'rend',mitigation:true,health:1e9,limit:100,swing:1000,firstFlurry:Infinity},()=>.99);
+ p.start();p.cast('heal',0);p.step(2.1);
+ const m=Object.values(p.state.armorMitigation)[0].targets.Tank;
+ const hit=resolveMelee(p.state.party[0],1000,()=>.99,{armorBonus:.25});
+ assert.ok(Math.abs(m.armorPrevented-(hit.unbuffedAmount-hit.amount))<1e-8);assert.equal(m.healthDamagePrevented,m.armorPrevented);
+ assert.equal(p.state.healing,0);assert.deepEqual(Object.keys(p.state.meters),['heal']);
+});
+
+test('prior Shaman default migrates without replacing custom saved builds',async()=>{
+ const {migrateShamanTalents}=await import('../public/healing/shaman.mjs');
+ const legacy={...shaman.defaultTalents,'Natural Grace':3};
+ for(const old of [legacy,{...legacy,Purification:3,Riptide:0}])assert.deepEqual(migrateShamanTalents(old),shaman.defaultTalents);
+ const custom={...shaman.defaultTalents,'Ancestral Healing':0,'Natural Grace':3};assert.equal(migrateShamanTalents(custom),custom);
+});
+
+test('armor receives prevention credit when it lets block remove the entire hit',()=>{
+ const p=createPull({mana:10000,power:0,crit:1,ancestralHealing:.25,regen:0,mp5:0},{heal:{key:'heal',name:'Heal',cast:0,cost:0,low:10,high:10,multiplier:1,coefficient:0}},{party:[{name:'Tank',role:'Tank',armor:6000,max:100000},{name:'Healer',max:100000}],id:'rend',mitigation:true,health:1e9,limit:100,swing:80,firstFlurry:Infinity},()=>.3);
+ p.start();p.cast('heal',0);p.step(2.1);const m=Object.values(p.state.armorMitigation)[0].targets.Tank;
+ const hit=resolveMelee(p.state.party[0],80,()=>.3,{armorBonus:.25});assert.equal(hit.amount,0);assert.ok(hit.unbuffedAmount>0);assert.equal(m.armorPrevented,hit.unbuffedAmount);assert.equal(m.healthDamagePrevented,hit.unbuffedAmount);
+});

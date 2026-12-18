@@ -65,7 +65,7 @@ const damageIcons = {...raidDpsIcons,
 
 export function mountHealing({className, healer, healerColor, catalog, ranks, spellGroups, loadouts, buffs, talents,
   applyTalents, buildProfile, trees, slots, utility, defaultTalents, schools, schoolIcons, unlocks, auras, healingKeys,
-  configureSpell = spell => spell, extraMeters = [], presets, hazard = 'poison', raid=null, raidAdapters=null,onRaidChange}) {
+  configureSpell = spell => spell, migrateTalents = saved => saved, extraMeters = [], presets, hazard = 'poison', raid=null, raidAdapters=null,onRaidChange}) {
   utility={...utility};if(raid)for(const key of ['growth','prayer'])delete utility[key];
   healerColor=classColors[className]??healerColor;
   slots = [...slots, ['darkRune', 'Dark Rune', 'Activate']];
@@ -765,7 +765,7 @@ export function mountHealing({className, healer, healerColor, catalog, ranks, sp
     }
     find('[data-buffs]').append(label);
   }
-  const talentTree = mountTalentTree(find('[data-talents]'), saved.talents ?? (presets && priestSpec === 'holy' ? presets.Holy : defaultTalents), () => reset(), trees);
+  const talentTree = mountTalentTree(find('[data-talents]'), migrateTalents(saved.talents) ?? (presets && priestSpec === 'holy' ? presets.Holy : defaultTalents), () => reset(), trees);
   if (presets) {
     const label = document.createElement('label');
     const select = document.createElement('select');

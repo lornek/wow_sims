@@ -33,14 +33,24 @@ const utility = {
 
 const defaultTalents = {
   'Ancestral Healing': 3, 'Thundering Strikes': 5, 'Ancestral Knowledge': 5,
-  'Improved Healing Wave': 5, 'Tidal Focus': 5, Mindfulness: 3, 'Natural Grace': 3,
+  'Improved Healing Wave': 5, 'Tidal Focus': 5, Mindfulness: 3,
   'Healing Focus': 3, 'Water Shield': 1, 'Tidal Mastery': 5, 'Restorative Totems': 5,
   'Mana Tide Totem': 1, 'Healing Way': 3, "Nature's Swiftness": 1, Purification: 5, Riptide: 1
 };
 
+// Repair only the prior default (54-point declaration or its UI-trimmed 51-point form).
+// Other saved talent builds remain the player's choices.
+export function migrateShamanTalents(saved) {
+  if (!saved) return saved;
+  const nonzero = build => Object.entries(build).filter(([,rank])=>rank>0).sort(([a],[b])=>a.localeCompare(b));
+  const legacy = {...defaultTalents, 'Natural Grace':3};
+  const trimmed = {...legacy, Purification:3, Riptide:0};
+  return [legacy,trimmed].some(build=>JSON.stringify(nonzero(build))===JSON.stringify(nonzero(saved))) ? {...defaultTalents} : saved;
+}
+
 export default {
   className: 'shaman', healer: 'Thrall', healerColor: '#2868cc', catalog, ranks: ranks.filter(row => row.name !== 'Water Shield' || row.id === 408510), spellGroups,
-  loadouts, buffs, talents, applyTalents, buildProfile, trees, slots, utility, defaultTalents,
+  loadouts, buffs, talents, applyTalents, buildProfile, trees, slots, utility, defaultTalents, migrateTalents:migrateShamanTalents,
   schools: ['Enhancement', 'Restoration', 'Elemental Combat'],
   schoolIcons: ['Lightning Shield', 'Healing Wave', 'Lightning Bolt'],
   unlocks: ['riptide', 'swiftness', 'tide', 'waterShield'],

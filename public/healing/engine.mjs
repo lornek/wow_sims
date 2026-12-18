@@ -354,7 +354,7 @@ export function createPull(profile, spells, encounter, random = Math.random, onH
       const result=resolveMelee(unit,amount,random,{offTank:!encounter.raid&&encounter.id==='patchwerk'&&unit===party[1],armorBonus:armorBuff?.bonus??0,holyShield,damageMultiplier});
       amount=result.amount;unbuffedAmount=result.unbuffedAmount??0;unit.defenseEvents??={};unit.defenseEvents[result.outcome]=(unit.defenseEvents[result.outcome]??0)+1;
       if(['dodge','parry','block'].includes(result.outcome)&&unit.rotation)unit.rotation.revengeUntil=state.time+5;
-      if(amount===0)return 0;
+      if(amount===0&&unbuffedAmount===0)return 0;
       if(holyShield&&result.outcome==='block'){
         unit.rotation.holyShieldCharges--;const reflected=Math.min(state.boss,Math.round(221+.08*(unit.combatStats?.power??0))),m=unit.damage['Holy Shield']??={attempts:0,hits:0,crits:0,total:0};m.attempts++;m.hits++;m.total+=reflected;state.boss-=reflected;
         if(reflected)onDamage({source:unit.name,sourceIndex:party.indexOf(unit),color:unit.color,spell:'Holy Shield',amount:reflected,crit:false,time:state.time});
