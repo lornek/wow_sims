@@ -1,3 +1,4 @@
+import {itemTooltip, enchantSummary} from './item-tooltip.mjs';
 import {gameVersion} from './game-version.mjs';
 import {bossMeleeRaw} from './defenses.mjs';
 import {hotfixPreferenceKey,preHotfixFromSearch} from './hotfix-rules.mjs';
@@ -731,7 +732,8 @@ export function mountHealing({className, healer, healerColor, catalog, ranks, sp
   };
   const gear = find('[data-loadout]');
   for (const name of Object.keys(loadouts)) gear.add(new Option(name.replace('Tier 1 raid', 'T1 · Hyjal / Barrow'), name));
-  gear.value = Object.hasOwn(loadouts, saved.loadout) ? saved.loadout : 'Level 60 dungeon';
+  const savedLoadout = saved.loadout === 'Level 60 dungeon' ? 'Fresh 60' : saved.loadout;
+  gear.value = Object.hasOwn(loadouts, savedLoadout) ? savedLoadout : 'Fresh 60';
   const defaultBuff = {priest:'spirit', paladin:'wisdom', druid:'mark', shaman:'waterShield'}[className];
   const buffList = className === 'shaman' ? [...buffs,
     ['waterShield','Water Shield','Start with three charges. Recast from the action bar.','ability_shaman_watershield']] : className === 'druid' ? [...buffs,
@@ -837,8 +839,19 @@ export function mountHealing({className, healer, healerColor, catalog, ranks, sp
       image.width = image.height = 36;
       const tip = document.createElement('span');
       slotButton.append(image);
-      gearSlots[name] = {image, slotButton, tip, file};
-      find('[data-equipment="' + group + '"]').append(slotButton);
+      const wrapper = document.createElement('div');
+      wrapper.className = 'equipment-slot-group';
+      wrapper.dataset.slot = name;
+      const enchantButton = document.createElement('button');
+      enchantButton.type = 'button';
+      enchantButton.className = 'equipment-enchant';
+      enchantButton.hidden = true;
+      const enchantImage = document.createElement('img');
+      enchantImage.alt = ''; enchantImage.width = enchantImage.height = 24;
+      enchantButton.append(enchantImage);
+      wrapper.append(slotButton, enchantButton);
+      gearSlots[name] = {image, slotButton, enchantButton, enchantImage, tip, file};
+      find('[data-equipment="' + group + '"]').append(wrapper);
     }
   }
   const gearEditor = mountGearEditor({container:find('.character-sheet'), slots:gearSlots, className, loadouts, select:gear, onchange:()=>reset(), isActive:()=>pull?.state.phase === 'active'});
@@ -871,42 +884,24 @@ export function mountHealing({className, healer, healerColor, catalog, ranks, sp
     const kit = gearEditor.baseKit;
     const labels = {strength:'Strength', agility:'Agility', stamina:'Stamina', intellect:'Intellect',
       spirit:'Spirit', power:'Healing power', spellDamage:'Spell damage', mp5:'Mana / 5 sec', crit:'Crit', haste:'Haste', armor:'Armor', health:'Health', mana:'Mana'};
-    for (const [name, {image, slotButton, tip, file}] of Object.entries(gearSlots)) {
+    for (const [name, {image, slotButton, enchantButton, enchantImage, tip, file}] of Object.entries(gearSlots)) {
       const item = kit[name];
+      const enchant = gearEditor.enchantFor(item);
+      enchantButton.hidden = !enchant;
+      if (enchant) {
+        setEquipmentImage(enchantImage, enchant);
+        enchantButton.setAttribute('aria-label', name + ' enchant · ' + enchant.name);
+        const lines = [enchantSummary(enchant)];
+        const effect = enchant.effect?.description ?? enchant.description;
+        if (effect && effect !== lines[0]) lines.push(effect);
+        lines.push('Enchantment on ' + item.name);
+        gearSlots[name].enchantTooltip = setGameTooltip(enchantButton, enchant.name, lines);
+      }
       setEquipmentImage(image, item, file);
       slotButton.dataset.quality = item?.quality ?? '';
       slotButton.setAttribute('aria-label', name + ' · ' + (item?.name ?? 'Empty'));
-      tip.replaceChildren();
-      const title = document.createElement('strong');
-      title.textContent = item?.name ?? name + ' · Empty';
-      tip.append(title);
-      if (!item) { gearSlots[name].tooltip = setGameTooltip(slotButton, name, ['Empty equipment slot']); continue; }
-      const info = document.createElement('span');
-      info.textContent = [name, item.ilvl ? 'Item level ' + item.ilvl : '', item.source].filter(Boolean).join(' · ');
-      tip.append(info);
-      if (item.acquisition) {
-        const acquisition = document.createElement('span');
-        acquisition.textContent = item.acquisition;
-        tip.append(acquisition);
-      }
-      for (const [key, value] of Object.entries(item.stats)) {
-        const line = document.createElement('span');
-        line.textContent = '+' + Number(value.toFixed(2)) + (['crit','haste'].includes(key) ? '% ' : ' ') + labels[key];
-        tip.append(line);
-      }
-      const linkText = document.createElement('span');
-      linkText.textContent = 'Item ID ' + item.id;
-      const enchant = gearEditor.enchantFor(item);
-      if (enchant) {
-        const line = document.createElement('span');
-        line.textContent = 'Enchantment: ' + enchant.name;tip.append(line);
-        for (const [key,value] of Object.entries(enchant.stats)) {
-          const bonus = document.createElement('span');bonus.textContent = 'Enchant: +' + value + (['crit','haste'].includes(key) ? '% ' : ' ') + (labels[key] ?? key);tip.append(bonus);
-        }
-        if (enchant.description) {const effect=document.createElement('span');effect.textContent=enchant.description;tip.append(effect);}
-      } else if(item.enchantId) { const line=document.createElement('span');line.textContent='Enchantment: loading…';tip.append(line); }
-      tip.append(linkText);
-      gearSlots[name].tooltip = setGameTooltip(slotButton, title.textContent, [...tip.children].slice(1).map(line => line.textContent), {quality:item.quality});
+      const tooltip = itemTooltip(item, name, enchant);
+      gearSlots[name].tooltip = setGameTooltip(slotButton, tooltip.title, tooltip.lines, {quality:tooltip.quality});
     }
     for (const [key, field] of Object.entries(sheet)) {
       field.textContent = key === 'crit' ? (100 * profile.crit).toFixed(2) + '%' :

@@ -58,7 +58,10 @@ export function mountGearEditor({container,slots,className,loadouts,select,oncha
     search.hidden=realm.hidden=mode==='enchants';
     if(mode==='enchants'){
       results.append(button('Remove enchant',()=>{const next=structuredClone(kit);if(next[slot])delete next[slot].enchantId;commit(next);draw()}));
-      for(const e of (className==='warrior'?catalog.enchants.filter(e=>canEnchant(e,current,className)):healerEnchantChoices(catalog.enchants,current,className)))results.append(row(e,()=>{commit({...kit,[slot]:{...current,enchantId:e.id}});draw()},e.id===current?.enchantId));
+      const choices=className==='warrior'?catalog.enchants.filter(e=>canEnchant(e,current,className)):healerEnchantChoices(catalog.enchants,current,className);
+      const equipped=catalog.enchants.find(e=>e.id===current?.enchantId&&canEnchant(e,current,className));
+      if(equipped&&!choices.some(e=>e.id===equipped.id))choices.unshift(equipped);
+      for(const e of choices)results.append(row(e,()=>{commit({...kit,[slot]:{...current,enchantId:e.id}});draw()},e.id===current?.enchantId));
       if(results.children.length===1)results.append(document.createTextNode('No high-level healer enchants available for this item.'));
       return;
     }
@@ -70,34 +73,36 @@ export function mountGearEditor({container,slots,className,loadouts,select,oncha
   function row(item,click,selected){const b=button('',click);b.className='gear-choice';b.setAttribute('aria-pressed',String(selected));const img=document.createElement('img');setEquipmentImage(img,item);img.alt='';img.loading='lazy';const text=document.createElement('span');const title=document.createElement('strong');title.textContent=item.name;title.dataset.quality=item.quality??'';const stats=document.createElement('small');stats.textContent=gearStatText(item.stats);text.append(title,stats);if(item.ilvl){const details=document.createElement('small');details.textContent='Item level '+item.ilvl+' · '+item.source;text.append(details);const current=(custom??loadouts[select.value])[slot];const delta=document.createElement('small');delta.textContent=(className==='warrior'?['attackPower','strength','agility','hit','crit']:['power','intellect','spirit','mp5','crit']).filter(key=>item.stats[key]||current?.stats[key]).map(key=>{const value=item.stats[key]??0;return [key,value]}).map(([key,value])=>{const d=value-(current?.stats[key]??0);return (d>=0?'+':'')+Number(d.toFixed(2))+' '+({power:'+healing'}[key]??key)}).join(' · ');if(delta.textContent)text.append(delta);}if(item.description){const note=document.createElement('small');note.textContent=item.description;text.append(note)}if(item.effects){const note=document.createElement('small');note.textContent='May have effects not simulated';text.append(note)}b.append(img,text);return b}
   search.oninput=()=>{limit=50;draw()};realm.onchange=()=>{limit=50;draw()};
   const touchCleanups=[];
-  async function openSlot(s,touch=false){
+  async function openSlot(s,touch=false,view='items'){
     if(isActive()||destroyed)return;
-    slot=s;mode='items';search.value='';limit=50;status.textContent='Loading item catalog…';
-    try{await ready();if(destroyed||isActive())return;status.textContent='';realm.value=(custom??loadouts[select.value])[slot]?.source==='Season of Discovery'?'Season of Discovery':'Forever';draw();hideGameTooltip();dialog.showModal();if(touch)close.focus({preventScroll:true});else search.focus()}
+    slot=s;mode=view;search.value='';limit=50;status.textContent='Loading item catalog…';
+    try{await ready();if(destroyed||isActive())return;status.textContent='';realm.value=(custom??loadouts[select.value])[slot]?.source==='Season of Discovery'?'Season of Discovery':'Forever';draw();hideGameTooltip();dialog.showModal();if(touch||view==='enchants')close.focus({preventScroll:true});else search.focus()}
     catch(e){status.textContent=e.message}
   }
   for(const [s,entry]of Object.entries(slots)){
-    const {slotButton}=entry;
+    for(const [slotButton,view,tooltipKey]of [[entry.slotButton,'items','tooltip'],[entry.enchantButton,'enchants','enchantTooltip']]){
+    if(!slotButton)continue;
     let timer, touch=false, held=false, start;
     const cancel=()=>{clearTimeout(timer);timer=null};
     slotButton.onpointerdown=event=>{
       touch=event.pointerType==='touch';held=false;cancel();
       if(!touch)return;
       start={x:event.clientX,y:event.clientY};
-      timer=setTimeout(()=>{held=true;openSlot(s,true)},550);
+      timer=setTimeout(()=>{held=true;openSlot(s,true,view)},550);
     };
     slotButton.onpointermove=event=>{if(start&&Math.hypot(event.clientX-start.x,event.clientY-start.y)>10)cancel()};
     slotButton.onpointerup=cancel;slotButton.onpointercancel=cancel;
     slotButton.oncontextmenu=event=>{if(touch)event.preventDefault()};
     slotButton.onclick=event=>{
-      if(touch){event.preventDefault();cancel();if(!held)entry.tooltip?.show();return}
-      openSlot(s);
+      if(touch){event.preventDefault();cancel();if(!held)entry[tooltipKey]?.show();return}
+      openSlot(s,false,view);
     };
     touchCleanups.push(cancel);
+    }
   }
 
   select.addEventListener('change',()=>{if(select.value==='Custom'&&!custom){select.value=history.value.name}else{custom=select.value==='Custom'?custom:undefined;history.set({kit:custom??loadouts[select.value],name:select.value,sets});revision++;changed()}});
   renderSets();undo.disabled=true;
   if(stored.kit){status.textContent='Restoring saved equipment…';ready().then(()=>{if(isActive()||destroyed||revision)return;custom=sanitizeEquipment(stored.kit,className,catalog);select.value='Custom';history=createGearHistory({kit:custom,name:'Custom',sets});status.textContent='Saved equipment restored.';}).catch(e=>{status.textContent=e.message}).finally(()=>{restoring=false;if(!destroyed)onchange()})}
-  return {get loading(){return restoring||enchantPending||enchantError},destroy(){destroyed=true;for(const cancel of touchCleanups)cancel();dialog.close();dialog.remove()},get baseKit(){return custom??loadouts[select.value]??{}},enchantFor(item){return catalog?.enchants.find(e=>e.id===item?.enchantId)},get kit(){const kit=custom??loadouts[select.value]??{};ensureEnchantCatalog(kit);return effectiveEquipment(kit,catalog)},lock(active){for(const element of toolbar.querySelectorAll('input,select,button'))element.disabled=active;undo.disabled=active||!history.canUndo;for(const {slotButton}of Object.values(slots))slotButton.disabled=active;if(active)dialog.close()}};
+  return {get loading(){return restoring||enchantPending||enchantError},destroy(){destroyed=true;for(const cancel of touchCleanups)cancel();dialog.close();dialog.remove()},get baseKit(){return custom??loadouts[select.value]??{}},enchantFor(item){return catalog?.enchants.find(e=>e.id===item?.enchantId&&canEnchant(e,item,className))},get kit(){const kit=custom??loadouts[select.value]??{};ensureEnchantCatalog(kit);return effectiveEquipment(kit,catalog)},lock(active){for(const element of toolbar.querySelectorAll('input,select,button'))element.disabled=active;undo.disabled=active||!history.canUndo;for(const {slotButton,enchantButton}of Object.values(slots)){slotButton.disabled=active;if(enchantButton)enchantButton.disabled=active;}if(active)dialog.close()}};
 }

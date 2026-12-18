@@ -764,3 +764,16 @@ body:has(#healing) { font-family:var(--ui); }
 }
 
 .healbot-game-version {display:block;margin:.6rem 0;color:#c9b98d;font-size:.75rem;text-align:right;}
+
+/* Keep gear and its enchant separate, with a reserved enchant rail for stable slots. */
+.paper-doll .equipment-slot-group {display:flex;align-items:center;gap:4px;min-width:72px;min-height:44px;}
+.paper-doll [data-equipment=right] .equipment-slot-group {flex-direction:row-reverse;}
+.paper-doll [data-equipment=weapons] .equipment-slot-group {flex-direction:column;min-width:44px;min-height:72px;}
+.character-sheet .equipment-enchant {display:grid;place-items:center;flex:none;width:26px;height:26px;padding:0;border:1px solid #8d784a;border-radius:3px;background:#17120b;box-shadow:0 2px 4px #0009;touch-action:pan-y;-webkit-touch-callout:none;}
+.character-sheet .equipment-enchant[hidden] {display:none;}
+.character-sheet .equipment-enchant img {width:24px;height:24px;border:0;border-radius:2px;object-fit:cover;}
+.character-sheet .equipment-enchant:hover,.character-sheet .equipment-enchant:focus-visible {border-color:#e4c674;box-shadow:0 0 6px #cfb66b88;}
+.game-tooltip .game-tooltip-itemlevel {color:#ffd100;}
+.game-tooltip .game-tooltip-itemstat {color:#f0eadd;}
+.game-tooltip .game-tooltip-equip,.game-tooltip .game-tooltip-enchant {color:#1eff00;}
+.game-tooltip .game-tooltip-enchant {margin-top:5px;}

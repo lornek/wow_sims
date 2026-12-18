@@ -1,0 +1,220 @@
+{
+  "source": "Wowhead Forever BiS guide item metadata and planner data",
+  "items": [
+    {
+      "id": 250600,
+      "icon": "inv_pants_plate_21",
+      "guide": "paladin_holy"
+    },
+    {
+      "id": 250601,
+      "icon": "inv_chest_plate09",
+      "guide": "paladin_holy"
+    },
+    {
+      "id": 252551,
+      "icon": "inv_gauntlets_29",
+      "guide": "druid_restoration"
+    },
+    {
+      "id": 252561,
+      "icon": "inv_helmet_32",
+      "guide": "paladin_holy"
+    },
+    {
+      "id": 252587,
+      "icon": "inv_gauntlets_25",
+      "guide": "shaman_restoration"
+    },
+    {
+      "id": 254077,
+      "icon": "inv_belt_39c",
+      "guide": "priest_holy"
+    },
+    {
+      "id": 254095,
+      "icon": "inv_gauntlets_11",
+      "guide": "priest_holy"
+    },
+    {
+      "id": 254131,
+      "icon": "inv_bracer_13",
+      "guide": "priest_holy"
+    },
+    {
+      "id": 254137,
+      "icon": "inv_crown_02",
+      "guide": "druid_restoration"
+    },
+    {
+      "id": 266151,
+      "icon": "7957679",
+      "guide": "priest_holy"
+    },
+    {
+      "id": 266152,
+      "icon": "7957679",
+      "guide": "druid_restoration"
+    },
+    {
+      "id": 266153,
+      "icon": "7957679",
+      "guide": "druid_restoration.planner"
+    },
+    {
+      "id": 278268,
+      "icon": "inv_belt_plate_raidpaladinhyjalc60_d_01",
+      "guide": "paladin_holy"
+    },
+    {
+      "id": 278272,
+      "icon": "inv_belt_cloth_raidpriesthyjalc60_d_01",
+      "guide": "priest_discipline.planner"
+    },
+    {
+      "id": 278317,
+      "icon": "inv_cape_leather_raiddruidhyjalc60_d_01",
+      "guide": "priest_discipline.planner"
+    },
+    {
+      "id": 278434,
+      "icon": "inv_bracer_cloth_raidpriesthyjalc60_d_01",
+      "guide": "paladin_holy"
+    },
+    {
+      "id": 278551,
+      "icon": "inv_mace_08",
+      "guide": "priest_discipline.planner"
+    },
+    {
+      "id": 278664,
+      "icon": "inv_staff_2h_raidbarrowc60_d_01",
+      "guide": "shaman_restoration.planner"
+    },
+    {
+      "id": 278667,
+      "icon": "inv_wand_1h_raidbarrowc60_d_01",
+      "guide": "priest_holy"
+    },
+    {
+      "id": 278929,
+      "icon": "inv_helm_leather_skybornec60_b_01",
+      "guide": "druid_restoration"
+    },
+    {
+      "id": 279252,
+      "icon": "inv_belt_leather_raiddruidhyjalc60_d_01",
+      "guide": "druid_restoration"
+    },
+    {
+      "id": 280013,
+      "icon": "inv_chest_chain_07",
+      "guide": "paladin_holy"
+    },
+    {
+      "id": 280027,
+      "icon": "inv_chest_plate09",
+      "guide": "paladin_holy"
+    },
+    {
+      "id": 280028,
+      "icon": "inv_gauntlets_30",
+      "guide": "paladin_holy"
+    },
+    {
+      "id": 280077,
+      "icon": "inv_gauntlets_13",
+      "guide": "druid_restoration"
+    },
+    {
+      "id": 280912,
+      "icon": "inv_robe_cloth_raidpriesthyjalc60_d_01",
+      "guide": "priest_discipline.planner"
+    },
+    {
+      "id": 280913,
+      "icon": "inv_glove_cloth_raidpriesthyjalc60_d_01",
+      "guide": "priest_discipline.planner"
+    },
+    {
+      "id": 280914,
+      "icon": "inv_boot_cloth_raidpriesthyjalc60_d_01",
+      "guide": "priest_discipline.planner"
+    },
+    {
+      "id": 280915,
+      "icon": "inv_pant_cloth_raidpriesthyjalc60_d_01",
+      "guide": "priest_discipline.planner"
+    },
+    {
+      "id": 280917,
+      "icon": "inv_shoulder_r_cloth_raidpriesthyjalc60_d_01",
+      "guide": "priest_discipline.planner"
+    },
+    {
+      "id": 280918,
+      "icon": "inv_helm_cloth_raidpriesthyjalc60_d_01",
+      "guide": "priest_holy"
+    },
+    {
+      "id": 280931,
+      "icon": "inv_glove_plate_raidpaladinhyjalc60_d_01",
+      "guide": "paladin_holy"
+    },
+    {
+      "id": 280932,
+      "icon": "inv_boot_plate_raidpaladinhyjalc60_d_01",
+      "guide": "paladin_holy.planner"
+    },
+    {
+      "id": 280933,
+      "icon": "inv_pant_plate_raidpaladinhyjalc60_d_01",
+      "guide": "paladin_holy.planner"
+    },
+    {
+      "id": 280934,
+      "icon": "inv_chest_plate_raidpaladinhyjalc60_d_01",
+      "guide": "paladin_holy.planner"
+    },
+    {
+      "id": 280935,
+      "icon": "inv_shoulder_plate_raidpaladinhyjalc60_d_01",
+      "guide": "paladin_holy.planner"
+    },
+    {
+      "id": 280936,
+      "icon": "inv_helm_plate_raidpaladinhyjalc60_d_01",
+      "guide": "paladin_holy"
+    },
+    {
+      "id": 280965,
+      "icon": "inv_glove_leather_raiddruidhyjalc60_d_01",
+      "guide": "druid_restoration.planner"
+    },
+    {
+      "id": 280967,
+      "icon": "inv_boot_leather_raiddruidhyjalc60_d_01",
+      "guide": "druid_restoration"
+    },
+    {
+      "id": 280971,
+      "icon": "inv_pant_leather_raiddruidhyjalc60_d_01",
+      "guide": "druid_restoration.planner"
+    },
+    {
+      "id": 280974,
+      "icon": "inv_robe_leather_raiddruidhyjalc60_d_01",
+      "guide": "druid_restoration.planner"
+    },
+    {
+      "id": 280976,
+      "icon": "inv_shoulder_leather_raiddruidhyjalc60_d_01",
+      "guide": "druid_restoration.planner"
+    },
+    {
+      "id": 280977,
+      "icon": "inv_helm_leather_raiddruidhyjalc60_d_01",
+      "guide": "druid_restoration.planner"
+    }
+  ]
+}

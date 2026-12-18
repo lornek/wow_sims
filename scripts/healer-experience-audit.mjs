@@ -8,7 +8,7 @@ import {companionBuild,raidSettings,raidRoster,createRaidPull,chooseHeal,average
 import {encounters,encounterTuning} from '../public/healing/party-combat.mjs';
 import {resolveMelee} from '../public/healing/defenses.mjs';
 import {strongestArmorBuff} from '../public/healing/armor-buffs.mjs';
-const adapters={};for(const cls of ['druid','shaman','paladin','priest']){const a=(await import('../public/healing/'+cls+'.mjs')).default;adapters[cls]={...a,loadouts:{'Level 60 dungeon':a.loadouts['Level 60 dungeon']}};}
+const adapters={};for(const cls of ['druid','shaman','paladin','priest']){const a=(await import('../public/healing/'+cls+'.mjs')).default;adapters[cls]={...a,loadouts:{'Fresh 60':a.loadouts['Fresh 60']}};}
 const classFor=spec=>['holy','discipline'].includes(spec)?'priest':spec;
 const healer=(spec,focus='raid')=>({spec,className:classFor(spec),focus});
 export const compositions={
@@ -86,6 +86,6 @@ if(resolve(process.argv[1]??'')===fileURLToPath(import.meta.url)){
  if(!quick)for(const composition of ['balanced_holy','balanced_disc'])for(const boss of Object.keys(encounters))for(const preHotfix of [true,false])for(const variant of ['cancel','spread'])scenarios.push({composition,boss,preHotfix,variant});
  const results=[],start=Date.now();let done=0;
  for(const scenario of scenarios){for(let i=0;i<seeds;i++)results.push(runScenario({...scenario,seed:17+i*7919,rotation:i%4}));console.error(JSON.stringify({done:++done,total:scenarios.length,seconds:Math.round((Date.now()-start)/1000),...scenario}));}
- const data={commit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),seeds,runs:results.length,elapsedSeconds:(Date.now()-start)/1000,gear:Object.fromEntries(Object.entries(adapters).map(([cls,a])=>[cls,{name:'Level 60 dungeon',averageItemLevel:averageItemLevel(a.loadouts['Level 60 dungeon'])}])),compositions,results};
+ const data={commit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),seeds,runs:results.length,elapsedSeconds:(Date.now()-start)/1000,gear:Object.fromEntries(Object.entries(adapters).map(([cls,a])=>[cls,{name:'Fresh 60',averageItemLevel:averageItemLevel(a.loadouts['Fresh 60'])}])),compositions,results};
  if(out){writeFileSync(out,JSON.stringify(data));console.log(out);}else console.log(JSON.stringify(data));
 }

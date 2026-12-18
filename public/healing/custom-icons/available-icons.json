@@ -15270,6 +15270,15 @@
       ]
     },
     {
+      "id": "ability:7957679",
+      "name": "7957679",
+      "path": "icons/7957679.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "7957679.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:ability_ambush",
       "name": "ability ambush",
       "path": "icons/ability_ambush.jpg",
@@ -15438,6 +15447,15 @@
       "category": "wow",
       "family": "WoW icons",
       "filename": "ability_druid_maul.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:ability_druid_nourish",
+      "name": "ability druid nourish",
+      "path": "icons/ability_druid_nourish.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "ability_druid_nourish.jpg",
       "tags": []
     },
     {
@@ -16314,6 +16332,96 @@
       "tags": []
     },
     {
+      "id": "ability:inv_belt_31",
+      "name": "inv belt 31",
+      "path": "icons/inv_belt_31.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_belt_31.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_belt_32",
+      "name": "inv belt 32",
+      "path": "icons/inv_belt_32.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_belt_32.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_belt_37b",
+      "name": "inv belt 37b",
+      "path": "icons/inv_belt_37b.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_belt_37b.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_belt_39c",
+      "name": "inv belt 39c",
+      "path": "icons/inv_belt_39c.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_belt_39c.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_belt_cloth_raidpriesthyjalc60_d_01",
+      "name": "inv belt cloth raidpriesthyjalc60 d 01",
+      "path": "icons/inv_belt_cloth_raidpriesthyjalc60_d_01.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_belt_cloth_raidpriesthyjalc60_d_01.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_belt_leather_raiddruidhyjalc60_d_01",
+      "name": "inv belt leather raiddruidhyjalc60 d 01",
+      "path": "icons/inv_belt_leather_raiddruidhyjalc60_d_01.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_belt_leather_raiddruidhyjalc60_d_01.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_belt_plate_raidpaladinhyjalc60_d_01",
+      "name": "inv belt plate raidpaladinhyjalc60 d 01",
+      "path": "icons/inv_belt_plate_raidpaladinhyjalc60_d_01.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_belt_plate_raidpaladinhyjalc60_d_01.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_boot_cloth_raidpriesthyjalc60_d_01",
+      "name": "inv boot cloth raidpriesthyjalc60 d 01",
+      "path": "icons/inv_boot_cloth_raidpriesthyjalc60_d_01.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_boot_cloth_raidpriesthyjalc60_d_01.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_boot_leather_raiddruidhyjalc60_d_01",
+      "name": "inv boot leather raiddruidhyjalc60 d 01",
+      "path": "icons/inv_boot_leather_raiddruidhyjalc60_d_01.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_boot_leather_raiddruidhyjalc60_d_01.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_boot_plate_raidpaladinhyjalc60_d_01",
+      "name": "inv boot plate raidpaladinhyjalc60 d 01",
+      "path": "icons/inv_boot_plate_raidpaladinhyjalc60_d_01.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_boot_plate_raidpaladinhyjalc60_d_01.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:inv_boots_05",
       "name": "inv boots 05",
       "path": "icons/inv_boots_05.jpg",
@@ -16383,6 +16491,15 @@
       "category": "wow",
       "family": "WoW icons",
       "filename": "inv_boots_fabric_01.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_boots_plate_03",
+      "name": "inv boots plate 03",
+      "path": "icons/inv_boots_plate_03.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_boots_plate_03.jpg",
       "tags": []
     },
     {
@@ -16458,6 +16575,15 @@
       "tags": []
     },
     {
+      "id": "ability:inv_bracer_11",
+      "name": "inv bracer 11",
+      "path": "icons/inv_bracer_11.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_bracer_11.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:inv_bracer_12",
       "name": "inv bracer 12",
       "path": "icons/inv_bracer_12.jpg",
@@ -16503,6 +16629,33 @@
       "tags": []
     },
     {
+      "id": "ability:inv_bracer_29",
+      "name": "inv bracer 29",
+      "path": "icons/inv_bracer_29.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_bracer_29.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_bracer_cloth_raidpriesthyjalc60_d_01",
+      "name": "inv bracer cloth raidpriesthyjalc60 d 01",
+      "path": "icons/inv_bracer_cloth_raidpriesthyjalc60_d_01.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_bracer_cloth_raidpriesthyjalc60_d_01.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_cape_leather_raiddruidhyjalc60_d_01",
+      "name": "inv cape leather raiddruidhyjalc60 d 01",
+      "path": "icons/inv_cape_leather_raiddruidhyjalc60_d_01.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_cape_leather_raiddruidhyjalc60_d_01.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:inv_chest_chain_06",
       "name": "inv chest chain 06",
       "path": "icons/inv_chest_chain_06.jpg",
@@ -16512,12 +16665,30 @@
       "tags": []
     },
     {
+      "id": "ability:inv_chest_chain_07",
+      "name": "inv chest chain 07",
+      "path": "icons/inv_chest_chain_07.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_chest_chain_07.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:inv_chest_chain_11",
       "name": "inv chest chain 11",
       "path": "icons/inv_chest_chain_11.jpg",
       "category": "wow",
       "family": "WoW icons",
       "filename": "inv_chest_chain_11.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_chest_chain_13",
+      "name": "inv chest chain 13",
+      "path": "icons/inv_chest_chain_13.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_chest_chain_13.jpg",
       "tags": []
     },
     {
@@ -16602,6 +16773,15 @@
       "tags": []
     },
     {
+      "id": "ability:inv_chest_cloth_42",
+      "name": "inv chest cloth 42",
+      "path": "icons/inv_chest_cloth_42.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_chest_cloth_42.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:inv_chest_cloth_43",
       "name": "inv chest cloth 43",
       "path": "icons/inv_chest_cloth_43.jpg",
@@ -16656,12 +16836,39 @@
       "tags": []
     },
     {
+      "id": "ability:inv_chest_plate07",
+      "name": "inv chest plate07",
+      "path": "icons/inv_chest_plate07.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_chest_plate07.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_chest_plate09",
+      "name": "inv chest plate09",
+      "path": "icons/inv_chest_plate09.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_chest_plate09.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:inv_chest_plate_23",
       "name": "inv chest plate 23",
       "path": "icons/inv_chest_plate_23.jpg",
       "category": "wow",
       "family": "WoW icons",
       "filename": "inv_chest_plate_23.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_chest_plate_raidpaladinhyjalc60_d_01",
+      "name": "inv chest plate raidpaladinhyjalc60 d 01",
+      "path": "icons/inv_chest_plate_raidpaladinhyjalc60_d_01.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_chest_plate_raidpaladinhyjalc60_d_01.jpg",
       "tags": []
     },
     {
@@ -16674,12 +16881,39 @@
       "tags": []
     },
     {
+      "id": "ability:inv_crown_02",
+      "name": "inv crown 02",
+      "path": "icons/inv_crown_02.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_crown_02.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_elemental_primal_life",
+      "name": "inv elemental primal life",
+      "path": "icons/inv_elemental_primal_life.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_elemental_primal_life.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:inv_enchant_essenceeternallarge",
       "name": "inv enchant essenceeternallarge",
       "path": "icons/inv_enchant_essenceeternallarge.jpg",
       "category": "wow",
       "family": "WoW icons",
       "filename": "inv_enchant_essenceeternallarge.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_enchant_formulasuperior_01",
+      "name": "inv enchant formulasuperior 01",
+      "path": "icons/inv_enchant_formulasuperior_01.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_enchant_formulasuperior_01.jpg",
       "tags": []
     },
     {
@@ -16755,6 +16989,15 @@
       "tags": []
     },
     {
+      "id": "ability:inv_gauntlets_13",
+      "name": "inv gauntlets 13",
+      "path": "icons/inv_gauntlets_13.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_gauntlets_13.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:inv_gauntlets_14",
       "name": "inv gauntlets 14",
       "path": "icons/inv_gauntlets_14.jpg",
@@ -16818,6 +17061,15 @@
       "tags": []
     },
     {
+      "id": "ability:inv_gauntlets_30",
+      "name": "inv gauntlets 30",
+      "path": "icons/inv_gauntlets_30.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_gauntlets_30.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:inv_gauntlets_32",
       "name": "inv gauntlets 32",
       "path": "icons/inv_gauntlets_32.jpg",
@@ -16863,6 +17115,42 @@
       "tags": []
     },
     {
+      "id": "ability:inv_glove_cloth_raidpriesthyjalc60_d_01",
+      "name": "inv glove cloth raidpriesthyjalc60 d 01",
+      "path": "icons/inv_glove_cloth_raidpriesthyjalc60_d_01.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_glove_cloth_raidpriesthyjalc60_d_01.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_glove_leather_raiddruidhyjalc60_d_01",
+      "name": "inv glove leather raiddruidhyjalc60 d 01",
+      "path": "icons/inv_glove_leather_raiddruidhyjalc60_d_01.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_glove_leather_raiddruidhyjalc60_d_01.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_glove_plate_raidpaladinhyjalc60_d_01",
+      "name": "inv glove plate raidpaladinhyjalc60 d 01",
+      "path": "icons/inv_glove_plate_raidpaladinhyjalc60_d_01.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_glove_plate_raidpaladinhyjalc60_d_01.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_hammer_02",
+      "name": "inv hammer 02",
+      "path": "icons/inv_hammer_02.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_hammer_02.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:inv_hammer_04",
       "name": "inv hammer 04",
       "path": "icons/inv_hammer_04.jpg",
@@ -16881,12 +17169,57 @@
       "tags": []
     },
     {
+      "id": "ability:inv_hammer_06",
+      "name": "inv hammer 06",
+      "path": "icons/inv_hammer_06.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_hammer_06.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:inv_hammer_07",
       "name": "inv hammer 07",
       "path": "icons/inv_hammer_07.jpg",
       "category": "wow",
       "family": "WoW icons",
       "filename": "inv_hammer_07.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_helm_cloth_raidpriesthyjalc60_d_01",
+      "name": "inv helm cloth raidpriesthyjalc60 d 01",
+      "path": "icons/inv_helm_cloth_raidpriesthyjalc60_d_01.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_helm_cloth_raidpriesthyjalc60_d_01.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_helm_leather_raiddruidhyjalc60_d_01",
+      "name": "inv helm leather raiddruidhyjalc60 d 01",
+      "path": "icons/inv_helm_leather_raiddruidhyjalc60_d_01.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_helm_leather_raiddruidhyjalc60_d_01.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_helm_leather_skybornec60_b_01",
+      "name": "inv helm leather skybornec60 b 01",
+      "path": "icons/inv_helm_leather_skybornec60_b_01.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_helm_leather_skybornec60_b_01.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_helm_plate_raidpaladinhyjalc60_d_01",
+      "name": "inv helm plate raidpaladinhyjalc60 d 01",
+      "path": "icons/inv_helm_plate_raidpaladinhyjalc60_d_01.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_helm_plate_raidpaladinhyjalc60_d_01.jpg",
       "tags": []
     },
     {
@@ -16908,12 +17241,30 @@
       "tags": []
     },
     {
+      "id": "ability:inv_helmet_08",
+      "name": "inv helmet 08",
+      "path": "icons/inv_helmet_08.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_helmet_08.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:inv_helmet_09",
       "name": "inv helmet 09",
       "path": "icons/inv_helmet_09.jpg",
       "category": "wow",
       "family": "WoW icons",
       "filename": "inv_helmet_09.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_helmet_12",
+      "name": "inv helmet 12",
+      "path": "icons/inv_helmet_12.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_helmet_12.jpg",
       "tags": []
     },
     {
@@ -16935,6 +17286,15 @@
       "tags": []
     },
     {
+      "id": "ability:inv_helmet_18",
+      "name": "inv helmet 18",
+      "path": "icons/inv_helmet_18.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_helmet_18.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:inv_helmet_19",
       "name": "inv helmet 19",
       "path": "icons/inv_helmet_19.jpg",
@@ -16944,12 +17304,30 @@
       "tags": []
     },
     {
+      "id": "ability:inv_helmet_23",
+      "name": "inv helmet 23",
+      "path": "icons/inv_helmet_23.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_helmet_23.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:inv_helmet_24",
       "name": "inv helmet 24",
       "path": "icons/inv_helmet_24.jpg",
       "category": "wow",
       "family": "WoW icons",
       "filename": "inv_helmet_24.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_helmet_32",
+      "name": "inv helmet 32",
+      "path": "icons/inv_helmet_32.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_helmet_32.jpg",
       "tags": []
     },
     {
@@ -16998,6 +17376,15 @@
       "tags": []
     },
     {
+      "id": "ability:inv_helmet_72",
+      "name": "inv helmet 72",
+      "path": "icons/inv_helmet_72.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_helmet_72.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:inv_helmet_74",
       "name": "inv helmet 74",
       "path": "icons/inv_helmet_74.jpg",
@@ -17025,6 +17412,15 @@
       "tags": []
     },
     {
+      "id": "ability:inv_jewelry_amulet_01",
+      "name": "inv jewelry amulet 01",
+      "path": "icons/inv_jewelry_amulet_01.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_jewelry_amulet_01.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:inv_jewelry_amulet_07",
       "name": "inv jewelry amulet 07",
       "path": "icons/inv_jewelry_amulet_07.jpg",
@@ -17049,6 +17445,15 @@
       "category": "wow",
       "family": "WoW icons",
       "filename": "inv_jewelry_necklace_03.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_jewelry_necklace_04",
+      "name": "inv jewelry necklace 04",
+      "path": "icons/inv_jewelry_necklace_04.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_jewelry_necklace_04.jpg",
       "tags": []
     },
     {
@@ -17103,6 +17508,15 @@
       "category": "wow",
       "family": "WoW icons",
       "filename": "inv_jewelry_necklace_13.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_jewelry_necklace_15",
+      "name": "inv jewelry necklace 15",
+      "path": "icons/inv_jewelry_necklace_15.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_jewelry_necklace_15.jpg",
       "tags": []
     },
     {
@@ -17196,6 +17610,15 @@
       "tags": []
     },
     {
+      "id": "ability:inv_jewelry_ring_31",
+      "name": "inv jewelry ring 31",
+      "path": "icons/inv_jewelry_ring_31.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_jewelry_ring_31.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:inv_jewelry_ring_34",
       "name": "inv jewelry ring 34",
       "path": "icons/inv_jewelry_ring_34.jpg",
@@ -17259,6 +17682,15 @@
       "tags": []
     },
     {
+      "id": "ability:inv_jewelry_ring_47",
+      "name": "inv jewelry ring 47",
+      "path": "icons/inv_jewelry_ring_47.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_jewelry_ring_47.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:inv_jewelry_ring_48naxxramas",
       "name": "inv jewelry ring 48naxxramas",
       "path": "icons/inv_jewelry_ring_48naxxramas.jpg",
@@ -17304,6 +17736,24 @@
       "tags": []
     },
     {
+      "id": "ability:inv_jewelry_ring_56",
+      "name": "inv jewelry ring 56",
+      "path": "icons/inv_jewelry_ring_56.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_jewelry_ring_56.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_jewelry_ring_60",
+      "name": "inv jewelry ring 60",
+      "path": "icons/inv_jewelry_ring_60.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_jewelry_ring_60.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:inv_jewelry_ring_63",
       "name": "inv jewelry ring 63",
       "path": "icons/inv_jewelry_ring_63.jpg",
@@ -17319,6 +17769,15 @@
       "category": "wow",
       "family": "WoW icons",
       "filename": "inv_jewelry_ring_72.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_jewelry_ring_ahnqiraj_05",
+      "name": "inv jewelry ring ahnqiraj 05",
+      "path": "icons/inv_jewelry_ring_ahnqiraj_05.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_jewelry_ring_ahnqiraj_05.jpg",
       "tags": []
     },
     {
@@ -17367,6 +17826,15 @@
       "tags": []
     },
     {
+      "id": "ability:inv_mace_08",
+      "name": "inv mace 08",
+      "path": "icons/inv_mace_08.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_mace_08.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:inv_mace_13",
       "name": "inv mace 13",
       "path": "icons/inv_mace_13.jpg",
@@ -17403,6 +17871,15 @@
       "tags": []
     },
     {
+      "id": "ability:inv_mace_56",
+      "name": "inv mace 56",
+      "path": "icons/inv_mace_56.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_mace_56.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:inv_mace_82",
       "name": "inv mace 82",
       "path": "icons/inv_mace_82.jpg",
@@ -17418,6 +17895,15 @@
       "category": "wow",
       "family": "WoW icons",
       "filename": "inv_mask_02.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_misc_armorkit_09",
+      "name": "inv misc armorkit 09",
+      "path": "icons/inv_misc_armorkit_09.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_misc_armorkit_09.jpg",
       "tags": []
     },
     {
@@ -17448,12 +17934,39 @@
       "tags": []
     },
     {
+      "id": "ability:inv_misc_book_11",
+      "name": "inv misc book 11",
+      "path": "icons/inv_misc_book_11.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_misc_book_11.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_misc_book_13",
+      "name": "inv misc book 13",
+      "path": "icons/inv_misc_book_13.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_misc_book_13.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:inv_misc_cape_01",
       "name": "inv misc cape 01",
       "path": "icons/inv_misc_cape_01.jpg",
       "category": "wow",
       "family": "WoW icons",
       "filename": "inv_misc_cape_01.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_misc_cape_02",
+      "name": "inv misc cape 02",
+      "path": "icons/inv_misc_cape_02.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_misc_cape_02.jpg",
       "tags": []
     },
     {
@@ -17511,6 +18024,15 @@
       "tags": []
     },
     {
+      "id": "ability:inv_misc_desecrated_mailshoulder",
+      "name": "inv misc desecrated mailshoulder",
+      "path": "icons/inv_misc_desecrated_mailshoulder.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_misc_desecrated_mailshoulder.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:inv_misc_enggizmos_36",
       "name": "inv misc enggizmos 36",
       "path": "icons/inv_misc_enggizmos_36.jpg",
@@ -17529,6 +18051,15 @@
       "tags": []
     },
     {
+      "id": "ability:inv_misc_gem_02",
+      "name": "inv misc gem 02",
+      "path": "icons/inv_misc_gem_02.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_misc_gem_02.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:inv_misc_gem_03",
       "name": "inv misc gem 03",
       "path": "icons/inv_misc_gem_03.jpg",
@@ -17544,6 +18075,15 @@
       "category": "wow",
       "family": "WoW icons",
       "filename": "inv_misc_gem_topaz_02.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_misc_gem_variety_02",
+      "name": "inv misc gem variety 02",
+      "path": "icons/inv_misc_gem_variety_02.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_misc_gem_variety_02.jpg",
       "tags": []
     },
     {
@@ -17583,6 +18123,15 @@
       "tags": []
     },
     {
+      "id": "ability:inv_misc_horn_04",
+      "name": "inv misc horn 04",
+      "path": "icons/inv_misc_horn_04.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_misc_horn_04.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:inv_misc_lantern_01",
       "name": "inv misc lantern 01",
       "path": "icons/inv_misc_lantern_01.jpg",
@@ -17619,12 +18168,30 @@
       "tags": []
     },
     {
+      "id": "ability:inv_misc_note_01",
+      "name": "inv misc note 01",
+      "path": "icons/inv_misc_note_01.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_misc_note_01.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:inv_misc_orb_01",
       "name": "inv misc orb 01",
       "path": "icons/inv_misc_orb_01.jpg",
       "category": "wow",
       "family": "WoW icons",
       "filename": "inv_misc_orb_01.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_misc_organ_01",
+      "name": "inv misc organ 01",
+      "path": "icons/inv_misc_organ_01.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_misc_organ_01.jpg",
       "tags": []
     },
     {
@@ -17655,6 +18222,15 @@
       "tags": []
     },
     {
+      "id": "ability:inv_misc_ticket_tarot_bluedragon_01",
+      "name": "inv misc ticket tarot bluedragon 01",
+      "path": "icons/inv_misc_ticket_tarot_bluedragon_01.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_misc_ticket_tarot_bluedragon_01.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:inv_misc_token_scarletcrusade",
       "name": "inv misc token scarletcrusade",
       "path": "icons/inv_misc_token_scarletcrusade.jpg",
@@ -17679,6 +18255,33 @@
       "category": "wow",
       "family": "WoW icons",
       "filename": "inv_ore_arcanite_02.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_pant_cloth_raidpriesthyjalc60_d_01",
+      "name": "inv pant cloth raidpriesthyjalc60 d 01",
+      "path": "icons/inv_pant_cloth_raidpriesthyjalc60_d_01.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_pant_cloth_raidpriesthyjalc60_d_01.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_pant_leather_raiddruidhyjalc60_d_01",
+      "name": "inv pant leather raiddruidhyjalc60 d 01",
+      "path": "icons/inv_pant_leather_raiddruidhyjalc60_d_01.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_pant_leather_raiddruidhyjalc60_d_01.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_pant_plate_raidpaladinhyjalc60_d_01",
+      "name": "inv pant plate raidpaladinhyjalc60 d 01",
+      "path": "icons/inv_pant_plate_raidpaladinhyjalc60_d_01.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_pant_plate_raidpaladinhyjalc60_d_01.jpg",
       "tags": []
     },
     {
@@ -17754,12 +18357,30 @@
       "tags": []
     },
     {
+      "id": "ability:inv_pants_cloth_02",
+      "name": "inv pants cloth 02",
+      "path": "icons/inv_pants_cloth_02.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_pants_cloth_02.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:inv_pants_cloth_05",
       "name": "inv pants cloth 05",
       "path": "icons/inv_pants_cloth_05.jpg",
       "category": "wow",
       "family": "WoW icons",
       "filename": "inv_pants_cloth_05.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_pants_cloth_06",
+      "name": "inv pants cloth 06",
+      "path": "icons/inv_pants_cloth_06.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_pants_cloth_06.jpg",
       "tags": []
     },
     {
@@ -17778,6 +18399,24 @@
       "category": "wow",
       "family": "WoW icons",
       "filename": "inv_pants_cloth_22.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_pants_leather_01",
+      "name": "inv pants leather 01",
+      "path": "icons/inv_pants_leather_01.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_pants_leather_01.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_pants_mail_14",
+      "name": "inv pants mail 14",
+      "path": "icons/inv_pants_mail_14.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_pants_mail_14.jpg",
       "tags": []
     },
     {
@@ -17805,6 +18444,15 @@
       "category": "wow",
       "family": "WoW icons",
       "filename": "inv_pants_plate_03.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_pants_plate_21",
+      "name": "inv pants plate 21",
+      "path": "icons/inv_pants_plate_21.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_pants_plate_21.jpg",
       "tags": []
     },
     {
@@ -17943,12 +18591,39 @@
       "tags": []
     },
     {
+      "id": "ability:inv_robe_cloth_raidpriesthyjalc60_d_01",
+      "name": "inv robe cloth raidpriesthyjalc60 d 01",
+      "path": "icons/inv_robe_cloth_raidpriesthyjalc60_d_01.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_robe_cloth_raidpriesthyjalc60_d_01.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_robe_leather_raiddruidhyjalc60_d_01",
+      "name": "inv robe leather raiddruidhyjalc60 d 01",
+      "path": "icons/inv_robe_leather_raiddruidhyjalc60_d_01.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_robe_leather_raiddruidhyjalc60_d_01.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:inv_scroll_07",
       "name": "inv scroll 07",
       "path": "icons/inv_scroll_07.jpg",
       "category": "wow",
       "family": "WoW icons",
       "filename": "inv_scroll_07.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_shield_02",
+      "name": "inv shield 02",
+      "path": "icons/inv_shield_02.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_shield_02.jpg",
       "tags": []
     },
     {
@@ -17988,6 +18663,15 @@
       "tags": []
     },
     {
+      "id": "ability:inv_shield_1h_raidhyjalc60_d_01",
+      "name": "inv shield 1h raidhyjalc60 d 01",
+      "path": "icons/inv_shield_1h_raidhyjalc60_d_01.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_shield_1h_raidhyjalc60_d_01.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:inv_shield_1h_scarletcrusade_b_01",
       "name": "inv shield 1h scarletcrusade b 01",
       "path": "icons/inv_shield_1h_scarletcrusade_b_01.jpg",
@@ -18003,6 +18687,15 @@
       "category": "wow",
       "family": "WoW icons",
       "filename": "inv_shield_20.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_shield_24",
+      "name": "inv shield 24",
+      "path": "icons/inv_shield_24.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_shield_24.jpg",
       "tags": []
     },
     {
@@ -18039,6 +18732,15 @@
       "category": "wow",
       "family": "WoW icons",
       "filename": "inv_shoulder_02.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_shoulder_04",
+      "name": "inv shoulder 04",
+      "path": "icons/inv_shoulder_04.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_shoulder_04.jpg",
       "tags": []
     },
     {
@@ -18093,6 +18795,15 @@
       "category": "wow",
       "family": "WoW icons",
       "filename": "inv_shoulder_20.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_shoulder_22",
+      "name": "inv shoulder 22",
+      "path": "icons/inv_shoulder_22.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_shoulder_22.jpg",
       "tags": []
     },
     {
@@ -18168,6 +18879,33 @@
       "tags": []
     },
     {
+      "id": "ability:inv_shoulder_leather_raiddruidhyjalc60_d_01",
+      "name": "inv shoulder leather raiddruidhyjalc60 d 01",
+      "path": "icons/inv_shoulder_leather_raiddruidhyjalc60_d_01.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_shoulder_leather_raiddruidhyjalc60_d_01.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_shoulder_plate_raidpaladinhyjalc60_d_01",
+      "name": "inv shoulder plate raidpaladinhyjalc60 d 01",
+      "path": "icons/inv_shoulder_plate_raidpaladinhyjalc60_d_01.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_shoulder_plate_raidpaladinhyjalc60_d_01.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_shoulder_r_cloth_raidpriesthyjalc60_d_01",
+      "name": "inv shoulder r cloth raidpriesthyjalc60 d 01",
+      "path": "icons/inv_shoulder_r_cloth_raidpriesthyjalc60_d_01.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_shoulder_r_cloth_raidpriesthyjalc60_d_01.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:inv_spear_01",
       "name": "inv spear 01",
       "path": "icons/inv_spear_01.jpg",
@@ -18240,6 +18978,15 @@
       "tags": []
     },
     {
+      "id": "ability:inv_staff_2h_raidbarrowc60_d_01",
+      "name": "inv staff 2h raidbarrowc60 d 01",
+      "path": "icons/inv_staff_2h_raidbarrowc60_d_01.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_staff_2h_raidbarrowc60_d_01.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:inv_staff_30",
       "name": "inv staff 30",
       "path": "icons/inv_staff_30.jpg",
@@ -18255,6 +19002,15 @@
       "category": "wow",
       "family": "WoW icons",
       "filename": "inv_staff_53.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_staff_98",
+      "name": "inv staff 98",
+      "path": "icons/inv_staff_98.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_staff_98.jpg",
       "tags": []
     },
     {
@@ -18393,6 +19149,15 @@
       "tags": []
     },
     {
+      "id": "ability:inv_wand_1h_raidbarrowc60_d_01",
+      "name": "inv wand 1h raidbarrowc60 d 01",
+      "path": "icons/inv_wand_1h_raidbarrowc60_d_01.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_wand_1h_raidbarrowc60_d_01.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:inv_wand_1h_stratholme_d_01",
       "name": "inv wand 1h stratholme d 01",
       "path": "icons/inv_wand_1h_stratholme_d_01.jpg",
@@ -18429,12 +19194,30 @@
       "tags": []
     },
     {
+      "id": "ability:inv_weapon_shortblade_15",
+      "name": "inv weapon shortblade 15",
+      "path": "icons/inv_weapon_shortblade_15.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_weapon_shortblade_15.jpg",
+      "tags": []
+    },
+    {
       "id": "ability:inv_weapon_shortblade_21",
       "name": "inv weapon shortblade 21",
       "path": "icons/inv_weapon_shortblade_21.jpg",
       "category": "wow",
       "family": "WoW icons",
       "filename": "inv_weapon_shortblade_21.jpg",
+      "tags": []
+    },
+    {
+      "id": "ability:inv_weapon_shortblade_54",
+      "name": "inv weapon shortblade 54",
+      "path": "icons/inv_weapon_shortblade_54.jpg",
+      "category": "wow",
+      "family": "WoW icons",
+      "filename": "inv_weapon_shortblade_54.jpg",
       "tags": []
     },
     {

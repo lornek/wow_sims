@@ -11,7 +11,7 @@ const needle='const choice=chooseHeal(a,party,totals());';
 if(!source.includes(needle))throw Error('Audit policy injection point changed');
 source=source.replace(needle,'const choice=(a.auditPolicy??chooseHeal)(a,party,totals());').replace(/from '(\.\/[^']+)'/g,(_,p)=>`from '${new URL(p,raidURL).href}'`);
 const {companionBuild,raidSettings,raidRoster,createRaidPull,chooseHeal}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
-const adapter={...druid,loadouts:{'Level 60 dungeon':druid.loadouts['Level 60 dungeon']}},adapters={druid:adapter},enabled=new Set(buffs.map(([key])=>key));
+const adapter={...druid,loadouts:{'Fresh 60':druid.loadouts['Fresh 60']}},adapters={druid:adapter},enabled=new Set(buffs.map(([key])=>key));
 const random=seed=>()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
 export function assignedPolicy(actor,party,incoming){
  const s=actor.pull.state,sp=actor.spells,t=s.time;
@@ -64,5 +64,5 @@ export function run({boss,variant='standard',seed=17,preHotfix=false,swiftFit=.6
 if(process.argv[1]===fileURLToPath(import.meta.url)){
  const n=Number(process.argv.find(x=>x.startsWith('--seeds='))?.split('=')[1]??24),results=[];
  for(const boss of ['patchwerk','sapphiron'])for(const preHotfix of [true,false])for(const variant of ['standard','both_tanks','assigned','spread']){for(let i=0;i<n;i++)results.push(run({boss,preHotfix,variant,seed:17+i*7919}));console.error(boss,preHotfix,variant,'done');}
- writeFileSync('/tmp/four-druid-results.json',JSON.stringify({commit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),gear:'Level 60 dungeon',seeds:n,results}));
+ writeFileSync('/tmp/four-druid-results.json',JSON.stringify({commit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),gear:'Fresh 60',seeds:n,results}));
 }

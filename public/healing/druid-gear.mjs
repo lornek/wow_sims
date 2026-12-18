@@ -2,357 +2,6 @@ export const loadouts = {
   "Ungeared": {},
   "Fresh 60": {
     "Head": {
-      "id": 9534,
-      "name": "Engineer's Guild Headpiece",
-      "icon": "inv_helmet_33",
-      "type": 1,
-      "armorType": 2,
-      "quality": 3,
-      "phase": 1,
-      "key": "Forever:9534",
-      "source": "Forever",
-      "ilvl": 49,
-      "twoHand": false,
-      "stats": {
-        "power": 29,
-        "spellDamage": 10,
-        "spirit": 22,
-        "armor": 117
-      },
-      "effects": false,
-      "acquisition": "Quest · Divino-matic Rod"
-    },
-    "Neck": {
-      "id": 18317,
-      "name": "Tempest Talisman",
-      "icon": "inv_jewelry_necklace_03",
-      "type": 2,
-      "reqLvl": 53,
-      "quality": 3,
-      "phase": 1,
-      "key": "Forever:18317",
-      "source": "Forever",
-      "ilvl": 58,
-      "twoHand": false,
-      "stats": {
-        "intellect": 6,
-        "power": 7,
-        "spellDamage": 2,
-        "spirit": 6,
-        "crit": 1
-      },
-      "effects": false,
-      "acquisition": "Dungeon · Dire Maul"
-    },
-    "Shoulders": {
-      "id": 15061,
-      "name": "Living Shoulders",
-      "icon": "inv_shoulder_18",
-      "type": 3,
-      "armorType": 2,
-      "reqLvl": 49,
-      "quality": 3,
-      "phase": 1,
-      "key": "Forever:15061",
-      "source": "Forever",
-      "ilvl": 54,
-      "twoHand": false,
-      "stats": {
-        "stamina": 8,
-        "power": 31,
-        "spellDamage": 10,
-        "spirit": 13,
-        "armor": 117
-      },
-      "effects": false,
-      "acquisition": "Crafted"
-    },
-    "Back": {
-      "id": 12608,
-      "name": "Butcher's Apron",
-      "icon": "inv_misc_cape_18",
-      "type": 4,
-      "armorType": 1,
-      "reqLvl": 53,
-      "quality": 3,
-      "phase": 1,
-      "key": "Forever:12608",
-      "source": "Forever",
-      "ilvl": 58,
-      "twoHand": false,
-      "stats": {
-        "stamina": 7,
-        "power": 9,
-        "spellDamage": 3,
-        "spirit": 15,
-        "armor": 41
-      },
-      "effects": false,
-      "acquisition": "Dungeon · Blackrock Spire"
-    },
-    "Chest": {
-      "id": 22272,
-      "name": "Forest's Embrace",
-      "icon": "inv_chest_leather_08",
-      "type": 5,
-      "armorType": 2,
-      "quality": 3,
-      "phase": 1,
-      "key": "Forever:22272",
-      "source": "Forever",
-      "ilvl": 52,
-      "twoHand": false,
-      "stats": {
-        "intellect": 9,
-        "power": 44,
-        "spellDamage": 15,
-        "spirit": 8,
-        "armor": 151,
-        "mp5": 6
-      },
-      "effects": false,
-      "acquisition": "Quest · A Better Ingredient"
-    },
-    "Wrists": {
-      "id": 12626,
-      "name": "Funeral Cuffs",
-      "icon": "inv_bracer_07",
-      "type": 6,
-      "armorType": 1,
-      "reqLvl": 54,
-      "quality": 3,
-      "phase": 1,
-      "key": "Forever:12626",
-      "source": "Forever",
-      "ilvl": 59,
-      "twoHand": false,
-      "stats": {
-        "intellect": 14,
-        "power": 18,
-        "spellDamage": 6,
-        "armor": 37
-      },
-      "effects": false,
-      "acquisition": "Dungeon · Blackrock Spire"
-    },
-    "Hands": {
-      "id": 18309,
-      "name": "Gloves of Restoration",
-      "icon": "inv_gauntlets_20",
-      "type": 7,
-      "armorType": 2,
-      "reqLvl": 54,
-      "quality": 3,
-      "phase": 1,
-      "key": "Forever:18309",
-      "source": "Forever",
-      "ilvl": 59,
-      "twoHand": false,
-      "stats": {
-        "stamina": 13,
-        "intellect": 12,
-        "power": 31,
-        "spellDamage": 10,
-        "armor": 105
-      },
-      "effects": false,
-      "acquisition": "Dungeon · Dire Maul"
-    },
-    "Waist": {
-      "id": 19047,
-      "name": "Wisdom of the Timbermaw",
-      "icon": "inv_belt_09",
-      "type": 8,
-      "armorType": 1,
-      "reqLvl": 53,
-      "quality": 3,
-      "phase": 1,
-      "key": "Forever:19047",
-      "source": "Forever",
-      "ilvl": 58,
-      "twoHand": false,
-      "stats": {
-        "intellect": 14,
-        "power": 31,
-        "spellDamage": 11,
-        "spirit": 9,
-        "armor": 46
-      },
-      "effects": false,
-      "acquisition": "Crafted"
-    },
-    "Legs": {
-      "id": 11841,
-      "name": "Senior Designer's Pantaloons",
-      "icon": "inv_pants_09",
-      "type": 9,
-      "armorType": 1,
-      "reqLvl": 50,
-      "quality": 3,
-      "phase": 1,
-      "key": "Forever:11841",
-      "source": "Forever",
-      "ilvl": 55,
-      "twoHand": false,
-      "stats": {
-        "stamina": 8,
-        "intellect": 7,
-        "power": 37,
-        "spellDamage": 12,
-        "spirit": 18,
-        "armor": 69
-      },
-      "effects": false,
-      "acquisition": "Dungeon · Blackrock Depths"
-    },
-    "Feet": {
-      "id": 15802,
-      "name": "Mooncloth Boots",
-      "icon": "inv_boots_05",
-      "type": 10,
-      "armorType": 1,
-      "reqLvl": 51,
-      "quality": 3,
-      "phase": 1,
-      "key": "Forever:15802",
-      "source": "Forever",
-      "ilvl": 56,
-      "twoHand": false,
-      "stats": {
-        "intellect": 14,
-        "power": 24,
-        "spellDamage": 8,
-        "spirit": 13,
-        "armor": 55
-      },
-      "effects": false,
-      "acquisition": "Crafted"
-    },
-    "Finger 1": {
-      "id": 13178,
-      "name": "Rosewine Circle",
-      "icon": "inv_jewelry_ring_22",
-      "type": 11,
-      "unique": true,
-      "reqLvl": 55,
-      "quality": 3,
-      "phase": 1,
-      "key": "Forever:13178",
-      "source": "Forever",
-      "ilvl": 60,
-      "twoHand": false,
-      "stats": {
-        "power": 24,
-        "spellDamage": 8,
-        "mp5": 6
-      },
-      "effects": false,
-      "acquisition": "Dungeon · Blackrock Spire"
-    },
-    "Finger 2": {
-      "id": 6440,
-      "name": "Brainlash",
-      "icon": "inv_belt_30",
-      "type": 11,
-      "unique": true,
-      "reqLvl": 43,
-      "quality": 3,
-      "phase": 1,
-      "key": "Forever:6440",
-      "source": "Forever",
-      "ilvl": 48,
-      "twoHand": false,
-      "stats": {
-        "intellect": 10,
-        "power": 11,
-        "spellDamage": 11,
-        "spirit": 5
-      },
-      "effects": false,
-      "acquisition": "Dungeon · Zul'Farrak"
-    },
-    "Trinket 1": {
-      "id": 11819,
-      "name": "Second Wind",
-      "icon": "inv_jewelry_talisman_06",
-      "type": 12,
-      "unique": true,
-      "reqLvl": 54,
-      "quality": 3,
-      "phase": 1,
-      "key": "Forever:11819",
-      "source": "Forever",
-      "ilvl": 59,
-      "twoHand": false,
-      "stats": {
-        "power": 15,
-        "spellDamage": 5
-      },
-      "effects": true,
-      "acquisition": "Dungeon · Blackrock Depths"
-    },
-    "Trinket 2": {
-      "id": 18951,
-      "name": "Evonice's Landin' Pilla",
-      "icon": "inv_misc_armorkit_18",
-      "type": 12,
-      "unique": true,
-      "quality": 2,
-      "phase": 1,
-      "key": "Forever:18951",
-      "source": "Forever",
-      "ilvl": 50,
-      "twoHand": false,
-      "stats": {
-        "spirit": 10
-      },
-      "effects": true,
-      "acquisition": "Quest · Look at the Size of It!"
-    },
-    "Main hand": {
-      "id": 11932,
-      "name": "Guiding Stave of Wisdom",
-      "icon": "inv_staff_30",
-      "type": 13,
-      "weaponType": 8,
-      "handType": 4,
-      "reqLvl": 54,
-      "quality": 3,
-      "phase": 1,
-      "key": "Forever:11932",
-      "source": "Forever",
-      "ilvl": 59,
-      "twoHand": true,
-      "stats": {
-        "stamina": 11,
-        "power": 127,
-        "spellDamage": 42,
-        "spirit": 10,
-        "mp5": 6
-      },
-      "effects": false,
-      "acquisition": "Dungeon · Blackrock Depths"
-    },
-    "Relic": {
-      "id": 220606,
-      "name": "Idol of the Dream",
-      "icon": "inv_relics_idolofferocity",
-      "type": 14,
-      "rangedWeaponType": 6,
-      "reqLvl": 55,
-      "quality": 3,
-      "phase": 1,
-      "key": "Forever:220606",
-      "source": "Forever",
-      "ilvl": 60,
-      "twoHand": false,
-      "stats": {},
-      "effects": true,
-      "acquisition": "Crafted"
-    }
-  },
-  "Level 60 dungeon": {
-    "Head": {
       "id": 14140,
       "name": "Mooncloth Circlet",
       "icon": "inv_misc_bandana_01",
@@ -373,7 +22,10 @@ export const loadouts = {
         "armor": 71
       },
       "effects": false,
-      "acquisition": "Crafted"
+      "acquisition": "Crafted",
+      "equipEffects": [
+        "Equip: Increases healing done by up to 51 and damage done by up to 17 for all magical spells and effects."
+      ]
     },
     "Neck": {
       "id": 18723,
@@ -394,7 +46,10 @@ export const loadouts = {
         "spirit": 7
       },
       "effects": false,
-      "acquisition": "Dungeon · Stratholme"
+      "acquisition": "Dungeon · Stratholme",
+      "equipEffects": [
+        "Equip: Increases healing done by up to 33 and damage done by up to 11 for all magical spells and effects."
+      ]
     },
     "Shoulders": {
       "id": 14139,
@@ -417,7 +72,10 @@ export const loadouts = {
         "armor": 65
       },
       "effects": false,
-      "acquisition": "Crafted"
+      "acquisition": "Crafted",
+      "equipEffects": [
+        "Equip: Increases healing done by up to 37 and damage done by up to 13 for all magical spells and effects."
+      ]
     },
     "Back": {
       "id": 18389,
@@ -440,7 +98,10 @@ export const loadouts = {
         "armor": 44
       },
       "effects": false,
-      "acquisition": "Dungeon · Dire Maul"
+      "acquisition": "Dungeon · Dire Maul",
+      "equipEffects": [
+        "Equip: Increases healing done by up to 20 and damage done by up to 7 for all magical spells and effects."
+      ]
     },
     "Chest": {
       "id": 22272,
@@ -463,7 +124,10 @@ export const loadouts = {
         "mp5": 6
       },
       "effects": false,
-      "acquisition": "Quest · A Better Ingredient"
+      "acquisition": "Quest · A Better Ingredient",
+      "equipEffects": [
+        "Equip: Increases healing done by up to 44 and damage done by up to 15 for all magical spells and effects."
+      ]
     },
     "Wrists": {
       "id": 18525,
@@ -487,7 +151,10 @@ export const loadouts = {
         "armor": 77
       },
       "effects": false,
-      "acquisition": "Dungeon · Dire Maul"
+      "acquisition": "Dungeon · Dire Maul",
+      "equipEffects": [
+        "Equip: Increases healing done by up to 22 and damage done by up to 7 for all magical spells and effects."
+      ]
     },
     "Hands": {
       "id": 18409,
@@ -510,7 +177,10 @@ export const loadouts = {
         "armor": 55
       },
       "effects": false,
-      "acquisition": "Crafted"
+      "acquisition": "Crafted",
+      "equipEffects": [
+        "Equip: Increases healing done by up to 33 and damage done by up to 11 for all magical spells and effects."
+      ]
     },
     "Waist": {
       "id": 19047,
@@ -533,7 +203,10 @@ export const loadouts = {
         "armor": 46
       },
       "effects": false,
-      "acquisition": "Crafted"
+      "acquisition": "Crafted",
+      "equipEffects": [
+        "Equip: Increases healing done by up to 31 and damage done by up to 11 for all magical spells and effects."
+      ]
     },
     "Legs": {
       "id": 11841,
@@ -557,7 +230,10 @@ export const loadouts = {
         "armor": 69
       },
       "effects": false,
-      "acquisition": "Dungeon · Blackrock Depths"
+      "acquisition": "Dungeon · Blackrock Depths",
+      "equipEffects": [
+        "Equip: Increases healing done by up to 37 and damage done by up to 12 for all magical spells and effects."
+      ]
     },
     "Feet": {
       "id": 13954,
@@ -579,7 +255,11 @@ export const loadouts = {
         "mp5": 5
       },
       "effects": false,
-      "acquisition": "Dungeon · Stratholme"
+      "acquisition": "Dungeon · Stratholme",
+      "equipEffects": [
+        "Equip: Increases healing done by up to 38 and damage done by up to 12 for all magical spells and effects.",
+        "Equip: Increases damage done to Undead by magical spells and effects by up to 21."
+      ]
     },
     "Finger 1": {
       "id": 13178,
@@ -600,7 +280,10 @@ export const loadouts = {
         "mp5": 6
       },
       "effects": false,
-      "acquisition": "Dungeon · Blackrock Spire"
+      "acquisition": "Dungeon · Blackrock Spire",
+      "equipEffects": [
+        "Equip: Increases healing done by up to 24 and damage done by up to 8 for all magical spells and effects."
+      ]
     },
     "Finger 2": {
       "id": 12543,
@@ -619,7 +302,11 @@ export const loadouts = {
         "spellDamage": 18
       },
       "effects": false,
-      "acquisition": "Quest · The Princess's Surprise"
+      "acquisition": "Quest · The Princess's Surprise",
+      "equipEffects": [
+        "Equip: Increases damage and healing done by magical spells and effects by up to 18.",
+        "Equip: Your spells pierce 2 Magical Resistance."
+      ]
     },
     "Trinket 1": {
       "id": 11819,
@@ -639,7 +326,11 @@ export const loadouts = {
         "spellDamage": 5
       },
       "effects": true,
-      "acquisition": "Dungeon · Blackrock Depths"
+      "acquisition": "Dungeon · Blackrock Depths",
+      "equipEffects": [
+        "Equip: Increases healing done by up to 15 and damage done by up to 5 for all magical spells and effects.",
+        "Use: Restores 63 Mana every 1 sec for 10 sec. This effect is doubled in Mountainous areas. (15 Min Cooldown)"
+      ]
     },
     "Trinket 2": {
       "id": 18951,
@@ -657,7 +348,10 @@ export const loadouts = {
         "spirit": 10
       },
       "effects": true,
-      "acquisition": "Quest · Look at the Size of It!"
+      "acquisition": "Quest · Look at the Size of It!",
+      "equipEffects": [
+        "Equip: While equipped, the wearer suffers less damage from falls."
+      ]
     },
     "Main hand": {
       "id": 13249,
@@ -680,7 +374,11 @@ export const loadouts = {
         "spirit": 10
       },
       "effects": false,
-      "acquisition": "Quest · The Argent Hold"
+      "acquisition": "Quest · The Argent Hold",
+      "equipEffects": [
+        "Equip: Increases healing done by up to 135 and damage done by up to 45 for all magical spells and effects.",
+        "Equip: Increases damage done to Undead by magical spells and effects by up to 11."
+      ]
     },
     "Relic": {
       "id": 220606,
@@ -697,7 +395,476 @@ export const loadouts = {
       "twoHand": false,
       "stats": {},
       "effects": true,
-      "acquisition": "Crafted"
+      "acquisition": "Crafted",
+      "equipEffects": [
+        "Equip: Increases the duration of Rip by 2 sec."
+      ]
+    }
+  },
+  "Pre-raid BiS": {
+    "Chest": {
+      "id": 12462,
+      "name": "Embrace of the Wind Serpent",
+      "type": 5,
+      "armorType": 1,
+      "reqLvl": 50,
+      "quality": 4,
+      "phase": 1,
+      "key": "Forever:12462",
+      "source": "Forever",
+      "icon": "inv_chest_cloth_42",
+      "ilvl": 55,
+      "twoHand": false,
+      "stats": {
+        "intellect": 10,
+        "power": 33,
+        "spellDamage": 11,
+        "spirit": 30,
+        "armor": 86
+      },
+      "effects": false,
+      "acquisition": "Wowhead Forever pre-raid recommendation",
+      "enchantId": "1891:19988",
+      "equipEffects": [
+        "Equip: Increases healing done by up to 33 and damage done by up to 11 for all magical spells and effects."
+      ]
+    },
+    "Main hand": {
+      "id": 13360,
+      "name": "Gift of the Elven Magi",
+      "type": 13,
+      "weaponType": 2,
+      "handType": 1,
+      "reqLvl": 58,
+      "quality": 3,
+      "phase": 1,
+      "key": "Forever:13360",
+      "source": "Forever",
+      "icon": "inv_weapon_shortblade_15",
+      "ilvl": 63,
+      "twoHand": false,
+      "stats": {
+        "stamina": 6,
+        "intellect": 10,
+        "power": 135,
+        "spellDamage": 45,
+        "spirit": 7
+      },
+      "effects": false,
+      "speed": 1.5,
+      "acquisition": "Wowhead Forever pre-raid recommendation",
+      "enchantId": "8216:1248758",
+      "equipEffects": [
+        "Equip: Increases healing done by up to 135 and damage done by up to 45 for all magical spells and effects."
+      ]
+    },
+    "Waist": {
+      "id": 14553,
+      "name": "Sash of Mercy",
+      "type": 8,
+      "armorType": 2,
+      "reqLvl": 56,
+      "quality": 4,
+      "phase": 1,
+      "key": "Forever:14553",
+      "source": "Forever",
+      "icon": "inv_belt_09",
+      "ilvl": 61,
+      "twoHand": false,
+      "stats": {
+        "stamina": 14,
+        "power": 53,
+        "spellDamage": 18,
+        "spirit": 12,
+        "armor": 105
+      },
+      "effects": false,
+      "acquisition": "Wowhead Forever pre-raid recommendation",
+      "equipEffects": [
+        "Equip: Increases healing done by up to 53 and damage done by up to 18 for all magical spells and effects."
+      ]
+    },
+    "Legs": {
+      "id": 16694,
+      "name": "Devout Skirt",
+      "type": 9,
+      "armorType": 1,
+      "reqLvl": 56,
+      "quality": 3,
+      "phase": 1,
+      "setName": "Vestments of the Devout",
+      "setId": 182,
+      "key": "Forever:16694",
+      "source": "Forever",
+      "icon": "inv_pants_08",
+      "ilvl": 61,
+      "twoHand": false,
+      "stats": {
+        "stamina": 12,
+        "intellect": 15,
+        "power": 24,
+        "spellDamage": 8,
+        "spirit": 23,
+        "armor": 76
+      },
+      "effects": true,
+      "acquisition": "Wowhead Forever pre-raid recommendation",
+      "enchantId": "1483:15345",
+      "equipEffects": [
+        "Equip: Increases healing done by up to 24 and damage done by up to 8 for all magical spells and effects."
+      ]
+    },
+    "Back": {
+      "id": 18510,
+      "name": "Hide of the Wild",
+      "type": 4,
+      "armorType": 1,
+      "reqLvl": 57,
+      "quality": 4,
+      "phase": 1,
+      "key": "Forever:18510",
+      "source": "Forever",
+      "icon": "inv_misc_cape_01",
+      "ilvl": 62,
+      "twoHand": false,
+      "stats": {
+        "stamina": 8,
+        "intellect": 10,
+        "power": 42,
+        "spellDamage": 14,
+        "armor": 48
+      },
+      "effects": false,
+      "acquisition": "Wowhead Forever pre-raid recommendation",
+      "enchantId": "1888:19992",
+      "equipEffects": [
+        "Equip: Increases healing done by up to 42 and damage done by up to 14 for all magical spells and effects."
+      ]
+    },
+    "Neck": {
+      "id": 18723,
+      "name": "Animated Chain Necklace",
+      "type": 2,
+      "reqLvl": 57,
+      "quality": 3,
+      "phase": 1,
+      "key": "Forever:18723",
+      "source": "Forever",
+      "icon": "inv_jewelry_necklace_01",
+      "ilvl": 62,
+      "twoHand": false,
+      "stats": {
+        "stamina": 8,
+        "power": 33,
+        "spellDamage": 11,
+        "spirit": 7
+      },
+      "effects": false,
+      "acquisition": "Wowhead Forever pre-raid recommendation",
+      "enchantId": "8219:1249058",
+      "equipEffects": [
+        "Equip: Increases healing done by up to 33 and damage done by up to 11 for all magical spells and effects."
+      ]
+    },
+    "Trinket 1": {
+      "id": 19288,
+      "name": "Darkmoon Card: Blue Dragon",
+      "type": 12,
+      "unique": true,
+      "reqLvl": 60,
+      "quality": 4,
+      "phase": 1,
+      "key": "Forever:19288",
+      "source": "Forever",
+      "icon": "inv_misc_ticket_tarot_bluedragon_01",
+      "ilvl": 65,
+      "twoHand": false,
+      "stats": {},
+      "effects": true,
+      "acquisition": "Wowhead Forever pre-raid recommendation",
+      "equipEffects": [
+        "Equip: 3% chance on successful spellcast to increase your Spirit by 150 for 15 sec. (Proc chance: 3%)"
+      ]
+    },
+    "Off hand": {
+      "id": 19312,
+      "name": "Lei of the Lifegiver",
+      "type": 13,
+      "weaponType": 5,
+      "handType": 3,
+      "unique": true,
+      "reqLvl": 55,
+      "quality": 4,
+      "phase": 1,
+      "key": "Forever:19312",
+      "source": "Forever",
+      "icon": "inv_misc_flower_04",
+      "ilvl": 60,
+      "twoHand": false,
+      "stats": {
+        "stamina": 11,
+        "power": 37,
+        "spellDamage": 12,
+        "mp5": 5
+      },
+      "effects": false,
+      "acquisition": "Wowhead Forever pre-raid recommendation",
+      "enchantId": "7661:1219579",
+      "equipEffects": [
+        "Equip: Increases healing done by up to 37 and damage done by up to 12 for all magical spells and effects."
+      ]
+    },
+    "Finger 1": {
+      "id": 22334,
+      "name": "Band of Mending",
+      "type": 11,
+      "unique": true,
+      "reqLvl": 57,
+      "quality": 3,
+      "phase": 1,
+      "key": "Forever:22334",
+      "source": "Forever",
+      "icon": "inv_jewelry_ring_05",
+      "ilvl": 62,
+      "twoHand": false,
+      "stats": {
+        "stamina": 7,
+        "intellect": 7,
+        "power": 31,
+        "spellDamage": 10,
+        "spirit": 6
+      },
+      "effects": false,
+      "acquisition": "Wowhead Forever pre-raid recommendation",
+      "equipEffects": [
+        "Equip: Increases healing done by up to 31 and damage done by up to 10 for all magical spells and effects."
+      ]
+    },
+    "Feet": {
+      "id": 226781,
+      "name": "Feralheart Sandals",
+      "type": 10,
+      "armorType": 2,
+      "classAllowlist": [
+        11
+      ],
+      "quality": 4,
+      "phase": 1,
+      "setName": "Feralheart Raiment",
+      "setId": 1667,
+      "key": "Forever:226781",
+      "source": "Forever",
+      "icon": "inv_boots_08",
+      "ilvl": 60,
+      "twoHand": false,
+      "stats": {
+        "stamina": 11,
+        "intellect": 13,
+        "power": 20,
+        "spellDamage": 7,
+        "spirit": 20,
+        "armor": 127,
+        "mp5": 2
+      },
+      "effects": true,
+      "acquisition": "Wowhead Forever pre-raid recommendation",
+      "enchantId": "8737:1328947",
+      "equipEffects": [
+        "Equip: Increases healing done by up to 20 and damage done by up to 7 for all magical spells and effects."
+      ]
+    },
+    "Wrists": {
+      "id": 226782,
+      "name": "Feralheart Bindings",
+      "type": 6,
+      "armorType": 2,
+      "classAllowlist": [
+        11
+      ],
+      "quality": 3,
+      "phase": 1,
+      "setName": "Feralheart Raiment",
+      "setId": 1667,
+      "key": "Forever:226782",
+      "source": "Forever",
+      "icon": "inv_bracer_09",
+      "ilvl": 65,
+      "twoHand": false,
+      "stats": {
+        "stamina": 8,
+        "intellect": 9,
+        "power": 18,
+        "spellDamage": 6,
+        "spirit": 11,
+        "armor": 79
+      },
+      "effects": true,
+      "acquisition": "Wowhead Forever pre-raid recommendation",
+      "enchantId": "2566:23796",
+      "equipEffects": [
+        "Equip: Increases healing done by up to 18 and damage done by up to 6 for all magical spells and effects."
+      ]
+    },
+    "Hands": {
+      "id": 226784,
+      "name": "Feralheart Gauntlets",
+      "type": 7,
+      "armorType": 2,
+      "classAllowlist": [
+        11
+      ],
+      "quality": 4,
+      "phase": 1,
+      "setName": "Feralheart Raiment",
+      "setId": 1667,
+      "key": "Forever:226784",
+      "source": "Forever",
+      "icon": "inv_gauntlets_17",
+      "ilvl": 55,
+      "twoHand": false,
+      "stats": {
+        "stamina": 10,
+        "intellect": 11,
+        "power": 24,
+        "spellDamage": 8,
+        "spirit": 18,
+        "armor": 108
+      },
+      "effects": true,
+      "acquisition": "Wowhead Forever pre-raid recommendation",
+      "enchantId": "8492:1254770",
+      "equipEffects": [
+        "Equip: Increases healing done by up to 24 and damage done by up to 8 for all magical spells and effects."
+      ]
+    },
+    "Shoulders": {
+      "id": 226785,
+      "name": "Feralheart Mantle",
+      "type": 3,
+      "armorType": 2,
+      "classAllowlist": [
+        11
+      ],
+      "quality": 3,
+      "phase": 1,
+      "setName": "Feralheart Raiment",
+      "setId": 1667,
+      "key": "Forever:226785",
+      "source": "Forever",
+      "icon": "inv_shoulder_01",
+      "ilvl": 65,
+      "twoHand": false,
+      "stats": {
+        "stamina": 12,
+        "intellect": 13,
+        "power": 22,
+        "spellDamage": 7,
+        "spirit": 12,
+        "armor": 136
+      },
+      "effects": true,
+      "acquisition": "Wowhead Forever pre-raid recommendation",
+      "enchantId": "2488:18676",
+      "equipEffects": [
+        "Equip: Increases healing done by up to 22 and damage done by up to 7 for all magical spells and effects."
+      ]
+    },
+    "Head": {
+      "id": 252561,
+      "name": "Living Crown",
+      "type": 1,
+      "armorType": 2,
+      "reqLvl": 56,
+      "quality": 4,
+      "phase": 1,
+      "key": "Forever:252561",
+      "source": "Forever",
+      "icon": "inv_helmet_32",
+      "ilvl": 61,
+      "twoHand": false,
+      "stats": {
+        "intellect": 18,
+        "power": 73,
+        "spellDamage": 25,
+        "spirit": 14,
+        "armor": 152
+      },
+      "effects": false,
+      "acquisition": "Wowhead Forever pre-raid recommendation",
+      "enchantId": "1483:15345",
+      "equipEffects": [
+        "Equip: Increases healing done by up to 73 and damage done by up to 25 for all magical spells and effects."
+      ]
+    },
+    "Finger 2": {
+      "id": 272407,
+      "name": "Blessed Band of Light",
+      "type": 11,
+      "unique": true,
+      "reqLvl": 60,
+      "quality": 3,
+      "phase": 1,
+      "key": "Forever:272407",
+      "source": "Forever",
+      "icon": "inv_jewelry_ring_60",
+      "ilvl": 65,
+      "twoHand": false,
+      "stats": {
+        "stamina": 10,
+        "power": 31,
+        "spellDamage": 10,
+        "spirit": 8
+      },
+      "effects": false,
+      "acquisition": "Wowhead Forever pre-raid recommendation",
+      "equipEffects": [
+        "Equip: Increases healing done by up to 31 and damage done by up to 10 for all magical spells and effects."
+      ]
+    },
+    "Relic": {
+      "id": 272429,
+      "name": "Idol of Synthesis",
+      "type": 14,
+      "rangedWeaponType": 6,
+      "reqLvl": 60,
+      "quality": 3,
+      "phase": 1,
+      "key": "Forever:272429",
+      "source": "Forever",
+      "icon": "inv_elemental_primal_life",
+      "ilvl": 65,
+      "twoHand": false,
+      "stats": {},
+      "effects": true,
+      "acquisition": "Wowhead Forever pre-raid recommendation",
+      "equipEffects": [
+        "Equip: Each of your heal over time effects on the target reduces the remaining cooldown on Swiftmend by 1 sec when you cast it."
+      ]
+    },
+    "Trinket 2": {
+      "id": 272439,
+      "name": "Serenity Field",
+      "type": 12,
+      "reqLvl": 60,
+      "quality": 3,
+      "phase": 1,
+      "limitCategory": 707,
+      "limitQuantity": 1,
+      "key": "Forever:272439",
+      "source": "Forever",
+      "icon": "inv_misc_enggizmos_36",
+      "ilvl": 65,
+      "twoHand": false,
+      "stats": {
+        "power": 21,
+        "spellDamage": 7
+      },
+      "effects": true,
+      "acquisition": "Wowhead Forever pre-raid recommendation",
+      "equipEffects": [
+        "Equip: Increases healing done by up to 21 and damage done by up to 7 for all magical spells and effects.",
+        "Use: Increases Spirit by 72 for 15 sec. (6 Min Cooldown)"
+      ]
     }
   },
   "Tier 1 raid": {
@@ -717,7 +884,10 @@ export const loadouts = {
       "stats": {},
       "effects": true,
       "acquisition": "Wowhead Forever Phase 1 recommendation",
-      "acquisitionTier": 1
+      "acquisitionTier": 1,
+      "equipEffects": [
+        "Equip: 3% chance on successful spellcast to increase your Spirit by 150 for 15 sec. (Proc chance: 3%)"
+      ]
     },
     "Main hand": {
       "id": 278223,
@@ -742,7 +912,11 @@ export const loadouts = {
       "effects": false,
       "acquisition": "Wowhead Forever Phase 1 recommendation",
       "acquisitionTier": 1,
-      "enchantId": "8216:1248758"
+      "enchantId": "8216:1248758",
+      "equipEffects": [
+        "Equip: Increases healing done by up to 184 and damage done by up to 61 for all magical spells and effects.",
+        "Equip: Increases healing done by up to 18 and damage done by up to 6 for all magical spells and effects while in Snowy areas."
+      ]
     },
     "Trinket 2": {
       "id": 272439,
@@ -764,7 +938,11 @@ export const loadouts = {
       },
       "effects": true,
       "acquisition": "Wowhead Forever Phase 1 recommendation",
-      "acquisitionTier": 1
+      "acquisitionTier": 1,
+      "equipEffects": [
+        "Equip: Increases healing done by up to 21 and damage done by up to 7 for all magical spells and effects.",
+        "Use: Increases Spirit by 72 for 15 sec. (6 Min Cooldown)"
+      ]
     },
     "Finger 1": {
       "id": 275983,
@@ -788,7 +966,10 @@ export const loadouts = {
       },
       "effects": false,
       "acquisition": "Wowhead Forever Phase 1 recommendation",
-      "acquisitionTier": 1
+      "acquisitionTier": 1,
+      "equipEffects": [
+        "Equip: Increases healing done by up to 39 and damage done by up to 13 for all magical spells and effects."
+      ]
     },
     "Waist": {
       "id": 278272,
@@ -800,7 +981,7 @@ export const loadouts = {
       "phase": 1,
       "key": "Forever:278272",
       "source": "Forever",
-      "icon": "inv_misc_questionmark",
+      "icon": "inv_belt_cloth_raidpriesthyjalc60_d_01",
       "ilvl": 70,
       "twoHand": false,
       "stats": {
@@ -812,7 +993,10 @@ export const loadouts = {
       },
       "effects": false,
       "acquisition": "Wowhead Forever Phase 1 recommendation",
-      "acquisitionTier": 1
+      "acquisitionTier": 1,
+      "equipEffects": [
+        "Equip: Increases healing done by up to 59 and damage done by up to 20 for all magical spells and effects."
+      ]
     },
     "Back": {
       "id": 278317,
@@ -824,7 +1008,7 @@ export const loadouts = {
       "phase": 1,
       "key": "Forever:278317",
       "source": "Forever",
-      "icon": "inv_misc_questionmark",
+      "icon": "inv_cape_leather_raiddruidhyjalc60_d_01",
       "ilvl": 68,
       "twoHand": false,
       "stats": {
@@ -838,7 +1022,10 @@ export const loadouts = {
       "effects": false,
       "acquisition": "Wowhead Forever Phase 1 recommendation",
       "acquisitionTier": 1,
-      "enchantId": "1888:19992"
+      "enchantId": "1888:19992",
+      "equipEffects": [
+        "Equip: Increases healing done by up to 37 and damage done by up to 12 for all magical spells and effects."
+      ]
     },
     "Finger 2": {
       "id": 278498,
@@ -862,7 +1049,10 @@ export const loadouts = {
       },
       "effects": false,
       "acquisition": "Wowhead Forever Phase 1 recommendation",
-      "acquisitionTier": 1
+      "acquisitionTier": 1,
+      "equipEffects": [
+        "Equip: Increases healing done by up to 40 and damage done by up to 13 for all magical spells and effects."
+      ]
     },
     "Wrists": {
       "id": 278505,
@@ -887,7 +1077,10 @@ export const loadouts = {
       "effects": false,
       "acquisition": "Wowhead Forever Phase 1 recommendation",
       "acquisitionTier": 1,
-      "enchantId": "2566:23796"
+      "enchantId": "2566:23796",
+      "equipEffects": [
+        "Equip: Increases healing done by up to 42 and damage done by up to 14 for all magical spells and effects."
+      ]
     },
     "Feet": {
       "id": 278522,
@@ -913,7 +1106,10 @@ export const loadouts = {
       "effects": false,
       "acquisition": "Wowhead Forever Phase 1 recommendation",
       "acquisitionTier": 1,
-      "enchantId": "8737:1328947"
+      "enchantId": "8737:1328947",
+      "equipEffects": [
+        "Equip: Increases healing done by up to 48 and damage done by up to 16 for all magical spells and effects."
+      ]
     },
     "Neck": {
       "id": 278913,
@@ -937,7 +1133,10 @@ export const loadouts = {
       "effects": false,
       "acquisition": "Wowhead Forever Phase 1 recommendation",
       "acquisitionTier": 1,
-      "enchantId": "8219:1249058"
+      "enchantId": "8219:1249058",
+      "equipEffects": [
+        "Equip: Increases healing done by up to 40 and damage done by up to 13 for all magical spells and effects."
+      ]
     },
     "Relic": {
       "id": 279250,
@@ -955,7 +1154,10 @@ export const loadouts = {
       "stats": {},
       "effects": true,
       "acquisition": "Wowhead Forever Phase 1 recommendation",
-      "acquisitionTier": 1
+      "acquisitionTier": 1,
+      "equipEffects": [
+        "Equip: Reduces the cooldown of your Swiftmend spell by 3 sec."
+      ]
     },
     "Hands": {
       "id": 280965,
@@ -972,7 +1174,7 @@ export const loadouts = {
       "setId": 2112,
       "key": "Forever:280965",
       "source": "Forever",
-      "icon": "inv_misc_questionmark",
+      "icon": "inv_glove_leather_raiddruidhyjalc60_d_01",
       "ilvl": 70,
       "twoHand": false,
       "stats": {
@@ -987,7 +1189,11 @@ export const loadouts = {
       "effects": true,
       "acquisition": "Wowhead Forever Phase 1 recommendation",
       "acquisitionTier": 1,
-      "enchantId": "8492:1254770"
+      "enchantId": "8492:1254770",
+      "equipEffects": [
+        "Equip: Improves your chance to get a critical strike by 1.0%.",
+        "Equip: Increases healing done by up to 20 and damage done by up to 7 for all magical spells and effects."
+      ]
     },
     "Legs": {
       "id": 280971,
@@ -1004,7 +1210,7 @@ export const loadouts = {
       "setId": 2112,
       "key": "Forever:280971",
       "source": "Forever",
-      "icon": "inv_misc_questionmark",
+      "icon": "inv_pant_leather_raiddruidhyjalc60_d_01",
       "ilvl": 72,
       "twoHand": false,
       "stats": {
@@ -1018,7 +1224,10 @@ export const loadouts = {
       "effects": true,
       "acquisition": "Wowhead Forever Phase 1 recommendation",
       "acquisitionTier": 1,
-      "enchantId": "1483:15345"
+      "enchantId": "1483:15345",
+      "equipEffects": [
+        "Equip: Increases healing done by up to 37 and damage done by up to 13 for all magical spells and effects."
+      ]
     },
     "Chest": {
       "id": 280974,
@@ -1035,7 +1244,7 @@ export const loadouts = {
       "setId": 2112,
       "key": "Forever:280974",
       "source": "Forever",
-      "icon": "inv_misc_questionmark",
+      "icon": "inv_robe_leather_raiddruidhyjalc60_d_01",
       "ilvl": 72,
       "twoHand": false,
       "stats": {
@@ -1049,7 +1258,10 @@ export const loadouts = {
       "effects": true,
       "acquisition": "Wowhead Forever Phase 1 recommendation",
       "acquisitionTier": 1,
-      "enchantId": "1891:19988"
+      "enchantId": "1891:19988",
+      "equipEffects": [
+        "Equip: Increases healing done by up to 37 and damage done by up to 12 for all magical spells and effects."
+      ]
     },
     "Shoulders": {
       "id": 280976,
@@ -1066,7 +1278,7 @@ export const loadouts = {
       "setId": 2112,
       "key": "Forever:280976",
       "source": "Forever",
-      "icon": "inv_misc_questionmark",
+      "icon": "inv_shoulder_leather_raiddruidhyjalc60_d_01",
       "ilvl": 70,
       "twoHand": false,
       "stats": {
@@ -1081,7 +1293,10 @@ export const loadouts = {
       "effects": true,
       "acquisition": "Wowhead Forever Phase 1 recommendation",
       "acquisitionTier": 1,
-      "enchantId": "2488:18676"
+      "enchantId": "2488:18676",
+      "equipEffects": [
+        "Equip: Increases healing done by up to 29 and damage done by up to 10 for all magical spells and effects."
+      ]
     },
     "Head": {
       "id": 280977,
@@ -1098,7 +1313,7 @@ export const loadouts = {
       "setId": 2112,
       "key": "Forever:280977",
       "source": "Forever",
-      "icon": "inv_misc_questionmark",
+      "icon": "inv_helm_leather_raiddruidhyjalc60_d_01",
       "ilvl": 70,
       "twoHand": false,
       "stats": {
@@ -1113,7 +1328,10 @@ export const loadouts = {
       "effects": true,
       "acquisition": "Wowhead Forever Phase 1 recommendation",
       "acquisitionTier": 1,
-      "enchantId": "1483:15345"
+      "enchantId": "1483:15345",
+      "equipEffects": [
+        "Equip: Increases healing done by up to 34 and damage done by up to 11 for all magical spells and effects."
+      ]
     },
     "Off hand": {
       "id": 19312,
@@ -1139,7 +1357,10 @@ export const loadouts = {
       "effects": false,
       "acquisition": "Wowhead Forever Phase 1 recommendation",
       "acquisitionTier": 1,
-      "enchantId": "7661:1219579"
+      "enchantId": "7661:1219579",
+      "equipEffects": [
+        "Equip: Increases healing done by up to 37 and damage done by up to 12 for all magical spells and effects."
+      ]
     }
   },
   "Tier 2 raid": {

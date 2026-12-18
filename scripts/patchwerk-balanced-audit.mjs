@@ -5,7 +5,7 @@ import {buffs} from '../public/healing/profile.mjs';
 import {companionBuild,raidSettings,raidRoster,createRaidPull,chooseHeal} from '../public/healing/raid.mjs';
 import {encounters,encounterTuning} from '../public/healing/party-combat.mjs';
 import {compositions,instrumentHealers} from './healer-experience-audit.mjs';
-const adapters={};for(const cls of ['druid','shaman','paladin','priest']){const a=(await import('../public/healing/'+cls+'.mjs')).default;adapters[cls]={...a,loadouts:{'Level 60 dungeon':a.loadouts['Level 60 dungeon']}};}
+const adapters={};for(const cls of ['druid','shaman','paladin','priest']){const a=(await import('../public/healing/'+cls+'.mjs')).default;adapters[cls]={...a,loadouts:{'Fresh 60':a.loadouts['Fresh 60']}};}
 const enabled=new Set(buffs.map(([key])=>key));
 export function run({composition='balanced_holy',seed=17,rotation=0,grouped=false,allTankFocus=false}={}){
  const original=compositions[composition],team=original.map((_,i)=>({...original[(i+rotation)%4],...(allTankFocus?{focus:'tanks'}:{})})),primary=team[0],build=companionBuild(adapters[primary.className],60,enabled,primary.spec),groups=Array.from({length:20},(_,i)=>Math.floor(i/5));
@@ -24,5 +24,5 @@ export function run({composition='balanced_holy',seed=17,rotation=0,grouped=fals
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){
  const results=[];for(const composition of ['balanced_holy','balanced_disc','paladin_priests','no_shaman','no_paladin'])for(const mode of ['default','tank_group','all_tanks']){for(let i=0;i<(mode==='default'?48:24);i++)results.push(run({composition,grouped:mode==='tank_group',allTankFocus:mode==='all_tanks',rotation:i%4,seed:17+i*7919}));console.error(composition,mode,'complete');}
- writeFileSync('/tmp/patchwerk-balanced-results.json',JSON.stringify({commit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),gear:'All healers: exact Level 60 dungeon',hotfix:true,difficulty:'Legendary 20',runs:results.length,results}));
+ writeFileSync('/tmp/patchwerk-balanced-results.json',JSON.stringify({commit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),gear:'All healers: exact Fresh 60',hotfix:true,difficulty:'Legendary 20',runs:results.length,results}));
 }
