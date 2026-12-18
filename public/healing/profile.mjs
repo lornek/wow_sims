@@ -63,7 +63,7 @@ export function buildProfile(loadout, enabled, bonusHealing, points = {}, rules 
     mana: (gear.mana ?? 0) + naked.baseMana + 15 * intellect - 280 + (enabled.has('flask') ? 2000 : 0),
     haste: (gear.haste ?? 0) / 100,
     crit: (2.3 + intellect * spellCritPercentPerIntellect.shaman + (gear.crit ?? 0) + (points.crit ?? 0) + (points.thundering ?? 0) + (enabled.has('moonkin') ? 3 : 0)) / 100,
-    castingRegen: [0, .17, .33, .50][points.mindfulness ?? 0],
+    castingRegen: [0, .17, .33, .50][points.mindfulness ?? 0] + ((typeof loadout === 'object' ? loadout : equipmentSets[loadout])?.Relic?.id===249398?.08:0),
     pushbackResist: [0, .23, .46, .70][points.pushback ?? 0],
     regen: 6.25 + spirit / 8, gearPower: gear.power ?? 0, power: gear.power ?? 0,
     mp5: (gear.mp5 ?? 0) + (enabled.has('wisdom') ? 40 : 0) + (enabled.has('mageblood') ? greaterMageblood.mp5 : 0)};

@@ -14,7 +14,7 @@ const build=(a,spec)=>companionBuild(a,averageItemLevel(a.loadouts[spec==='holy'
 const encounter={party:Array.from({length:5},(_,i)=>({name:String(i),max:100000,dps:0})),health:1e9,swing:0,limit:100};
 function pullFor(spells,crit=0){const events=[];const p=createPull({mana:50000,regen:0,mp5:0,power:100,crit},spells,encounter,()=>.5,e=>events.push(e));p.start();p.state.party.forEach(u=>u.hp=1000);return {p,events};}
 test('current Shaman talents and Riptide are applied to the actual companion spellbook',()=>{
- const {spells:s}=build(shaman);assert.equal(s.riptide.cooldown,8);assert.equal(s.riptide.coefficient,.2);assert.equal(s.riptide.directChainBonus,.5);assert.equal(s.wave.cast,2);assert.equal(s.chain.cast,2);assert.equal(s.tide.manaTick,363);assert.equal(s.lesser.bonusCrit,.04);
+ const {spells:s}=build(shaman);assert.equal(s.riptide.cooldown,8);assert.equal(s.riptide.coefficient,.2);assert.equal(s.riptide.directChainBonus,.5);assert.equal(s.wave.cast,2);assert.equal(s.chain.cast,2);assert.equal(s.tide.manaTick,363);assert.equal(shaman.configureSpell({key:'lesser'},null,null,{relicId:279249}).bonusCrit,.04);
  const {p,events}=pullFor({riptide:{...s.riptide,cost:0}});p.cast('riptide',0);assert.equal(events.length,1);for(let t=0;t<151;t++)p.step(.1);assert.equal(events.length,6);assert.ok(events.every(e=>e.periodic));
 });
 test('Paladin Oath bonuses, persistent Infusion and 70% Illumination use current rules',()=>{
@@ -34,3 +34,10 @@ test('all current T1 presets restore legally, keep enchants separate and record 
 });
 
 test('current crafted Druid relic reduces Swiftmend cooldown by three seconds',()=>{const {spells:s}=build(druid);assert.equal(s.swiftmend.cooldown,12);});
+
+test('T1 selections and enchants match the recorded Wowhead guide choices and explicit exceptions',()=>{
+ const ref=JSON.parse(fs.readFileSync(new URL('../scripts/presets/wowhead-t1.json',import.meta.url)));
+ const cat=JSON.parse(fs.readFileSync(new URL('../public/healing/catalog/items.json',import.meta.url)));
+ for(const p of ref.presets){const kit=adapters[p.className].loadouts[p.name];for(const [slot,id]of Object.entries(p.items)){assert.equal(kit[slot].id,id);if(p.enchantNames[slot])assert.equal(cat.enchants.find(e=>e.id===kit[slot].enchantId&&canEnchant(e,kit[slot],p.className)).name,p.enchantNames[slot]);}}
+ const a=shaman.buildProfile({Relic:{id:249398,stats:{}}},new Set(),0,{}),b=shaman.buildProfile({Relic:{id:279249,stats:{}}},new Set(),0,{});assert.equal(a.castingRegen-b.castingRegen,.08);
+});
