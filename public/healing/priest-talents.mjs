@@ -1,3 +1,4 @@
+// Current live talent layout and text; WFT 2026-12-17 hotfix cache.
 export const trees = [
   {
     "name": "Discipline",
@@ -166,7 +167,7 @@ export const trees = [
         "icon": "spell_holy_pureofheart",
         "requires": "Improved Power Word: Shield",
         "description": [
-          "Reduces the cooldown on your Power Word: Shield spell by 4 sec and reduces its mana cost by 15%."
+          "Reduces the cooldown on your Power Word: Shield spell by 4 sec and reduces its mana cost by 60%."
         ]
       },
       {
@@ -177,7 +178,7 @@ export const trees = [
         "icon": "spell_holy_penance",
         "requires": null,
         "description": [
-          "Launches a volley of holy light at the target, causing 45 Holy damage to an enemy, or 134 healing to an ally, instantly and every 1 sec for 2 sec."
+          "Launches a volley of holy light at the target, causing 45 Holy damage to an enemy, or 260 healing to an ally, instantly and every 1 sec for 2 sec."
         ]
       },
       {
@@ -212,7 +213,7 @@ export const trees = [
         "icon": "spell_holy_powerinfusion",
         "requires": "Penance",
         "description": [
-          "Infuses the target with power, increasing their spell damage and healing done by 20% for 15 sec."
+          "Infuses the Priest and their target with power, increasing their spell damage and healing done by 20% for 15 sec."
         ]
       }
     ]
@@ -424,7 +425,7 @@ export const trees = [
     ]
   },
   {
-    "name": "Shadow",
+    "name": "Shadow Magic",
     "slug": "shadow",
     "nodes": [
       {
@@ -530,8 +531,8 @@ export const trees = [
         "icon": "spell_shadow_soulleech_2",
         "requires": "Mind Flay",
         "description": [
-          "Rank 1 Each instance of damage of Mind Flay deals 10% more damage than its previous instance of damage.",
-          "Rank 2 Each instance of damage of Mind Flay deals 20% more damage than its previous instance of damage."
+          "Rank 1 Each instance of damage of Mind Flay deals 18% more damage than its previous instance of damage.",
+          "Rank 2 Each instance of damage of Mind Flay deals 35% more damage than its previous instance of damage."
         ]
       },
       {
@@ -554,7 +555,7 @@ export const trees = [
         "icon": "spell_shadow_unsummonbuilding",
         "requires": null,
         "description": [
-          "Afflicts your target with Shadow energy that causes all party members to be healed for 20% of any Shadow spell damage you deal for 30 sec."
+          "Afflicts your target with Shadow energy that causes all party members to be healed for 10% of any Shadow spell damage you deal for 30 sec. You receive 100% increased healing on yourself from this effect."
         ]
       },
       {
@@ -565,8 +566,8 @@ export const trees = [
         "icon": "spell_shadow_blackplague",
         "requires": null,
         "description": [
-          "Rank 1 Your Shadow damage spells have a 33% chance to increase the Shadow damage the target takes from you by 2% for 15 sec, stacking up to 5 times.",
-          "Rank 3 Your Shadow damage spells have a 100% chance to increase the Shadow damage the target takes from you by 2% for 15 sec, stacking up to 5 times."
+          "Rank 1 Your Shadow damage spells have a 33% chance to increase the Shadow damage the target takes from you by 3% for 15 sec, stacking up to 5 times.",
+          "Rank 3 Your Shadow damage spells have a 100% chance to increase the Shadow damage the target takes from you by 3% for 15 sec, stacking up to 5 times."
         ]
       },
       {
@@ -588,8 +589,8 @@ export const trees = [
         "icon": "spell_shadow_devouringplague.",
         "requires": null,
         "description": [
-          "Rank 1 Reduces the mana cost of your Devouring Plague by 25%. Targets that die while Devouring Plague is active spreads it, jumping to 2 nearby enemies within 5 yds for the remaining duration.",
-          "Rank 2 Reduces the mana cost of your Devouring Plague by 50%. Targets that die while Devouring Plague is active spreads it, jumping to 2 nearby enemies within 10 yds for the remaining duration."
+          "Rank 1 Reduces the mana cost of your Devouring Plague by 25%.\n\nTargets that die while Devouring Plague is active spreads it, jumping to 2 nearby enemies within 5 yds for the remaining duration.",
+          "Rank 2 Reduces the mana cost of your Devouring Plague by 50%.\n\nTargets that die while Devouring Plague is active spreads it, jumping to 2 nearby enemies within 10 yds for the remaining duration."
         ]
       },
       {

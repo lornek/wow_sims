@@ -27,7 +27,7 @@ const utility = {
   spring: {party:true, waterTotem:true, period:2},
   waterShield: {waterShield:true},
   swiftness: {offGcd: true, swiftness: true},
-  tide: {party: true, waterTotem: true, period: 3, duration: 12, manaTick: 290},
+  tide: {party: true, waterTotem: true, period: 3, duration: 12, manaTick: 363},
   potion: {offGcd: true, manaRange: [1350, 2250]}
 };
 
@@ -44,7 +44,7 @@ export default {
   schools: ['Enhancement', 'Restoration', 'Elemental Combat'],
   schoolIcons: ['Lightning Shield', 'Healing Wave', 'Lightning Bolt'],
   unlocks: ['riptide', 'swiftness', 'tide', 'waterShield'],
-  configureSpell: spell => ['riptide', 'stream'].includes(spell.key) ? {...spell, periodicCrit: true} : spell,
+  configureSpell: (spell,row,tip,profile={}) => spell.key==='lesser' ? {...spell,bonusCrit:(spell.bonusCrit??0)+(profile.relicId===279249?.04:0)} : ['riptide', 'stream'].includes(spell.key) ? {...spell, periodicCrit: true,...(spell.key==='riptide'?{immediateTick:true,directChainBonus:.5}:{})} : spell,
   auras: [['ancestralHealing','Ancestral Healing'], ['riptide', 'Riptide'], ['stream', 'Healing Stream Totem'], ['tide', 'Mana Tide Totem'], ['spring', 'Mana Spring Totem']],
   healingKeys: ['wave', 'lesser', 'chain', 'riptide', 'stream']
 };

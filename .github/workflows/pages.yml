@@ -34,7 +34,7 @@ jobs:
           node --test tests/*.mjs
           node build.cjs
           touch dist/.nojekyll
-          node -e 'require("node:fs").writeFileSync("dist/version.json", JSON.stringify({commit:process.env.GITHUB_SHA,branch:"main"},null,2))'
+          node --input-type=module -e 'import fs from "node:fs"; import {gameVersion} from "./public/healing/game-version.mjs"; fs.writeFileSync("dist/version.json", JSON.stringify({commit:process.env.GITHUB_SHA,branch:"main",...gameVersion},null,2))'
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         id: upload

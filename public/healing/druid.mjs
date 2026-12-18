@@ -32,7 +32,7 @@ const utility = {
   potion: {offGcd: true, manaRange: [1350, 2250]}
 };
 function configureSpell(spell, row, tooltip, profile) {
-  if (spell.key === 'swiftmend') return {...spell, cost: Math.floor(.2 * profile.baseMana), swiftmend: true, low: 0};
+  if (spell.key === 'swiftmend') return {...spell, cost: Math.floor(.2 * profile.baseMana), cooldown: Math.max(0,spell.cooldown-(profile.relicId===279250?3:0)), swiftmend: true, low: 0};
   if (spell.key === 'poison') return {...spell, abolishPoison: true};
   if (spell.key === 'growth') return {...spell, party: true, decay: true, periodicCrit: true};
   if (spell.key === 'rejuvenation') return {...spell, swiftmendable: true, periodicCrit: true};

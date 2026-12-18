@@ -20,23 +20,23 @@ const defaultTalents = {'Spiritual Focus':5,'Healing Light':3,Reverence:2,'Purif
 const spellGroups = describeTalentSpells(catalog, trees, {holy:slots.map(([, name]) => name),
   protection:['Devotion Aura','Divine Shield','Blessing of Protection'],retribution:['Seal of Command','Retribution Aura','Holy Strike']});
 const castRanks = ranks.filter(row => !['Holy Shock',"Light's Vigil"].includes(row.name) || row.gcd > 0);
-function configureSpell(spell, row, tip) {
+function configureSpell(spell, row, tip, profile={}) {
   if (spell.key === 'shock') {
     const range = tip.description.match(/or (\d+) to (\d+) healing/);
-    return {...spell, low:Number(range?.[1] ?? spell.low), high:Number(range?.[2] ?? spell.high), coefficient:.429};
+    return {...spell, bonusCrit:(spell.bonusCrit??0)+(profile.relicId===279248?.06:0), low:Number(range?.[1] ?? spell.low), high:Number(range?.[2] ?? spell.high), coefficient:.429};
   }
   if (spell.key === 'vigil') return {...spell, mark:'vigil', duration:30, coefficient:.143, party:true};
-  if (spell.key === 'oath') return {...spell, mark:'oath'};
+  if (spell.key === 'oath') return {...spell, cost:0, costPct:0, mark:'oath'};
   if (spell.key === 'hands') return {...spell, layOnHands:row.effects.find(effect => effect.type === 'E_ENERGIZE')?.base};
   return spell;
 }
 function applyTalents(spell, points) {
   const rank = name => points[name] ?? 0;
-  const oathBonus = {holyLight:400, flash:115, shock:230}[spell.key];
+  const oathBonus = {holyLight:600, flash:350, shock:600}[spell.key];
   return {...spell, multiplier:oathBonus ? 1 + .04 * rank('Healing Light') : 1,
-    baseCost:spell.cost, cost:spell.key === 'poison' ? Math.round(spell.cost * (1 - .10 * rank('Purifying Power'))) : spell.cost,
+    baseCost:spell.key === 'vigil' ? 0 : spell.cost, cost:spell.key === 'poison' ? Math.round(spell.cost * (1 - .10 * rank('Purifying Power'))) : spell.cost,
     oathBonus, favor:!!oathBonus, boundless:spell.key === 'shock' ? .15 * rank('Boundless Light') : 0,
-    illumination:oathBonus ? .2 * rank('Illumination') : 0,
+    illumination:oathBonus || spell.key==='vigil' ? .2 * rank('Illumination') : 0, illuminationRefund:.7,
     infusion:rank('Infusion of Light') && ['shock','flash'].includes(spell.key),
     infusionReduction:.5 * rank('Infusion of Light')};
 }

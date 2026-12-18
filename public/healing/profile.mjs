@@ -25,14 +25,14 @@ export const talents = [
   ['ancestral', 'Ancestral Knowledge', 5, '+2% Intellect per rank'],
   ['wave', 'Improved Healing Wave', 5, '−0.1 sec cast time per rank'],
   ['pushback', 'Healing Focus', 3, '23% / 46% / 70% chance to resist healing cast pushback'],
-  ['focus', 'Tidal Focus', 5, '−1% mana cost per rank for direct heals and Riptide'],
+  ['focus', 'Tidal Focus', 5, '−2% mana cost per rank for direct heals and Riptide'],
   ['mindfulness', 'Mindfulness', 3, '17% / 33% / 50% Spirit regeneration inside the five-second rule'],
   ['totemic', 'Totemic Focus', 5, '−5% mana cost per rank for totems'],
   ['crit', 'Tidal Mastery', 5, '+1 percentage point of healing crit per rank'],
   ['stream', 'Restorative Totems', 5, '+10% Healing Stream healing per rank'],
   ['ancestralHealing', 'Ancestral Healing', 3, '+8% / 17% / 25% target armor for 15 sec after a direct healing crit'],
   ['way', 'Healing Way', 3, '+8% / 17% / 25% Healing Wave healing'],
-  ['purification', 'Purification', 5, '+2% healing per rank for direct heals and Riptide']
+  ['purification', 'Purification', 5, '+2% healing per rank; −0.1 sec Healing Wave / Chain Heal cast time per rank']
 ];
 
 export function applyTalents(spell, points) {
@@ -42,8 +42,8 @@ export function applyTalents(spell, points) {
     (spell.key === 'wave' ? [1, 1.08, 1.17, 1.25][points.way] : 1) *
     (spell.key === 'stream' ? 1 + .10 * points.stream : 1);
   return {...spell,
-    cast: spell.key === 'wave' ? Math.round((spell.cast - .1 * points.wave) * 100) / 100 : spell.cast,
-    cost: Math.round(spell.cost * (direct ? 1 - .01 * points.focus : totem ? 1 - .05 * points.totemic : 1)),
+    cast: Math.max(0, Math.round((spell.cast - (spell.key === 'wave' ? .1 * (points.wave??0) : 0) - (['wave','chain'].includes(spell.key) ? .1 * (points.purification??0) : 0)) * 100) / 100),
+    cost: Math.round(spell.cost * (direct ? 1 - .02 * (points.focus??0) : totem ? 1 - .05 * points.totemic : 1)),
     multiplier};
 }
 
@@ -57,7 +57,7 @@ export function buildProfile(loadout, enabled, bonusHealing, points = {}, rules 
   const intellect = stat('intellect', enabled.has('intellect') ? 31 : 0, 1 + .02 * (points.ancestral ?? 0));
   const spirit = stat('spirit', enabled.has('spirit') ? 40 : 0);
   const stamina = stat('stamina',enabled.has('fortitude')?70:0);
-  return {ancestralHealing:[0,.08,.17,.25][points.ancestralHealing??0],armor:(gear.armor??0)+2*stat('agility'),className:'shaman', enchantEffects:equippedEnchantEffects(typeof loadout === 'object' ? loadout : equipmentSets[loadout]), ...enchantPassiveModifiers(typeof loadout === 'object' ? loadout : equipmentSets[loadout]), ...manaSourceProfile(naked.spirit, gear, enabled, spirit), strength: stat('strength'), agility: stat('agility'), stamina, intellect, spirit,
+  return {relicId:(typeof loadout === 'object' ? loadout : equipmentSets[loadout])?.Relic?.id,ancestralHealing:[0,.08,.17,.25][points.ancestralHealing??0],armor:(gear.armor??0)+2*stat('agility'),className:'shaman', enchantEffects:equippedEnchantEffects(typeof loadout === 'object' ? loadout : equipmentSets[loadout]), ...enchantPassiveModifiers(typeof loadout === 'object' ? loadout : equipmentSets[loadout]), ...manaSourceProfile(naked.spirit, gear, enabled, spirit), strength: stat('strength'), agility: stat('agility'), stamina, intellect, spirit,
     spiritPerRawPoint: enabled.has('kings') ? 1.1 : 1,
     baseMana: naked.baseMana, health: characterHealth(1280,stamina,gear.health??0,1,rules),
     mana: (gear.mana ?? 0) + naked.baseMana + 15 * intellect - 280 + (enabled.has('flask') ? 2000 : 0),

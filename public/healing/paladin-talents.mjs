@@ -1,3 +1,4 @@
+// Current live talent layout and text; WFT 2026-12-17 hotfix cache.
 export const trees = [
   {
     "name": "Holy",
@@ -94,8 +95,8 @@ export const trees = [
         "icon": "spell_holy_greaterheal",
         "requires": "Reverence",
         "description": [
-          "Rank 1 After getting a critical effect from your Flash of Light, Holy Light, Light's Vigil, or Holy Shock heal spell you have a 20% chance to gain Mana equal to 50% of the base cost of the spell.",
-          "Rank 5 After getting a critical effect from your Flash of Light, Holy Light, Light's Vigil, or Holy Shock heal spell you have a 100% chance to gain Mana equal to 50% of the base cost of the spell."
+          "Rank 1 After getting a critical effect from your Flash of Light, Holy Light, Light's Vigil, or Holy Shock heal spell you have a 20% chance to gain Mana equal to 70% of the base cost of the spell.",
+          "Rank 5 After getting a critical effect from your Flash of Light, Holy Light, Light's Vigil, or Holy Shock heal spell you have a 100% chance to gain Mana equal to 70% of the base cost of the spell."
         ]
       },
       {
@@ -130,8 +131,8 @@ export const trees = [
         "icon": "ability_paladin_infusionoflight",
         "requires": null,
         "description": [
-          "Rank 1 Your Holy Shock and Flash of Light critical hits reduce the cast time of your next Holy Light cast within 15 sec by 0.5 sec.",
-          "Rank 2 Your Holy Shock and Flash of Light critical hits reduce the cast time of your next Holy Light cast within 15 sec by 1 sec."
+          "Rank 1 Your Holy Shock and Flash of Light critical hits reduce the cast time of your Holy Light by 0.5 sec for 15 sec.",
+          "Rank 2 Your Holy Shock and Flash of Light critical hits reduce the cast time of your Holy Light by 1 sec for 15 sec."
         ]
       },
       {
@@ -142,7 +143,7 @@ export const trees = [
         "icon": "spell_holy_greaterblessingoflight",
         "requires": null,
         "description": [
-          "Swear an Oath to protect target ally for 5 min, increasing the healing of your Holy Light on them by up to 400, your Flash of Light by up to 115, and your Holy Shock by up to 230. Only one Oath of Light may be sworn by the Paladin at any one time."
+          "Swear an Oath to protect target ally for 1 hour, increasing the healing of your Holy Light on them by up to 600, your Flash of Light by up to 350, and your Holy Shock by up to 600. Only one Oath of Light may be sworn by the Paladin at any one time."
         ]
       },
       {
@@ -165,7 +166,7 @@ export const trees = [
         "icon": "spell_holy_searinglight",
         "requires": null,
         "description": [
-          "Blasts the target with Holy energy, causing 129 to 139 Holy damage to an enemy, or 110 to 118 healing to an ally."
+          "Blasts the target with Holy energy, causing 129 to 139 Holy damage to an enemy, or 264 to 284 healing to an ally."
         ]
       },
       {
@@ -174,7 +175,7 @@ export const trees = [
         "column": 3,
         "max": 2,
         "icon": "ability_paladin_sacredcleansing",
-        "requires": "Holy Shock",
+        "requires": null,
         "description": [
           "Rank 1 Increases the critical strike chance of your Holy Shock spell by 15% when cast on allies not affected by your Oath of Light.",
           "Rank 2 Increases the critical strike chance of your Holy Shock spell by 30% when cast on allies not affected by your Oath of Light."
@@ -335,8 +336,8 @@ export const trees = [
         "icon": "spell_holy_sealoffury",
         "requires": null,
         "description": [
-          "Rank 1 While Righteous Fury is active, all damage taken is reduced by 3%.",
-          "Rank 3 While Righteous Fury is active, all damage taken is reduced by 9%."
+          "Rank 1 While Righteous Fury is active, all damage taken is reduced by 4%.",
+          "Rank 3 While Righteous Fury is active, all damage taken is reduced by 12%."
         ]
       },
       {
@@ -371,7 +372,7 @@ export const trees = [
         "icon": "spell_holy_blessingofprotection",
         "requires": null,
         "description": [
-          "Increases chance to block by 30% for 10 sec, and deals 75 Holy damage for each attack blocked while active. Damage caused by Holy Shield causes 20% additional threat. Each block expends a charge. 4 charges."
+          "Increases chance to block by 30% for 10 sec, and deals 62 Holy damage for each attack blocked while active. Damage caused by Holy Shield causes 20% additional threat. Each block expends a charge. 4 charges."
         ]
       },
       {
@@ -483,7 +484,8 @@ export const trees = [
         "icon": "spell_holy_vindication",
         "requires": null,
         "description": [
-          "Rank 1 Gives the Paladin's damaging melee attacks a chance to reduce the target's Strength and Agility by 5% for 10 sec."
+          "Rank 1 Gives the Paladin's damaging melee attacks a chance to reduce the target's Strength and Agility by 5% for 10 sec.",
+          "Rank 3 Gives the Paladin's damaging melee attacks a chance to reduce the target's Strength and Agility by 5% for 10 sec."
         ]
       },
       {
@@ -506,7 +508,7 @@ export const trees = [
         "icon": "ability_warrior_innerrage",
         "requires": null,
         "description": [
-          "Gives the Paladin a chance to deal additional Holy damage equal to 70% of normal weapon damage. Only one Seal can be active on the Paladin at any one time. Lasts 30 sec. Unleashing this Seal's energy will judge an enemy, instantly causing 74 Holy damage, 136 to 148 if the target is stunned or incapacitated."
+          "Gives the Paladin a chance to deal additional Holy damage equal to 70% of normal weapon damage. Only one Seal can be active on the Paladin at any one time. Lasts 30 sec.\n\nUnleashing this Seal's energy will judge an enemy, instantly causing 74 Holy damage, 136 to 148 if the target is stunned or incapacitated."
         ]
       },
       {

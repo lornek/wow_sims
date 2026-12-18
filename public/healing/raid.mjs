@@ -24,14 +24,14 @@ export function raidRoster(settings,hero){
 export function averageItemLevel(kit){const items=Object.values(kit??{}).filter(i=>i?.stats&&Number.isFinite(i.ilvl));return items.length?items.reduce((s,i)=>s+i.ilvl,0)/items.length:0;}
 export function matchingKit(adapter,average){return Object.entries(adapter.loadouts).map(([name,kit])=>({name,average:averageItemLevel(kit)})).sort((a,b)=>Math.abs(a.average-average)-Math.abs(b.average-average))[0];}
 export function companionBuild(adapter,average,enabledBuffs=new Set(['mageblood']),spec,rules={}){
- const kit=matchingKit(adapter,average),build=(spec==='holy'?adapter.presets?.Holy:spec==='discipline'?adapter.presets?.Discipline:null)??adapter.defaultTalents??{},points=Object.fromEntries(adapter.talents.map(([key,name])=>[key,build[name]??build[key]??0]));
+ const kit=matchingKit(spec==='holy'?{...adapter,loadouts:Object.fromEntries(Object.entries(adapter.loadouts).filter(([name])=>name!=='Tier 1 raid'))}:spec==='discipline'?{...adapter,loadouts:Object.fromEntries(Object.entries(adapter.loadouts).filter(([name])=>name!=='Tier 1 raid · Holy'))}:adapter,average),build=(spec==='holy'?adapter.presets?.Holy:spec==='discipline'?adapter.presets?.Discipline:null)??adapter.defaultTalents??{},points=Object.fromEntries(adapter.talents.map(([key,name])=>[key,build[name]??build[key]??0]));
  const profile=adapter.buildProfile(kit.name,new Set([...enabledBuffs,...(adapter.className==='druid'?['omen']:[])]),0,points,rules),spells={};
  for(const[key,name]of adapter.slots){
   if(adapter.unlocks?.includes(key)&&!build[name])continue;
   const row=adapter.ranks.filter(r=>r.name===name&&r.level<=60).sort((a,b)=>a.level-b.level||a.id-b.id).at(-1);if(!row)continue;
   const tip=adapter.catalog[name]?.ranks.find(r=>r.rank===row.rank)??adapter.catalog[name]?.ranks.at(-1);
   const effect=row.effects.find(e=>e.type==='E_HEAL'||e.aura==='A_PERIODIC_HEAL'),range=tip?.description?.match(/for (\d[\d,]*) to (\d[\d,]*)/),pct=tip?.details?.match(/(\d+)% of base mana/);
-  let spell={...row,key,name,cost:pct||row.costPct?Math.floor(profile.baseMana*Number(pct?.[1]??row.costPct)/100):row.cost,low:range?Number(range[1].replaceAll(',','')):effect?.base??0,high:range?Number(range[2].replaceAll(',','')):effect?.base??0,coefficient:effect?.coefficient??0,period:effect?.period,chain:effect?.chain,falloff:effect?.falloff,party:key==='stream',waterTotem:key==='stream',dispel:key==='poison',...adapter.utility[key],directChainBonus:key==='riptide'?.25:0};
+  let spell={...row,key,name,cost:pct||row.costPct?Math.floor(profile.baseMana*Number(pct?.[1]??row.costPct)/100):row.cost,low:range?Number(range[1].replaceAll(',','')):effect?.base??0,high:range?Number(range[2].replaceAll(',','')):effect?.base??0,coefficient:effect?.coefficient??0,period:effect?.period,chain:effect?.chain,falloff:effect?.falloff,party:key==='stream',waterTotem:key==='stream',dispel:key==='poison',...adapter.utility[key],directChainBonus:key==='riptide'?.5:0};
   if(key==='spring')spell.manaTick=Number(tip?.description.match(/restores (\d+) mana/)?.[1]??0);
   spell=adapter.configureSpell?.(spell,row,tip,profile)??spell;if(['growth','prayer'].includes(key))delete spell.self;spells[key]=adapter.applyTalents(spell,points);
  }
@@ -102,7 +102,7 @@ export function chooseHeal(actor,party,incoming){
    if(!can(key))return -1;
    const sp=spells[key],expected=estimate(key);
    if(!fits(key,expected))return -1;
-   return usefulHealing(key,expected)/Math.max(1,sp.cost*(1-(sp.illumination??0)*(actor.profile.crit??0)));
+   return usefulHealing(key,expected)/Math.max(1,sp.cost*(1-(sp.illumination??0)*(sp.illuminationRefund??.5)*(actor.profile.crit??0)));
   };
   keys.sort((a,b)=>score(b)-score(a));
  }

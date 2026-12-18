@@ -1,3 +1,4 @@
+// Current live talent layout and text; WFT 2026-12-17 hotfix cache.
 export const trees = [
   {
     "name": "Elemental Combat",
@@ -253,8 +254,8 @@ export const trees = [
         "icon": "spell_nature_mentalquickness",
         "requires": null,
         "description": [
-          "Rank 1 Increases your Attack Power by an amount equal to 50% of your Intellect.",
-          "Rank 3 Increases your Attack Power by an amount equal to 150% of your Intellect."
+          "Rank 1 Increases your Attack Power by an amount equal to 33% of your Intellect.",
+          "Rank 3 Increases your Attack Power by an amount equal to 100% of your Intellect."
         ]
       },
       {
@@ -336,7 +337,7 @@ export const trees = [
         "icon": "ability_shaman_stormstrike",
         "requires": null,
         "description": [
-          "Instantly strike for 150% weapon damage and increase the damage you deal to the target with your next Lightning Bolt, Chain Lightning, or Earth Shock spell by 20% for 12 sec."
+          "Instantly strike for 100% weapon damage and increase the damage you deal to the target with your next Lightning Bolt, Chain Lightning, or Earth Shock spell by 20% for 12 sec."
         ]
       },
       {
@@ -394,8 +395,8 @@ export const trees = [
         "icon": "spell_shaman_maelstromweapon",
         "requires": null,
         "description": [
-          "Rank 1 When you deal damage with a melee attack, you have a chance to reduce the cast time and Mana cost of your next Lightning Bolt spell by 4%. Stacks up to 5 times. Lasts 30 sec.",
-          "Rank 5 When you deal damage with a melee attack, you have a chance to reduce the cast time and Mana cost of your next Lightning Bolt spell by 20%. Stacks up to 5 times. Lasts 30 sec."
+          "Rank 1 Increases your chance to hit with spells by 1% and when you deal damage with a melee attack, you have a (10 \u00d7 main-hand weapon speed)% chance (based on weapon speed) to reduce the cast time and Mana cost of your next Lightning Bolt spell by 20% and to increase its damage by 3%. Stacks up to 5 times. Lasts 30 sec.",
+          "Rank 5 Increases your chance to hit with spells by 9% and when you deal damage with a melee attack, you have a (16.67 \u00d7 main-hand weapon speed)% chance (based on weapon speed) to reduce the cast time and Mana cost of your next Lightning Bolt spell by 20% and to increase its damage by 15%. Stacks up to 5 times. Lasts 30 sec."
         ]
       },
       {
@@ -435,8 +436,8 @@ export const trees = [
         "icon": "spell_frost_manarecharge",
         "requires": null,
         "description": [
-          "Rank 1 Reduces the Mana cost of your healing spells by 1% and improves your chance to hit by 1%.",
-          "Rank 5 Reduces the Mana cost of your healing spells by 5% and improves your chance to hit by 5%."
+          "Rank 1 Reduces the Mana cost of your healing spells by 2% and improves your chance to hit by 1%.",
+          "Rank 5 Reduces the Mana cost of your healing spells by 10% and improves your chance to hit by 5%."
         ]
       },
       {
@@ -519,7 +520,7 @@ export const trees = [
         "icon": "ability_shaman_watershield",
         "requires": null,
         "description": [
-          "The caster is surrounded by 3 globes of water. When a spell, melee, or ranged attack hits the caster or when one of the caster's spells gets a critical result, 2% of maximum mana is restored to the caster, expending one water globe. Only one globe will activate every few seconds. Lasts 10 min. Only one Elemental Shield can be active on the Shaman at any one time."
+          "The caster is surrounded by 3 globes of water. When a spell, melee, or ranged attack hits the caster or when one of the caster's spells gets a critical result, 2% of maximum mana is restored to the caster, expending one water globe. Only one globe will activate every few seconds. Lasts 10 min.\n\nOnly one Elemental Shield can be active on the Shaman at any one time."
         ]
       },
       {
@@ -554,7 +555,7 @@ export const trees = [
         "icon": "spell_frost_summonwaterelemental",
         "requires": null,
         "description": [
-          "Summons a Mana Tide Totem with 5 health at the feet of the caster for 12 sec that restores 88 mana every 3 seconds to group members within 30 yards."
+          "Summons a Mana Tide Totem with 5 health at the feet of the caster for 12 sec that restores 110 mana every 3 seconds to group members within 30 yards."
         ]
       },
       {
@@ -588,8 +589,8 @@ export const trees = [
         "icon": "spell_frost_wizardmark",
         "requires": null,
         "description": [
-          "Rank 1 Increases the effectiveness of your healing spells by 2%.",
-          "Rank 5 Increases the effectiveness of your healing spells by 10%."
+          "Rank 1 Increases the effectiveness of your healing spells by 2% and reduces the cast time of Healing Wave and Chain Heal by 0.1 sec.",
+          "Rank 5 Increases the effectiveness of your healing spells by 10% and reduces the cast time of Healing Wave and Chain Heal by 0.5 sec."
         ]
       },
       {
@@ -600,7 +601,7 @@ export const trees = [
         "icon": "spell_nature_riptide",
         "requires": "Healing Way",
         "description": [
-          "Heals a friendly target for 445 over 15 sec, and increases the effectiveness of your Chain Heal casts directly on that target by 25%."
+          "Heals a friendly target for 445 over 15 sec, and increases the effectiveness of your Chain Heal casts directly on that target by 50%."
         ]
       }
     ]

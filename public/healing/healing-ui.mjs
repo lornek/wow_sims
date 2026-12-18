@@ -1,3 +1,4 @@
+import {gameVersion} from './game-version.mjs';
 import {bossMeleeRaw} from './defenses.mjs';
 import {hotfixPreferenceKey,preHotfixFromSearch} from './hotfix-rules.mjs';
 import {renderArmorReport} from './armor-report.mjs';
@@ -98,6 +99,11 @@ export function mountHealing({className, healer, healerColor, catalog, ranks, sp
   const soundscape = createHealingSoundscape({className,enabled:()=>soundEnabled,context:()=>audio,storage:localStorage,onStatus:status=>{clientSoundStatus=status;renderSoundToggle();}});
 
   const root = document.querySelector('#healing');
+  const versionLabel = document.createElement('small');
+  versionLabel.className = 'healbot-game-version';
+  versionLabel.textContent = 'WoW Forever ' + gameVersion.wowBuild;
+  versionLabel.title = 'Healer patch data through ' + gameVersion.hotfixThrough;
+  root.append(versionLabel);
   root.dataset.healerClass = className;
   let raidSetup,raidHud,combatHealing;
   if(raid){root.classList.add('raid-mode');root.dataset.raidLayout=raid.layout;root.style.setProperty('--raid-bottom-columns',raid.size/2);findRaidFrames();}
@@ -151,7 +157,7 @@ export function mountHealing({className, healer, healerColor, catalog, ranks, sp
       falloff: effect?.falloff, party: key === 'stream', waterTotem: key === 'stream', dispel: key === 'poison',
       ...utility[key],
       ...(key === 'spring' ? {manaTick: Number(tooltip?.description.match(/restores (\d+) mana/)?.[1] ?? 0)} : {}),
-      directChainBonus: key === 'riptide' ? .25 : 0}, row, tooltip, profile);
+      directChainBonus: key === 'riptide' ? .5 : 0}, row, tooltip, profile);
   }
 
   const spellButtons = [];
@@ -724,7 +730,7 @@ export function mountHealing({className, healer, healerColor, catalog, ranks, sp
     weapons: ['Main hand', 'Off hand', 'Relic']
   };
   const gear = find('[data-loadout]');
-  for (const name of Object.keys(loadouts)) gear.add(new Option(name));
+  for (const name of Object.keys(loadouts)) gear.add(new Option(name.replace('Tier 1 raid', 'T1 · Hyjal / Barrow'), name));
   gear.value = Object.hasOwn(loadouts, saved.loadout) ? saved.loadout : 'Level 60 dungeon';
   const defaultBuff = {priest:'spirit', paladin:'wisdom', druid:'mark', shaman:'waterShield'}[className];
   const buffList = className === 'shaman' ? [...buffs,
@@ -1013,7 +1019,7 @@ export function mountHealing({className, healer, healerColor, catalog, ranks, sp
     if (key === 'chain') {
       for (const [index, label] of ['primary', '1st bounce', '2nd bounce'].entries()) {
         tooltipValue(tip, 'With Riptide (' + label + ')',
-          formatHealingRange(healingRange(spell, previewProfile.power, 1.25 * spell.falloff ** index)), 'game-tooltip-good');
+          formatHealingRange(healingRange(spell, previewProfile.power, 1.5 * spell.falloff ** index)), 'game-tooltip-good');
       }
     }
     return true;

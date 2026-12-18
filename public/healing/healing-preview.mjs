@@ -25,7 +25,7 @@ export function periodicHealingScaling(spell) {
 }
 
 // Full cast potential: all ticks/targets, no overhealing or temporary buffs.
-// Illumination returns 50% of base spell cost on a successful proc per crit.
+// Illumination returns the configured share (70% live) of base spell cost on a successful proc per crit.
 export function expectedHealingPerMana(spell, profile, partySize = 5) {
   const crit = Math.max(0, Math.min(1, (profile.crit ?? 0) + (spell.bonusCrit ?? 0) + (spell.boundless ?? 0)));
   const critFactor = chance => 1 + chance * (.5 + (profile.critHealingBonus ?? 0));
@@ -53,6 +53,6 @@ export function expectedHealingPerMana(spell, profile, partySize = 5) {
     healing = mean(spell) * factor * critFactor(crit);
     critEvents = crit * targets;
   }
-  const expectedCost = spell.cost - critEvents * (spell.illumination ?? 0) * .5 * (spell.baseCost ?? spell.cost);
+  const expectedCost = spell.cost - critEvents * (spell.illumination ?? 0) * (spell.illuminationRefund??.5) * (spell.baseCost ?? spell.cost);
   return {healing, expectedCost, perMana: expectedCost > 0 ? healing / expectedCost : null};
 }

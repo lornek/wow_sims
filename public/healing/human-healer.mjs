@@ -28,7 +28,7 @@ export function humanProfile(className, loadouts) {
     const gearPower = gear.power ?? 0;
     const talentPower = spirit * .05 * rank('Spiritual Guidance');
     const spiritRegenCoefficient = .125;
-    return {armor:(gear.armor??0)+2*stat('agility'),className, enchantEffects:equippedEnchantEffects(typeof loadout === 'object' ? loadout : loadouts[loadout]), ...enchantPassiveModifiers(typeof loadout === 'object' ? loadout : loadouts[loadout]), ...manaSourceProfile(naked.spirit, gear, buffs, spirit, {human: 1.1}), strength: stat('strength', 0, 1 + .02 * rank('Divine Strength')), agility: stat('agility'), intellect, spirit, stamina,
+    return {relicId:(typeof loadout === 'object' ? loadout : loadouts[loadout])?.Relic?.id,armor:(gear.armor??0)+2*stat('agility'),className, enchantEffects:equippedEnchantEffects(typeof loadout === 'object' ? loadout : loadouts[loadout]), ...enchantPassiveModifiers(typeof loadout === 'object' ? loadout : loadouts[loadout]), ...manaSourceProfile(naked.spirit, gear, buffs, spirit, {human: 1.1}), strength: stat('strength', 0, 1 + .02 * rank('Divine Strength')), agility: stat('agility'), intellect, spirit, stamina,
       health: characterHealth(naked.health,stamina,gear.health??0,1,rules), baseMana: naked.mana,
       mana: (gear.mana ?? 0) + naked.mana + 15 * intellect - 280 + (buffs.has('flask') ? 2000 : 0),
       haste: (gear.haste ?? 0) / 100,

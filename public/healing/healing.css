@@ -762,3 +762,5 @@ body:has(#healing) { font-family:var(--ui); }
     grid-column:1 / -1; grid-row:2; justify-self:end;
   }
 }
+
+.healbot-game-version {display:block;margin:.6rem 0;color:#c9b98d;font-size:.75rem;text-align:right;}

@@ -1,0 +1,72 @@
+{
+  "runs": 90,
+  "difficulty": "Legendary",
+  "gear": "Current Hyjal/Barrow T1",
+  "seeds": [
+    17,
+    91,
+    503
+  ],
+  "results": [
+    {
+      "size": 5,
+      "spec": "druid",
+      "wins": 8,
+      "runs": 9
+    },
+    {
+      "size": 5,
+      "spec": "shaman",
+      "wins": 2,
+      "runs": 9
+    },
+    {
+      "size": 5,
+      "spec": "paladin",
+      "wins": 6,
+      "runs": 9
+    },
+    {
+      "size": 5,
+      "spec": "discipline",
+      "wins": 8,
+      "runs": 9
+    },
+    {
+      "size": 5,
+      "spec": "holy",
+      "wins": 6,
+      "runs": 9
+    },
+    {
+      "size": 20,
+      "spec": "druid",
+      "wins": 6,
+      "runs": 9
+    },
+    {
+      "size": 20,
+      "spec": "shaman",
+      "wins": 6,
+      "runs": 9
+    },
+    {
+      "size": 20,
+      "spec": "paladin",
+      "wins": 6,
+      "runs": 9
+    },
+    {
+      "size": 20,
+      "spec": "discipline",
+      "wins": 6,
+      "runs": 9
+    },
+    {
+      "size": 20,
+      "spec": "holy",
+      "wins": 7,
+      "runs": 9
+    }
+  ]
+}

@@ -1,18 +1,19 @@
+// Current live talent layout and text; WFT 2026-12-17 hotfix cache.
 export const trees = [
   {
     "name": "Balance",
     "slug": "balance",
     "nodes": [
       {
-        "name": "Improved Wrath",
+        "name": "Starlight Wrath",
         "row": 1,
         "column": 2,
         "max": 5,
         "icon": "spell_nature_abolishmagic",
         "requires": null,
         "description": [
-          "Rank 1 Reduces the cast time of your Wrath spell by 0.1 sec and its Mana cost by 10%.",
-          "Rank 5 Reduces the cast time of your Wrath spell by 0.5 sec and its Mana cost by 50%."
+          "Rank 1 Reduces the cast time of your Wrath and Starfire spells by 0.1 sec and the Mana cost of your Wrath spell by 10%.",
+          "Rank 5 Reduces the cast time of your Wrath and Starfire spells by 0.5 sec and the Mana cost of your Wrath spell by 50%."
         ]
       },
       {
@@ -40,15 +41,15 @@ export const trees = [
         ]
       },
       {
-        "name": "Improved Moonfire",
+        "name": "Moon and Stars",
         "row": 2,
         "column": 2,
         "max": 2,
         "icon": "spell_nature_starfall",
         "requires": null,
         "description": [
-          "Rank 1 Increases the damage and critical strike chance of your Moonfire spell by 5%.",
-          "Rank 2 Increases the damage and critical strike chance of your Moonfire spell by 10%."
+          "Rank 1 Increases the damage and critical strike chance of your Moonfire spell by 5% and gives your Starfire spell a 50% chance not to lose casting time from taking damage.",
+          "Rank 2 Increases the damage and critical strike chance of your Moonfire spell by 10% and gives your Starfire spell a 100% chance not to lose casting time from taking damage."
         ]
       },
       {
@@ -93,7 +94,7 @@ export const trees = [
         "column": 3,
         "max": 1,
         "icon": "spell_nature_natureresistancetotem",
-        "requires": "Nature's Majesty",
+        "requires": null,
         "description": [
           "Increases the duration of your Moonfire and Rejuvenation spells by 3 sec, your Regrowth spell by 6 sec, and your Insect Swarm spell by 2 sec."
         ]
@@ -115,7 +116,7 @@ export const trees = [
         "column": 2,
         "max": 5,
         "icon": "spell_nature_purge",
-        "requires": "Improved Moonfire",
+        "requires": "Moon and Stars",
         "description": [
           "Rank 1 Increases the critical strike damage bonus of your Arcane and Nature spells by 20%.",
           "Rank 5 Increases the critical strike damage bonus of your Arcane and Nature spells by 100%."
@@ -125,12 +126,12 @@ export const trees = [
         "name": "Improved Starfire",
         "row": 4,
         "column": 3,
-        "max": 5,
+        "max": 2,
         "icon": "spell_arcane_starfire",
         "requires": null,
         "description": [
-          "Rank 1 Reduces the cast time of Starfire by 0.1 sec and Starfire has a 3% chance to stun its target for 3 sec.",
-          "Rank 5 Reduces the cast time of Starfire by 0.5 sec and Starfire has a 15% chance to stun its target for 3 sec."
+          "Rank 1 Your Starfire spell has a 8% chance to stun its target for 3 sec.",
+          "Rank 2 Your Starfire spell has a 15% chance to stun its target for 3 sec."
         ]
       },
       {
@@ -164,20 +165,20 @@ export const trees = [
         "icon": "ability_druid_eclipse",
         "requires": null,
         "description": [
-          "Rank 1 Your Wrath spell reduces the cast time of your next 2 Starfire spells by 0.17 sec. Stores up to 4 charges. Lasts 15 sec.",
-          "Rank 3 Your Wrath spell reduces the cast time of your next 2 Starfire spells by 0.5 sec. Stores up to 4 charges. Lasts 15 sec."
+          "Rank 1 Increases the critical strike chance of your Wrath spell by 7%, and your Wrath spell reduces the cast time of your next 2 Starfire spells by 0.17 sec. Stores up to 4 charges. Lasts 15 sec.",
+          "Rank 3 Increases the critical strike chance of your Wrath spell by 20%, and your Wrath spell reduces the cast time of your next 2 Starfire spells by 0.5 sec. Stores up to 4 charges. Lasts 15 sec."
         ]
       },
       {
-        "name": "Moonfury",
+        "name": "Dreamstate",
         "row": 6,
         "column": 2,
         "max": 5,
-        "icon": "spell_nature_moonglow",
+        "icon": "ability_druid_dreamstate",
         "requires": null,
         "description": [
-          "Rank 1 Increases the damage done by your Arcane and Nature spells by 2%.",
-          "Rank 5 Increases the damage done by your Arcane and Nature spells by 10%."
+          "Rank 1 When you cast Innervate on a target other than yourself, you gain 20% of the effect as well.",
+          "Rank 5 When you cast Innervate on a target other than yourself, you gain 100% of the effect as well."
         ]
       },
       {
@@ -188,7 +189,7 @@ export const trees = [
         "icon": "spell_nature_forceofnature",
         "requires": null,
         "description": [
-          "Shapeshift into Moonkin Form, increasing Omen of Clarity's chance to trigger by 100%, Armor contribution from items by 360%, and all party or raid members within 45 yards have their Critical Strike chance increased by 3%. Also protects the caster from Polymorph effects and prevents the use of healing spells. The act of shapeshifting frees the caster of Polymorph and Movement Impairing effects."
+          "Shapeshift into Moonkin Form, increasing Arcane and Nature damage done by 10%, Omen of Clarity's chance to trigger by 100%, Armor contribution from items by 360%, and all party or raid members within 45 yards have their Critical Strike chance increased by 3%. Also protects the caster from Polymorph effects and prevents the use of healing spells.\n\nThe act of shapeshifting frees the caster of Polymorph and Movement Impairing effects."
         ]
       }
     ]
@@ -265,8 +266,8 @@ export const trees = [
         "icon": "inv_misc_pelt_bear_03",
         "requires": null,
         "description": [
-          "Rank 1 While in Bear Form, Cat Form, Dire Bear Form, or Moonkin Form, you gain 1 additional base Armor per level and another 0.67 base Armor for each point of defense skill beyond five times your level. This amount can be further increased by multipliers from those forms.",
-          "Rank 3 While in Bear Form, Cat Form, Dire Bear Form, or Moonkin Form, you gain 3 additional base Armor per level and another 2 base Armor for each point of defense skill beyond five times your level. This amount can be further increased by multipliers from those forms."
+          "Rank 1 While in Bear Form, Cat Form, Dire Bear Form, or Moonkin Form, you gain 1 additional base Armor per level and another 1 base Armor for each point of defense skill beyond five times your level. This amount can be further increased by multipliers from those forms.",
+          "Rank 3 While in Bear Form, Cat Form, Dire Bear Form, or Moonkin Form, you gain 3 additional base Armor per level and another 3 base Armor for each point of defense skill beyond five times your level. This amount can be further increased by multipliers from those forms."
         ]
       },
       {
@@ -301,7 +302,7 @@ export const trees = [
         "icon": "ability_hunter_pet_bear",
         "requires": null,
         "description": [
-          "Requires Bear Form, Dire Bear Form. Charge an enemy, immobilizing them and interrupting any spell they are casting for 4 sec. Leap behind an enemy."
+          "Requires Bear Form, Dire Bear Form.\nCharge an enemy, immobilizing them and interrupting any spell they are casting for 4 sec.\n\nLeap behind an enemy."
         ]
       },
       {
@@ -336,7 +337,7 @@ export const trees = [
         "icon": "ability_druid_lacerate",
         "requires": "Savage Fury",
         "description": [
-          "Lacerates the enemy target, making them bleed for 20 damage over 15 sec plus 10% weapon damage per existing application of Lacerate on the target. Causes a high amount of threat. This effect stacks up to 5 times on the same target."
+          "Lacerates the enemy target, making them bleed for 20 damage over 15 sec plus 20% weapon damage per existing application of Lacerate on the target. Causes a high amount of threat. This effect stacks up to 5 times on the same target."
         ]
       },
       {
@@ -405,8 +406,8 @@ export const trees = [
         "icon": "ability_bullrush",
         "requires": null,
         "description": [
-          "Rank 1 Increases your dodge chance by 1%, and gives you a 20% chance to gain 5 Rage each time you dodge.",
-          "Rank 5 Increases your dodge chance by 5%, and gives you a 100% chance to gain 5 Rage each time you dodge."
+          "Rank 1 Increases your dodge chance by 2%, and gives you a 20% chance to gain 5 Rage each time you dodge.",
+          "Rank 5 Increases your dodge chance by 10%, and gives you a 100% chance to gain 5 Rage each time you dodge."
         ]
       },
       {
@@ -564,7 +565,7 @@ export const trees = [
         "icon": "inv_relics_idolofrejuvenation",
         "requires": null,
         "description": [
-          "Instantly heals a target with your active Rejuvenation or Regrowth effect for an amount equal to the full duration of the periodic effect of the consumed spell."
+          "Instantly heals a target with your active Rejuvenation or Regrowth effect for an amount equal to the full duration of the periodic effect."
         ]
       },
       {

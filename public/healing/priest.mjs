@@ -48,7 +48,7 @@ function applyTalents(spell, points) {
   const instant = !spell.cast && !spell.channel;
   const costMod = (instant ? 1 - [0,.04,.07,.10][rank('Mental Agility')] : 1) *
     (['heal','greater','penance','mending'].includes(spell.key) ? 1 - .05 * rank('Improved Healing') : 1) *
-    (spell.shield && rank('Soul Warding') ? .85 : 1);
+    (spell.shield && rank('Soul Warding') ? .40 : 1);
   return {...spell,baseCost:spell.cost,cost:Math.round(spell.cost * costMod),
     cooldown:Math.max(0,spell.cooldown - (spell.shield && rank('Soul Warding') ? 4 : 0)),
     cast:['heal','greater'].includes(spell.key) ? spell.cast - .1 * rank('Divine Fury') : spell.cast,

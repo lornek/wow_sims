@@ -100,7 +100,7 @@ export function createPull(profile, spells, encounter, random = Math.random, onH
       component.overheal += amount - effective;
       recordHealingEvent(component, periodic, crit, effective, amount - effective);
     }
-    if (crit && spell?.illumination && random() < spell.illumination) restoreMana(.5 * spell.baseCost, 'Illumination');
+    if (crit && spell?.illumination && random() < spell.illumination) restoreMana((spell.illuminationRefund??.5) * spell.baseCost, 'Illumination');
     if (crit && spell?.infusion) state.infusion = state.time + 15;
     if (crit && !periodic && profile.aegis) {
       const previous=unit.aegis;
@@ -178,15 +178,17 @@ export function createPull(profile, spells, encounter, random = Math.random, onH
     if (spell.waterShield) {
       applyWaterShield();
     } else if (spell.shield) {
-      unit.shield = {credit:n=>creditAbsorb('shield',n),amount: Math.round((spell.shield + spell.coefficient * healingPower()) * spell.multiplier), expires: state.time + spell.duration};
+      unit.shield = {credit:n=>creditAbsorb('shield',n),amount: Math.round((spell.shield + spell.coefficient * healingPower()) * spell.multiplier * (caster.powerInfusion?.expires>state.time?1.2:1)), expires: state.time + spell.duration};
       unit.weakened = state.time + 15;
     } else if (spell.mark) {
       state[spell.mark] = {target: unit, expires: state.time + spell.duration, spell};
     } else if (spell.mending) {
       state.mending = {target: unit, expires: state.time + 30, amount: healingAmount(spell, .5), left: 5};
     } else if (spell.powerInfusion) {
-      for (const ally of party) delete ally.powerInfusion;
-      unit.powerInfusion = {expires:state.time + spell.duration};
+      const ownerIndex=party.indexOf(caster);
+      for (const ally of party) if(ally.powerInfusion?.ownerIndex===ownerIndex)delete ally.powerInfusion;
+      const buff={expires:state.time + spell.duration,ownerIndex};
+      unit.powerInfusion=buff;caster.powerInfusion=buff;
     } else if (spell.activateBuff) {
       state[spell.activateBuff] = spell.duration > 0 ? state.time + spell.duration : Infinity;
     } else if (spell.layOnHands) {
@@ -230,7 +232,7 @@ export function createPull(profile, spells, encounter, random = Math.random, onH
         directChainBonus: spell.directChainBonus ?? 0};
       state.effects.push(effect);
       if (spell.immediateTick) {
-        heal(spell.key, unit, effect.amount, true, null, 0, effect.bonusCrit, false, spell, null, true);
+        heal(spell.key, unit, effect.amount, true, null, 0, effect.bonusCrit, !spell.channel, spell, null, true);
         if (spell.renewedHope && unit.weakened > state.time) unit.weakened = Math.max(state.time, unit.weakened - spell.renewedHope);
       }
     } else {
@@ -292,7 +294,7 @@ export function createPull(profile, spells, encounter, random = Math.random, onH
     state.castCancelledAt=null;
     const originalFocus=state.innerFocus,originalClearcasting=state.clearcastingUntil,originalInfusion=state.infusion;
     const infused = key === 'holyLight' && state.infusion > state.time;
-    if (infused) state.infusion = 0;
+    // Infusion remains active for the full 15-second window.
     if (focus) state.innerFocus = 0;
     else if (clearcasting) state.clearcastingUntil = 0;
     const castTime = instant ? 0 : (spell.cast - (infused ? spell.infusionReduction : 0)) / speed;
@@ -485,7 +487,7 @@ export function createPull(profile, spells, encounter, random = Math.random, onH
       if (effect.abolishPoison) effect.target.poison = 0;
       else if (effect.manaTick) {restoreMana(effect.manaTick, spells[effect.key]?.name ?? effect.key);encounter.onGroupMana?.(caster,effect.manaTick,spells[effect.key]?.name ?? effect.key,effect.members);}
       else for (const unit of effect.target ? [effect.target] : effect.members ?? party) heal(effect.key, unit, tickAmount(effect),
-        effect.periodicCrit, null, 0, effect.bonusCrit, !spells[effect.key]?.immediateTick, spells[effect.key], null, true);
+        effect.periodicCrit, null, 0, effect.bonusCrit, !(spells[effect.key]?.channel && spells[effect.key]?.immediateTick), spells[effect.key], null, true);
       effect.next += effect.period;
       effect.left--;
       if (!effect.left && effect.swiftmendable && profile.bloom) heal('bloom', effect.target, profile.bloom + extraSpirit()*(profile.bloomPerSpirit??0));
