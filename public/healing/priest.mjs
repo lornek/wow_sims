@@ -16,9 +16,17 @@ const common = {'Twin Disciplines':5,'Mental Strength':5,'Mental Agility':3,'Inn
 const presets = {
   Discipline:{...common,'Soul Warding':1,Penance:1,'Renewed Hope':5,'Divine Aegis':3,'Power Infusion':1,
     'Twilight Focus':3,Inspiration:3,'Holy Specialization':5,'Divine Fury':5,'Improved Healing':3,'Holy Nova':1},
-  Holy:{...common,'Twilight Focus':3,'Improved Renew':3,'Holy Specialization':5,'Divine Fury':5,'Improved Healing':2,'Holy Nova':1,
+  Holy:{...common,'Mental Agility':2,'Soul Warding':1,'Twilight Focus':3,'Improved Renew':3,'Holy Specialization':5,'Divine Fury':5,'Improved Healing':2,'Holy Nova':1,
     'Holy Binding':1,'Litany of Light':2,'Spirit of Redemption':1,Inspiration:3,'Spiritual Guidance':1,'Spiritual Healing':3,'Prayer of Mending':1}
 };
+function migrateTalents(saved) {
+  if (!saved) return saved;
+  const legacy = {...presets.Holy, 'Mental Agility':3};
+  delete legacy['Soul Warding'];
+  const points = build => Object.entries(build).filter(([,rank])=>rank>0).sort(([a],[b])=>a.localeCompare(b));
+  return JSON.stringify(points(saved))===JSON.stringify(points(legacy)) ? {...presets.Holy} : saved;
+}
+
 const utility = {prayer:{self:true},nova:{self:true},desperate:{self:true},focus:{offGcd:true,activateBuff:'innerFocus'},
   potion:{offGcd:true,manaRange:[1350,2250]}};
 const spellGroups = describeTalentSpells(catalog,trees,{holy:slots.map(([,name]) => name),
@@ -59,7 +67,7 @@ function applyTalents(spell, points) {
     selfCopy:spell.key === 'flash' && rank('Holy Binding') ? .5 : 0};
 }
 export default {className:'priest',healer:'Anduin',healerColor:'#d2d7e8',catalog,ranks:castRanks,spellGroups,loadouts,buffs,
-  talents:trees.flatMap(t => t.nodes.map(n => [n.name,n.name])),defaultTalents:presets.Discipline,presets,applyTalents,configureSpell,
+  talents:trees.flatMap(t => t.nodes.map(n => [n.name,n.name])),defaultTalents:presets.Discipline,presets,applyTalents,configureSpell,migrateTalents,
   buildProfile:humanProfile('priest',loadouts),trees,slots,utility,schools:['Holy','Discipline','Shadow'],
   schoolIcons:['Renew','Power Word: Shield','Shadow Word: Pain'],unlocks:['penance','mending','focus','nova','pi'],
   auras:[['renew','Renew'],['shield','Power Word: Shield'],['weakened','Weakened Soul'],['aegis','Divine Aegis'],
