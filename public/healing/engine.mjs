@@ -1,3 +1,4 @@
+import {blueDragon, spiritBuffBreakdown} from './blue-dragon.mjs';
 import {hatefulStrikeTarget} from './bear.mjs';
 import {applyArmorBuff,strongestArmorBuff,advanceArmorUptime,creditArmorReduction} from './armor-buffs.mjs';
 import {armorTaken,defenseFor,resolveMelee} from './defenses.mjs';
@@ -15,7 +16,7 @@ export function createPull(profile, spells, encounter, random = Math.random, onH
   const groupMembers = (target=caster) => encounter.raid ? party.filter(unit=>unit.group===target.group) : party;
   if (encounter.id && !encounter.supportMode) setupPartyCombat(party);
   const state = {party, phase: 'ready', time: 0, mana: profile.mana, boss: encounter.health,bossMax:encounter.health,
-    armorMitigation:{}, enchantAuras:{}, enchantNext:{}, enchantProcs:{},
+    blueDragonProcs:0, armorMitigation:{}, enchantAuras:{}, enchantNext:{}, enchantProcs:{},
     cast: null, gcd: 0, lastSpend: -Infinity, cooldowns: {}, effects: [],
     healing: 0, overheal: 0, manaSpent: 0, message: '', nextSwing: 2, innervateUntil: 0, graceUntil: 0,
     manaPerSpirit: 0, manaPerMp5: 0, manaGained: 0, manaSources: {}, waterShieldUptime: 0, survivalSeconds: 0, focusSpend: -Infinity, clearcastingSpend: -Infinity, clearcastingUntil: 0, omenNext: 0, omenProcs: 0, clearcastingUses: 0,
@@ -52,7 +53,7 @@ export function createPull(profile, spells, encounter, random = Math.random, onH
 
   const enchants = [...new Map((profile.enchantEffects ?? []).map(effect=>[effect.id,effect])).values()];
   function extraSpirit(time = state.time) {
-    return Object.values(state.enchantAuras).some(aura=>aura.kind==='spirit' && aura.expires>time) ? (profile.spirit ?? 0) : 0;
+    return spiritBuffBreakdown(profile,state,time).total;
   }
   function healingPower() {
     return profile.power + Object.values(state.enchantAuras).reduce((sum,aura)=>sum+(aura.expires>state.time?(aura.power??0):0),0) + extraSpirit()*(profile.spiritHealingRatio??0);
@@ -333,6 +334,11 @@ export function createPull(profile, spells, encounter, random = Math.random, onH
       spell = {...spell,revelationCrit:true};state.enchantAuras[revelation.id].expires=0;
     }
     resolve(spell, unit);
+    if (profile.blueDragon && !spell.manaRange && !spell.healthCost && random() < blueDragon.chance) {
+      state.blueDragon = {expires:state.time + blueDragon.duration};
+      caster.blueDragon = state.blueDragon;
+      state.blueDragonProcs++;
+    }
     onSpell({key:spell.key, name:spell.name});
     if (profile.omen && spell.omenEligible && state.time >= state.omenNext && random() < omenChance(spell, profile.level ?? 60)) {
       state.clearcastingUntil = state.time + omenModel.duration;
@@ -430,7 +436,7 @@ export function createPull(profile, spells, encounter, random = Math.random, onH
     while (from < to) {
       const innervated = from < state.innervateUntil;
       const restricted = from < state.lastSpend + 5;
-      const boundaries = [to, state.innervateUntil, state.lastSpend + 5, state.focusSpend + 5, state.clearcastingSpend + 5, ...Object.values(state.enchantAuras).map(aura=>aura.expires)];
+      const boundaries = [to, state.innervateUntil, state.lastSpend + 5, state.focusSpend + 5, state.clearcastingSpend + 5, state.blueDragon?.expires, ...Object.values(state.enchantAuras).map(aura=>aura.expires)];
       const end = Math.min(...boundaries.filter(time => time > from));
       const seconds = end - from;
       if (state.phase === 'active' && state.waterShield?.charges > 0) {
@@ -451,7 +457,8 @@ export function createPull(profile, spells, encounter, random = Math.random, onH
       const focusBonus = Math.max(0, normalFraction - withoutFocus);
       const components = {
         'Spirit regeneration': profile.regen * (normalFraction - focusBonus) * seconds,
-        'Enchant Weapon - Insight': extraSpirit(from)*(profile.spiritRegenCoefficient??.125)*spiritFraction*seconds,
+        'Enchant Weapon - Insight': spiritBuffBreakdown(profile,state,from).insight*(profile.spiritRegenCoefficient??.125)*spiritFraction*seconds,
+        [blueDragon.name]: spiritBuffBreakdown(profile,state,from).blueDragon*(profile.spiritRegenCoefficient??.125)*spiritFraction*seconds,
         'Mana / 5': (profile.mp5 ?? 0) / 5 * seconds,
         'Innervate': innervated ? profile.regen * (5 - normalFraction) * seconds : 0,
         [freeCastSource]: innervated ? 0 : profile.regen * focusBonus * seconds
@@ -549,5 +556,5 @@ export function createPull(profile, spells, encounter, random = Math.random, onH
       state.manaAtEnd = state.mana;
     }
   }
-  return {state, cast, cancelCast(){const pending=state.cast;if(!pending){if(state.gcd>state.time)state.castCancelledAt=state.time;return false;}if(pending.channel)state.effects=state.effects.filter(e=>e.key!==pending.spell.key);else for(const[key,expires]of Object.entries(pending.spell.cancelRestore??{}))state[key]=Math.max(state[key]??0,expires??0);state.cast=null;state.castCancelledAt=state.time;state.message='Cast cancelled';return true;}, step, incomingHealing, manaRegenRate, healingPower, grantMana:restoreMana, reactToDamage(unit){if(unit===caster)triggerWaterShield();triggerMending(unit);}, start() { if (state.phase === 'ready') state.phase = 'active'; }};
+  return {state, cast, cancelCast(){const pending=state.cast;if(!pending){if(state.gcd>state.time)state.castCancelledAt=state.time;return false;}if(pending.channel)state.effects=state.effects.filter(e=>e.key!==pending.spell.key);else for(const[key,expires]of Object.entries(pending.spell.cancelRestore??{}))state[key]=Math.max(state[key]??0,expires??0);state.cast=null;state.castCancelledAt=state.time;state.message='Cast cancelled';return true;}, step, incomingHealing, manaRegenRate, healingPower, currentSpirit:()=> (profile.spirit??0)+extraSpirit(), grantMana:restoreMana, reactToDamage(unit){if(unit===caster)triggerWaterShield();triggerMending(unit);}, start() { if (state.phase === 'ready') state.phase = 'active'; }};
 }

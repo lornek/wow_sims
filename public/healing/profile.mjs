@@ -1,3 +1,4 @@
+import {hasBlueDragon} from './blue-dragon.mjs';
 import {characterHealth} from './hotfix-rules.mjs';
 import {greaterMageblood} from './consumable-buffs.mjs';
 import {equippedEnchantEffects,enchantPassiveModifiers} from './enchant-effects.mjs';
@@ -57,7 +58,8 @@ export function buildProfile(loadout, enabled, bonusHealing, points = {}, rules 
   const intellect = stat('intellect', enabled.has('intellect') ? 31 : 0, 1 + .02 * (points.ancestral ?? 0));
   const spirit = stat('spirit', enabled.has('spirit') ? 40 : 0);
   const stamina = stat('stamina',enabled.has('fortitude')?70:0);
-  return {relicId:(typeof loadout === 'object' ? loadout : equipmentSets[loadout])?.Relic?.id,ancestralHealing:[0,.08,.17,.25][points.ancestralHealing??0],armor:(gear.armor??0)+2*stat('agility'),className:'shaman', enchantEffects:equippedEnchantEffects(typeof loadout === 'object' ? loadout : equipmentSets[loadout]), ...enchantPassiveModifiers(typeof loadout === 'object' ? loadout : equipmentSets[loadout]), ...manaSourceProfile(naked.spirit, gear, enabled, spirit), strength: stat('strength'), agility: stat('agility'), stamina, intellect, spirit,
+  return {blueDragon:hasBlueDragon(typeof loadout === 'object' ? loadout : equipmentSets[loadout]),relicId:(typeof loadout === 'object' ? loadout : equipmentSets[loadout])?.Relic?.id,ancestralHealing:[0,.08,.17,.25][points.ancestralHealing??0],armor:(gear.armor??0)+2*stat('agility'),className:'shaman', enchantEffects:equippedEnchantEffects(typeof loadout === 'object' ? loadout : equipmentSets[loadout]), ...enchantPassiveModifiers(typeof loadout === 'object' ? loadout : equipmentSets[loadout]), ...manaSourceProfile(naked.spirit, gear, enabled, spirit), strength: stat('strength'), agility: stat('agility'), stamina, intellect, spirit,
+    unroundedSpirit:(naked.spirit+(gear.spirit??0)+(enabled.has('spirit')?40:0)+(enabled.has('mark')?16:0))*(enabled.has('kings')?1.1:1),
     spiritPerRawPoint: enabled.has('kings') ? 1.1 : 1,
     baseMana: naked.baseMana, health: characterHealth(1280,stamina,gear.health??0,1,rules),
     mana: (gear.mana ?? 0) + naked.baseMana + 15 * intellect - 280 + (enabled.has('flask') ? 2000 : 0),

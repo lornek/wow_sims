@@ -18,6 +18,7 @@ export const manaVisuals = {
   'Enchant Weapon - Insight': [purposeIconPath('enchant-insight'),'#4e83a2'],
   'Enchant Weapon - Grand Sorcerer': [purposeIconPath('enchant-grand-sorcerer'),'#6f63ad'],
   'Enchant 2H Weapon - Grand Arcanist': [purposeIconPath('enchant-grand-arcanist'),'#8370b8'],
+  'Darkmoon Card: Blue Dragon': ['icons/inv_misc_ticket_tarot_bluedragon_01.jpg', '#4078b4'],
   'Dark Rune': ['icons/spell_shadow_sealofkings.jpg', '#71529c'],
   'Major Mana Potion': ['icons/inv_potion_76.jpg', '#59479b']
 };

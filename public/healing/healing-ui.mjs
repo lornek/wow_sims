@@ -1,3 +1,4 @@
+import {blueDragon} from './blue-dragon.mjs';
 import {itemTooltip, enchantSummary} from './item-tooltip.mjs';
 import {gameVersion} from './game-version.mjs';
 import {bossMeleeRaw} from './defenses.mjs';
@@ -473,10 +474,14 @@ export function mountHealing({className, healer, healerColor, catalog, ranks, sp
     raidHud?.render(s);
     combatHealing?.render(s,profile,currentSpells);
     soundscape.syncBuffs(s);
+    if (profile.blueDragon || s.blueDragon) {
+      sheet.spirit.textContent = whole(pull.currentSpirit());
+      sheet.power.textContent = whole(pull.healingPower());
+    }
     const charges = s.waterShield?.expires > s.time ? s.waterShield.charges : 0;
     for (const row of enchantBuffRows.values()) row.label.hidden = true;
-    for (const effect of profile.enchantEffects ?? []) {
-      const aura = s.enchantAuras[effect.id];
+    for (const effect of [...(profile.enchantEffects ?? []), ...(profile.blueDragon ? [blueDragon] : [])]) {
+      const aura = effect.id === blueDragon.id ? s.blueDragon : s.enchantAuras[effect.id];
       const shield = effect.kind==='absorb' ? s.party.at(-1).enchantAbsorb : null;
       if (!(aura?.expires>s.time || shield?.amount>0)) continue;
       if (!enchantBuffRows.has(effect.id)) {
@@ -488,6 +493,7 @@ export function mountHealing({className, healer, healerColor, catalog, ranks, sp
       const row=enchantBuffRows.get(effect.id);row.label.hidden=false;
       row.count.textContent=shield?whole(shield.amount):countdown(aura.expires-s.time);
       setGameTooltip(row.label,effect.name,[effect.description]);
+      if (effect.id === blueDragon.id) row.label.dataset.itemProc = 'blueDragon';
     }
     if (omenBuff) {
       const remaining = Math.max(0, s.clearcastingUntil - s.time);
